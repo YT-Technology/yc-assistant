@@ -94,7 +94,13 @@ body{background:radial-gradient(ellipse at 70% -20%,#0c3450 0,transparent 42%),v
 #messages>.msg-row{width:min(790px,100%)}
 #messages>.welcome{width:100%}
 
-/* YC response status badges */
+/* YC progress bars */
+.yc-progress{margin:14px 0;padding:12px 14px;border:1px solid #24516a;border-radius:13px;background:linear-gradient(135deg,#0b1d2b,#081521)}
+.yc-progress-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:9px;color:#dff7ff;font-size:12px;font-weight:700}
+.yc-progress-value{color:#7edfff;font-variant-numeric:tabular-nums}
+.yc-progress-track{height:9px;overflow:hidden;border-radius:999px;background:#183344}
+.yc-progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#087de5,#22d3ee);box-shadow:0 0 12px #12bfff66}
+\n/* YC response status badges */
 .response-status{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;padding:4px 10px;margin:0 0 10px;border:1px solid currentColor;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5}
 .response-status.success{color:#55df91;background:#123a2a66;border-color:#2b9d64}
 .response-status.partial{color:#ffc16b;background:#49311666;border-color:#b9782b}
@@ -267,6 +273,10 @@ function formatText(value){
       return "<pre><code"+cls+">"+escapeHtml(code.replace(/\n$/,""))+"</code></pre>";
     }
     let safe=escapeHtml(chunk);
+    safe=safe.replace(/\\[\\[YC_PROGRESS:(\\d{1,3})\\|([^\\]]{0,100})\\]\\]/g,(_,raw,label)=>{
+      const amount=Math.max(0,Math.min(100,Number(raw)));
+      return '<div class="yc-progress" role="group" aria-label="نسبة التقدم"><div class="yc-progress-head"><span>'+label+'</span><span class="yc-progress-value">'+amount+'%</span></div><div class="yc-progress-track"><div class="yc-progress-fill" style="width:'+amount+'%"></div></div></div>';
+    });
     safe=safe.replace(/`([^`\n]+)`/g,"<code>$1</code>");
     safe=safe.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
     safe=safe.replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
