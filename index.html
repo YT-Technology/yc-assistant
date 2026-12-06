@@ -525,7 +525,7 @@ $("form").onsubmit=async e=>{
   const userEntry={role:"user",content:messageText,attachments:[]};
   currentMessages.push(userEntry);
   const wait=add("","bot");
-  wait.innerHTML='<span class="yc-thinking" role="status" aria-label="YC يفكر"><span class="yc-cloud"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M11 23h19a7 7 0 0 0 .5-14A10 10 0 0 0 11 11a6 6 0 0 0 0 12Z"/></svg><i class="yc-cloud-dot"></i><i class="yc-cloud-dot"></i><i class="yc-cloud-dot"></i></span><span class="yc-thinking-label">YC بيفكر</span></span>';
+  wait.innerHTML='<span class="yc-thinking" role="status" aria-label="YC يفكر"><span class="yc-cloud"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M11 23h19a7 7 0 0 0 .5-14A10 10 0 0 0 11 11a6 6 0 0 0 0 12Z"/></svg><i class="yc-cloud-dot"></i><i class="yc-cloud-dot"></i><i class="yc-cloud-dot"></i></span><span class="yc-thinking-label">${pendingAttachments.length?"YC بيفحص المرفقات":"YC بيحلل سؤالك"}</span></span>';
   try{
     if(!currentConversationId){
       const title=messageText.length>48?messageText.slice(0,48)+"…":messageText;
@@ -565,7 +565,8 @@ $("form").onsubmit=async e=>{
     const out=await res.json();
     if(!res.ok)throw new Error(out.error||out.message||"تعذر الاتصال بالمساعد");
     const answer=out.answer||"لم يصل رد من المساعد.";
-    wait.textContent=answer;
+    wait.innerHTML=formatText(answer);
+    highlightMessageCode(wait);
     currentMessages.push({role:"assistant",content:answer});
     const {data:savedAssistant,error:saveAssistantError}=await sb.from("yc_messages").insert({
       conversation_id:currentConversationId,
