@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "YC Assistant",
+  "short_name": "YC Assistant",
+  "description": "Your smart AI assistant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050b12",
+  "theme_color": "#050914",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {"src":"./favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},
+    {"src":"./favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"maskable"}
+  ]
+}
