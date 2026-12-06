@@ -383,10 +383,14 @@ function show(user){
 }
 async function refresh(){
   const {data,error}=await sb.auth.getSession();
-  if(error){status(error.message);return}
+  if(error){status(authErrorMessage(error));return}
   currentUser=data.session?.user||null;
   show(currentUser);
-  if(currentUser){await loadProfile();await loadConversations();}
+  if(currentUser){
+    // لا تجعل فتح التطبيق ينتظر بيانات جانبية مثل الباقة أو قائمة المحادثات
+    void loadProfile().catch(error=>console.warn("Profile loading:",error));
+    void loadConversations().catch(error=>console.warn("Conversation loading:",error));
+  }
 }
 async function loadConversations(){
   const {data,error}=await sb.from("yc_conversations")
@@ -755,10 +759,11 @@ $("form").onsubmit=async e=>{
     $("prompt").focus();
   }
 };
-sb.auth.onAuthStateChange((_event,session)=>{
+// Keep this callback synchronous. Supabase auth callbacks must not start
+// other Supabase requests while the auth lock is being processed.
+sb.auth.onAuthStateChange((event,session)=>{
   currentUser=session?.user||null;
   show(currentUser);
-  if(currentUser){loadProfile();loadConversations();}
 });
 const promptBox=$("prompt");
 promptBox.addEventListener("input",()=>{promptBox.style.height="auto";promptBox.style.height=Math.min(promptBox.scrollHeight,150)+"px";});
