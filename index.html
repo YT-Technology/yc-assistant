@@ -18,8 +18,8 @@ main{display:grid;grid-template-columns:1fr 290px;gap:18px}.chat,.side,.auth{bac
 <main id="app" class="hidden"><section class="chat"><div class="chathead"><div><b>محادثة جديدة</b><br><small id="who">متصل</small></div><button id="logout" class="switch" style="padding:9px 13px;margin:0">خروج</button></div><div id="messages"><div class="msg bot">أهلاً! أنا YC Assistant. اكتب سؤالك للبدء.</div></div><form id="form" class="composer"><input id="prompt" placeholder="اكتب رسالتك هنا..." autocomplete="off"><button id="send">إرسال</button></form></section><aside class="side"><h2>مساعدك الذكي</h2><p>واجهة YC Assistant الجديدة بتصميم داكن وأزرق نيون، جاهزة للويب والموبايل.</p><div class="feature">✦ محادثة ذكية</div><div class="feature">✦ حساب شخصي</div><div class="feature">✦ تصميم Liquid Glass</div><p id="configNote">يلزم ربط مشروع Supabase لتشغيل تسجيل الدخول والذكاء الاصطناعي.</p></aside></main>
 </div>
 <script>
-const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL="https://rgqbihrsimcbllyokdvx.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_OTZXbZj6Q9BR8JADhwL6Qw_Ks5bewXw";
 const configured=SUPABASE_URL.startsWith("https://")&&SUPABASE_ANON_KEY!=="YOUR_SUPABASE_ANON_KEY";
 const sb=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 const $=id=>document.getElementById(id);
