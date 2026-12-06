@@ -339,6 +339,16 @@ function responseStatus(answer,out,question){
 function responseStatusMarkup(type,label){
   return '<div class="response-status '+type+'" role="status">'+escapeHtml(label)+'</div>';
 }
+function encodeSavedStatus(content,status){
+  if(!status||!["success","partial","failed"].includes(status.type))return String(content??"");
+  return String(content??"")+"\\n\\n[[YC_STATUS:"+status.type+"|"+String(status.label||"").replace(/[\\r\\n|\\]]/g," ") + "]]";
+}
+function decodeSavedStatus(content,attachments=[]){
+  const match=String(content??"").match(/\\n?\\n?\\[\\[YC_STATUS:(success|partial|failed)\\|([^\\]]*)\\]\\]$/);
+  const status=match?{_ycStatus:true,type:match[1],label:match[2]}:
+    (Array.isArray(attachments)?attachments.find(a=>a?._ycStatus):null);
+  return {content:match?String(content).slice(0,match.index).replace(/\\n+$/,""):String(content??""),status};
+}
 function add(text,kind,messageId=null,attachments=[]){
   const welcome=$("welcome"); if(welcome) welcome.remove();
   const row=document.createElement("div");
@@ -540,7 +550,12 @@ async function openConversation(id){
     .order("created_at",{ascending:true});
   if(error){add("تعذر تحميل المحادثة: "+error.message,"bot");return}
   currentConversationId=id;
-  currentMessages=(data||[]).map(m=>({id:m.id,role:m.role,content:m.content,attachments:m.attachments||[]}));
+  currentMessages=(data||[]).map(m=>{
+    const decoded=decodeSavedStatus(m.content,m.attachments||[]);
+    const attachments=(m.attachments||[]).filter(a=>!a?._ycStatus);
+    if(decoded.status)attachments.push(decoded.status);
+    return {id:m.id,role:m.role,content:decoded.content,attachments};
+  });
   $("messages").innerHTML="";
   currentMessages.forEach(m=>add(m.content,m.role==="user"?"user":"bot",m.id,m.attachments||[]));
   if(!currentMessages.length)clearMessages();
@@ -710,7 +725,7 @@ $("form").onsubmit=async e=>{
       conversation_id:currentConversationId,
       user_id:currentUser.id,
       role:"assistant",
-      content:answer,
+      content:encodeSavedStatus(answer,statusMetadata),
       attachments:[statusMetadata]
     }).select("id").single();
     if(!saveAssistantError)currentMessages[currentMessages.length-1].id=savedAssistant.id;
@@ -726,7 +741,7 @@ $("form").onsubmit=async e=>{
     const failureStatus={_ycStatus:true,type:"failed",label:"✕ فشل تنفيذ الطلب"};
     wait.innerHTML=responseStatusMarkup(failureStatus.type,failureStatus.label)+escapeHtml(failureText);
     if(currentMessages[currentMessages.length-1]===userEntry)currentMessages.pop();
-    currentMessages.push({role:"assistant",content:failureText,attachments:[failureStatus]});
+    currentMessages.push({role:"assistant",content:encodeSavedStatus(failureText,failureStatus),attachments:[failureStatus]});
     if(currentConversationId){
       const {data:savedFailure,error:saveFailureError}=await sb.from("yc_messages").insert({
         conversation_id:currentConversationId,user_id:currentUser.id,role:"assistant",
