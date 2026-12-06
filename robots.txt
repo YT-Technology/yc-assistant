@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yt-technology.github.io/yc-assistant/sitemap.xml
