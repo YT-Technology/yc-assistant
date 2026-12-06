@@ -88,6 +88,12 @@ body{background:radial-gradient(ellipse at 70% -20%,#0c3450 0,transparent 42%),v
 .grounding-link{display:inline-block;max-width:100%;overflow-wrap:anywhere;padding:6px 10px;border:1px solid var(--border,#2a3345);border-radius:9px;color:var(--accent,#54a8ff);font-size:12px;text-decoration:none}
 .grounding-link:hover{text-decoration:underline}
 .grounding-search-widget{width:100%;height:115px;border:0;border-radius:9px;background:transparent}
+
+/* YC response status badges */
+.response-status{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;padding:4px 10px;margin:0 0 10px;border:1px solid currentColor;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5}
+.response-status.success{color:#55df91;background:#123a2a66;border-color:#2b9d64}
+.response-status.partial{color:#ffc16b;background:#49311666;border-color:#b9782b}
+.response-status.failed{color:#ff777e;background:#481d2666;border-color:#b64a58}
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
@@ -314,6 +320,17 @@ function appendGroundingSources(root,sources,searchEntryPoint){
     panel.appendChild(frame);
   }
   root.appendChild(panel);
+}
+function responseStatus(answer,out){
+  const hasSources=Array.isArray(out?.sources)&&out.sources.length>0;
+  const currentRequest=/(ابحث|دور|بحث|الجو|طقس|درجة الحرارة|سعر|اسعار|أسعار|بكام|متاح|موجود دلوقتي|آخر|اخر|حالي|اليوم|دلوقتي|حالياً|موقع|رابط|تحميل|تنزيل|لعبة|اخبار|أخبار|تحديث|إصدار|version|price|weather|forecast|latest|current|today|news|search|find|website|download|release|where can i buy)/i.test(messageText);
+  const uncertain=/(تقريباً|تقريبا|على الأرجح|غالباً|غالبا|قد يكون|ربما|لست متأكداً|غير مؤكد|لا أستطيع التأكد|approximately|likely|might be|possibly|uncertain)/i.test(String(answer||""));
+  if(hasSources&&!uncertain)return {type:"success",label:"✓ تم التحقق من مصادر الإنترنت"};
+  if(currentRequest||uncertain)return {type:"partial",label:"◐ النتيجة تقريبية أو بدون مصادر كافية"};
+  return {type:"success",label:"✓ تمت الإجابة بنجاح"};
+}
+function responseStatusMarkup(type,label){
+  return '<div class="response-status '+type+'" role="status">'+escapeHtml(label)+'</div>';
 }
 function add(text,kind,messageId=null,attachments=[]){
   const welcome=$("welcome"); if(welcome) welcome.remove();
@@ -675,7 +692,8 @@ $("form").onsubmit=async e=>{
     const out=await res.json();
     if(!res.ok)throw new Error(out.error||out.message||"تعذر الاتصال بالمساعد");
     const answer=out.answer||"لم يصل رد من المساعد.";
-    wait.innerHTML=formatText(answer);
+    const resultStatus=responseStatus(answer,out);
+    wait.innerHTML=responseStatusMarkup(resultStatus.type,resultStatus.label)+formatText(answer);
     highlightMessageCode(wait);
     appendGroundingSources(wait,out.sources,out.searchEntryPoint);
     currentMessages.push({role:"assistant",content:answer});
@@ -694,7 +712,7 @@ $("form").onsubmit=async e=>{
       .eq("id",currentConversationId);
     await loadConversations();
   }catch(err){
-    wait.textContent="حصل خطأ: "+(err?.message||"تعذر إكمال الطلب");
+    wait.innerHTML=responseStatusMarkup("failed","✕ فشل تنفيذ الطلب") + escapeHtml("حصل خطأ: "+(err?.message||"تعذر إكمال الطلب"));
     if(currentMessages[currentMessages.length-1]===userEntry)currentMessages.pop();
   }finally{
     $("send").disabled=false;
