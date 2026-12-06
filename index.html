@@ -226,15 +226,20 @@ async function loadProfile(){
  renderPlanState();
 }
 function setAdminView(open){
- $("subscriptionsPanel").classList.add("hidden");$("adminPanel").classList.toggle("hidden",!open);$("messages").classList.toggle("hidden",open);
- document.querySelector(".composer-wrap").classList.toggle("hidden",open);$("chatTitle").textContent=open?"لوحة الأدمن":"محادثة YC";
+ $("subscriptionsPanel").classList.add("hidden");$("subscriptionsPanel").style.display="none";
+ $("adminPanel").classList.toggle("hidden",!open);$("adminPanel").style.display=open?"block":"none";
+ $("messages").classList.toggle("hidden",open);$("messages").style.display=open?"none":"";
+ document.querySelector(".composer-wrap").classList.toggle("hidden",open);document.querySelector(".composer-wrap").style.display=open?"none":"";
+ $("chatTitle").textContent=open?"لوحة الأدمن":"محادثة YC";
  if(open)loadAdminData();
 }
 $("adminNav").onclick=()=>setAdminView(true);$("adminBack").onclick=()=>setAdminView(false);
 
 function setSubscriptionsView(open){
- $("adminPanel").classList.add("hidden");$("subscriptionsPanel").classList.toggle("hidden",!open);
- $("messages").classList.toggle("hidden",open);document.querySelector(".composer-wrap").classList.toggle("hidden",open);
+ $("adminPanel").classList.add("hidden");$("adminPanel").style.display="none";
+ $("subscriptionsPanel").classList.toggle("hidden",!open);$("subscriptionsPanel").style.display=open?"block":"none";
+ $("messages").classList.toggle("hidden",open);$("messages").style.display=open?"none":"";
+ document.querySelector(".composer-wrap").classList.toggle("hidden",open);document.querySelector(".composer-wrap").style.display=open?"none":"";
  $("chatTitle").textContent=open?"الاشتراكات والخطط":"محادثة YC";
  if(open)loadMySubscriptionRequests();
 }
@@ -295,9 +300,13 @@ async function openConversation(id){
   if(!c)return;
   // Always return to the chat view when a conversation is selected.
   $("adminPanel").classList.add("hidden");
+  $("adminPanel").style.display="none";
   $("subscriptionsPanel").classList.add("hidden");
+  $("subscriptionsPanel").style.display="none";
   $("messages").classList.remove("hidden");
+  $("messages").style.display="";
   document.querySelector(".composer-wrap").classList.remove("hidden");
+  document.querySelector(".composer-wrap").style.display="";
   $("chatTitle").textContent=c.title||"محادثة جديدة";
   const {data,error}=await sb.from("yc_messages")
     .select("id,role,content")
@@ -315,9 +324,13 @@ async function openConversation(id){
 }
 function newChat(){
   $("adminPanel").classList.add("hidden");
+  $("adminPanel").style.display="none";
   $("subscriptionsPanel").classList.add("hidden");
+  $("subscriptionsPanel").style.display="none";
   $("messages").classList.remove("hidden");
+  $("messages").style.display="";
   document.querySelector(".composer-wrap").classList.remove("hidden");
+  document.querySelector(".composer-wrap").style.display="";
   currentConversationId=null;
   currentMessages=[];
   $("sidebar").classList.remove("open");
