@@ -4,6 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050914"><title>YC Assistant</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#050b12;--side:#08131e;--panel:#0d1b28;--line:#17364a;--accent:#00b7ff;--text:#eaf8ff;--muted:#8da9b8;--user:#0b2b3d}
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font-family:Inter,Tahoma,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}
@@ -214,6 +216,24 @@ function formatText(value){
   return chunks.map((chunk,index)=>{
     if(index%2===1){
       const first=chunk.indexOf("\n");
+      const header=first>=0?chunk.slice(0,first).trim():"";
+      const code=first>=0?chunk.slice(first+1):chunk;
+      const language=/^[a-z0-9_+#.-]{1,24}$/i.test(header)?header.toLowerCase():"";
+      const cls=language?" class=\"language-"+escapeHtml(language)+"\"":"";
+      return "<pre><code"+cls+">"+escapeHtml(code.replace(/\n$/,""))+"</code></pre>";
+    }
+    let safe=escapeHtml(chunk);
+    safe=safe.replace(/`([^`\n]+)`/g,"<code>$1</code>");
+    safe=safe.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+    safe=safe.replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
+    safe=safe.replace(/^### (.+)$/gm,"<strong>$1</strong>");
+    safe=safe.replace(/^## (.+)$/gm,"<strong>$1</strong>");
+    safe=safe.replace(/^- (.+)$/gm,"• $1");
+    safe=safe.replace(/^\d+\. (.+)$/gm,"<span class=\"md-list-item\">function formatText(value){
+  const chunks=String(value).split(/```/);
+  return chunks.map((chunk,index)=>{
+    if(index%2===1){
+      const first=chunk.indexOf("\n");
       const code=first>=0?chunk.slice(first+1):chunk;
       return "<pre><code>"+escapeHtml(code)+"</code></pre>";
     }
@@ -225,6 +245,24 @@ function formatText(value){
     safe=safe.replace(/^- (.+)$/gm,"• $1");
     return safe.replace(/\n/g,"<br>");
   }).join("");
+}</span>");
+    return safe.replace(/\n/g,"<br>");
+  }).join("");
+}
+function highlightMessageCode(root){
+  if(!window.hljs||!root)return;
+  root.querySelectorAll("pre code").forEach(block=>{
+    try{
+      if(block.dataset.highlighted)return;
+      if(block.className&&window.hljs.getLanguage(block.className.replace(/^language-/,""))){
+        window.hljs.highlightElement(block);
+      }else{
+        block.innerHTML=window.hljs.highlightAuto(block.textContent).value;
+        block.classList.add("hljs");
+      }
+      block.dataset.highlighted="yes";
+    }catch(error){console.warn("YC code highlighting:",error);}
+  });
 }
 function add(text,kind,messageId=null,attachments=[]){
   const welcome=$("welcome"); if(welcome) welcome.remove();
@@ -233,6 +271,7 @@ function add(text,kind,messageId=null,attachments=[]){
   const avatar=document.createElement("div"); avatar.className="msg-avatar"; avatar.textContent=kind==="user"?"أنت":"YC";
   const content=document.createElement("div"); content.className="msg-content";
   content.innerHTML=(kind==="user"?escapeHtml(text):formatText(text))+attachmentMarkup(attachments);
+  if(kind!=="user")highlightMessageCode(content);
   row.append(avatar,content); $("messages").appendChild(row);
   $("messages").scrollTop=$("messages").scrollHeight;
   return content;
