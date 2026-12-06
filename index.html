@@ -21,8 +21,35 @@
 .welcome{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 12px}.welcome-mark svg{width:43px;height:43px}.welcome-mark{width:62px;height:62px;border-radius:22px;background:linear-gradient(145deg,var(--accent),#005bdb);display:grid;place-items:center;color:#bcefff;font-weight:900;font-size:23px;box-shadow:0 12px 40px #00b7ff30;margin-bottom:20px}.welcome h1{font-size:27px;margin:0 0 9px}.welcome p{color:var(--muted);font-size:13px;margin:0 0 27px}.suggestions{width:min(720px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:right}.suggestion{border:1px solid var(--line);background:#0d1b24;color:#e5e1ed;border-radius:13px;padding:14px;text-align:right;line-height:1.5}.suggestion:hover{border-color:#007fb8;background:#102633}.suggestion b{display:block;font-size:12px;margin-bottom:5px}.suggestion small{color:var(--muted);font-size:11px}
 .composer-wrap{padding:12px 20px 18px;background:linear-gradient(180deg,transparent,#050b12 22%)}.composer{width:min(790px,100%);margin:auto;border:1px solid #245064;background:#202027;border-radius:19px;padding:11px 13px 9px;box-shadow:0 8px 32px #0004}.composer:focus-within{border-color:#008fd1;box-shadow:0 0 0 2px #00b7ff18}#prompt{display:block;width:100%;min-height:34px;max-height:150px;resize:vertical;background:transparent;border:0;outline:0;color:var(--text);font-size:14px;padding:5px 3px}#prompt::placeholder{color:#8e8a99}.composer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:7px}.composer-hint{font-size:10px;color:#8e8a99}.send-btn{width:36px;height:36px;border:0;border-radius:11px;background:var(--accent);color:#1a1422;font-size:19px;font-weight:900;display:grid;place-items:center}.send-btn:disabled{opacity:.45;cursor:wait}.disclaimer{text-align:center;color:#777481;font-size:10px;margin:8px auto 0}
 .auth-screen{min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 0%,#382d50 0,transparent 48%),var(--bg)}.auth-card{width:min(420px,100%);background:#0b1922;border:1px solid #21465a;border-radius:23px;padding:30px;box-shadow:0 25px 90px #0008}.auth-card h1{font-size:23px;margin:18px 0 7px}.auth-card p{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 20px}.auth-card input{width:100%;margin:6px 0;background:#07131b;color:white;border:1px solid #3b3945;border-radius:11px;padding:13px;outline:0}.auth-card button{width:100%;padding:13px;border-radius:11px;margin-top:10px;border:1px solid transparent;background:var(--accent);color:#1b1523;font-weight:800}.auth-card button.secondary{background:transparent;color:#ddd5ec;border-color:#234457}.status{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6}.hidden{display:none!important}.mobile-only{display:none}
-.admin-nav{display:none;width:100%;margin-top:8px;border:1px solid #14516b;background:#0b2533;color:#9ce5ff;border-radius:11px;padding:11px;text-align:right}.admin-nav.visible{display:block}.admin-panel{flex:1;overflow:auto;padding:24px;max-width:1100px;width:100%;margin:0 auto}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.admin-head h2{margin:0;font-size:23px}.admin-head p{color:var(--muted);font-size:12px}.admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}.admin-card,.admin-section{background:#0b1924;border:1px solid var(--line);border-radius:15px;padding:16px}.admin-card small{color:var(--muted)}.admin-card strong{display:block;font-size:25px;color:#8de1ff;margin-top:7px}.admin-section{margin-bottom:16px}.admin-section h3{font-size:15px;margin:0 0 13px}.admin-table{width:100%;border-collapse:collapse;font-size:12px}.admin-table th,.admin-table td{padding:10px 8px;border-bottom:1px solid #183444;text-align:right;vertical-align:middle}.admin-table th{color:#8db5c8}.admin-action,.admin-select,.admin-input{background:#102b3a;color:#eaf8ff;border:1px solid #245064;border-radius:8px;padding:8px;font-size:12px}.admin-action{margin:2px}.admin-action.primary{background:#087eb0;border-color:#087eb0}.admin-form{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.admin-code-result{margin-top:12px;color:#8de1ff;overflow-wrap:anywhere;font-weight:700}.modal-backdrop{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:100}.modal-backdrop.open{display:flex}.modal-card{width:min(420px,100%);background:#0b1924;border:1px solid #28617a;border-radius:18px;padding:22px;box-shadow:0 24px 90px #000b}.modal-card h3{margin:0 0 9px;font-size:18px}.modal-card p{color:#a9c1cd;font-size:13px;line-height:1.7}.modal-actions{display:flex;gap:9px;justify-content:flex-start;margin-top:18px}.modal-actions button{border:1px solid #285064;background:#102b3a;color:#eaf8ff;border-radius:10px;padding:10px 15px}.modal-actions .danger{background:#9e3547;border-color:#9e3547;color:white}@media(max-width:700px){.admin-grid{grid-template-columns:1fr}.admin-panel{padding:16px 12px}.admin-section{overflow:auto}.admin-head h2{font-size:19px}}
+
+/* YC 2026 refresh */
+:root{--bg:#030812;--side:#07111d;--panel:#0b1a29;--line:#173c55;--accent:#12bfff;--text:#effaff;--muted:#91adbf}
+body{background:radial-gradient(ellipse at 70% -20%,#0c3450 0,transparent 42%),var(--bg)}
+.sidebar{background:linear-gradient(180deg,#081827,#050d17);border-left-color:#15364d}
+.brand-mark{box-shadow:0 0 28px #00b7ff55}
+.new-chat,.icon-btn,.admin-nav,.subscription-nav{transition:.2s ease}
+.new-chat:hover,.icon-btn:hover{border-color:#12bfff;box-shadow:0 0 18px #00b7ff22}
+.composer{background:linear-gradient(145deg,#101f2b,#0b1722);border-color:#24516a}
+.admin-card,.admin-section{background:linear-gradient(145deg,#0d1d2b,#091521);box-shadow:0 10px 30px #0002}
+.admin-action.primary,.send-btn{background:linear-gradient(135deg,#19c7ff,#087de5);color:#03111d}
+.admin-nav,.subscription-nav{display:none;width:100%;margin-top:8px;border:1px solid #14516b;background:#0b2533;color:#9ce5ff;border-radius:11px;padding:11px;text-align:right}.admin-nav.visible,.subscription-nav{display:block}.subscription-nav{margin-top:7px;border:1px solid #19435a;background:#0b1d2b;color:#9de6ff;border-radius:11px;padding:11px;text-align:right}.subscription-nav:hover{background:#103149;border-color:#1689bd}.admin-panel{flex:1;overflow:auto;padding:24px;max-width:1100px;width:100%;margin:0 auto}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.admin-head h2{margin:0;font-size:23px}.admin-head p{color:var(--muted);font-size:12px}.admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}.admin-card,.admin-section{background:#0b1924;border:1px solid var(--line);border-radius:15px;padding:16px}.admin-card small{color:var(--muted)}.admin-card strong{display:block;font-size:25px;color:#8de1ff;margin-top:7px}.admin-section{margin-bottom:16px}.admin-section h3{font-size:15px;margin:0 0 13px}.admin-table{width:100%;border-collapse:collapse;font-size:12px}.admin-table th,.admin-table td{padding:10px 8px;border-bottom:1px solid #183444;text-align:right;vertical-align:middle}.admin-table th{color:#8db5c8}.admin-action,.admin-select,.admin-input{background:#102b3a;color:#eaf8ff;border:1px solid #245064;border-radius:8px;padding:8px;font-size:12px}.admin-action{margin:2px}.admin-action.primary{background:#087eb0;border-color:#087eb0}.admin-form{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.admin-code-result{margin-top:12px;color:#8de1ff;overflow-wrap:anywhere;font-weight:700}.modal-backdrop{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:100}.modal-backdrop.open{display:flex}.modal-card{width:min(420px,100%);background:#0b1924;border:1px solid #28617a;border-radius:18px;padding:22px;box-shadow:0 24px 90px #000b}.modal-card h3{margin:0 0 9px;font-size:18px}.modal-card p{color:#a9c1cd;font-size:13px;line-height:1.7}.modal-actions{display:flex;gap:9px;justify-content:flex-start;margin-top:18px}.modal-actions button{border:1px solid #285064;background:#102b3a;color:#eaf8ff;border-radius:10px;padding:10px 15px}.modal-actions .danger{background:#9e3547;border-color:#9e3547;color:white}@media(max-width:700px){.plan-grid{grid-template-columns:1fr}.admin-grid{grid-template-columns:1fr}.admin-panel{padding:16px 12px}.admin-section{overflow:auto}.admin-head h2{font-size:19px}}
 @media(max-width:800px){.sidebar{position:fixed;right:0;top:0;bottom:0;transform:translateX(105%);box-shadow:-20px 0 60px #0008}.sidebar.open{transform:translateX(0)}.mobile-only{display:grid}.topbar{padding:0 13px}#messages{padding:22px 14px}.composer-wrap{padding:9px 11px 13px}.suggestions{grid-template-columns:1fr}.welcome h1{font-size:23px}.msg-content{font-size:13px}}
+
+.plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:10px 0 18px}
+.plan-card{position:relative;overflow:hidden;background:linear-gradient(150deg,#10283a,#091521);border:1px solid #1d4c67;border-radius:18px;padding:22px;box-shadow:0 14px 38px #0003}
+.plan-card:after{content:"";position:absolute;width:170px;height:170px;left:-75px;top:-85px;border-radius:50%;background:#00bfff12;filter:blur(3px)}
+.plan-card.featured{border-color:#08a9e6;box-shadow:0 0 28px #00b7ff20}
+.plan-tag{font-size:10px;letter-spacing:2px;color:#73d9ff;font-weight:800}
+.plan-card h3{font-size:22px;margin:9px 0}
+.plan-price{font-size:32px;font-weight:900;color:#e9faff}.plan-price small{font-size:12px;color:#9bb4c4;font-weight:500}
+.plan-card ul{padding-right:18px;color:#b4cad6;font-size:13px;line-height:2.1;min-height:105px}
+.choose-plan{width:100%;border:1px solid #1d83ad;border-radius:10px;padding:11px;background:#0b3850;color:#bcefff;font-weight:800}
+.featured .choose-plan{background:linear-gradient(135deg,#16bdf6,#0875d7);color:#06121b;border:0}
+.payment-box p{font-size:13px;color:#9bb5c5;line-height:1.8}
+.cash-number{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;background:#06121d;border:1px dashed #167eaa;border-radius:12px}
+.cash-number span{font-size:22px;font-weight:900;letter-spacing:1px;color:#8fe4ff;direction:ltr}
+.payment-box .admin-form{margin-top:14px}.payment-box .admin-input{flex:1;min-width:190px}
+@media(max-width:700px){.plan-grid{grid-template-columns:1fr}.plan-card ul{min-height:0}}
 </style></head>
 <body>
 <section id="auth" class="auth-screen"><div class="auth-card">
@@ -33,9 +60,21 @@
 <div id="app" class="app-shell hidden">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5 42 14v20L24 44.5 6 34V14L24 3.5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 16 24 25 33 16M24 25v10M32 29h-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="brand-name">YC Assistant</div><div class="brand-sub">Think beyond limits</div></div></div>
 <button id="newChat" class="new-chat" type="button"><span class="new-icon">＋</span><span>محادثة جديدة</span></button>
-<button id="adminNav" class="admin-nav" type="button">⚙ لوحة الأدمن</button><div class="side-label">سجل المحادثات</div><div id="conversationList"></div>
+<button id="adminNav" class="admin-nav" type="button">⚙ لوحة الأدمن</button><button id="subscriptionsNav" class="subscription-nav" type="button">✦ الاشتراكات والخطط</button><div class="side-label">سجل المحادثات</div><div id="conversationList"></div>
 <div class="profile"><div class="avatar">YC</div><div class="profile-info"><div class="profile-name" id="who">حسابك</div><div class="profile-plan">الخطة المجانية</div></div><button id="logout" class="side-action" type="button" title="تسجيل الخروج">↪</button></div></aside>
 <main class="main"><header class="topbar"><div class="top-left"><button id="menuToggle" class="icon-btn mobile-only" type="button" aria-label="القائمة">☰</button><button class="model-select" type="button">YC Assistant <span>● ONLINE</span></button></div><div class="top-actions" style="display:flex;align-items:center;gap:10px"><span id="chatTitle">محادثة جديدة</span><button id="accountToggle" class="icon-btn" type="button" title="الحساب" aria-label="الحساب"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20c.8-3.5 3.2-5.3 7.2-5.3s6.4 1.8 7.2 5.3"/></svg></button><div id="accountMenu" class="account-menu hidden"><div id="accountEmail" class="account-email">حسابك</div><button id="topLogout" type="button">تسجيل الخروج</button></div></div></header>
+
+<section id="subscriptionsPanel" class="admin-panel hidden">
+ <div class="admin-head"><div><h2>خطط YC</h2><p>اختر الخطة المناسبة وفعّل المزايا بعد تأكيد الدفع</p></div><button id="subscriptionsBack" class="admin-action" type="button">العودة للمحادثات</button></div>
+ <div class="plan-grid">
+  <article class="plan-card"><div class="plan-tag">STARTER</div><h3>YC Pro</h3><div class="plan-price">50 <small>جنيه / 30 يوم</small></div><ul><li>حدود استخدام أعلى</li><li>أولوية أفضل في الاستخدام</li><li>تجربة YC محسّنة</li></ul><button class="choose-plan" data-plan="pro" type="button">اختيار Pro</button></article>
+  <article class="plan-card featured"><div class="plan-tag">ADVANCED</div><h3>YC Ultra</h3><div class="plan-price">100 <small>جنيه / 30 يوم</small></div><ul><li>أعلى حدود استخدام متاحة</li><li>أولوية Ultra</li><li>أفضل تجربة متاحة</li></ul><button class="choose-plan" data-plan="ultra" type="button">اختيار Ultra</button></article>
+ </div>
+ <div class="admin-section payment-box"><h3>الدفع عبر فودافون كاش</h3><div class="cash-number"><span>01034968272</span><button id="copyCash" class="admin-action" type="button">نسخ الرقم</button></div><p>حوّل قيمة الخطة، ثم اكتب رقم العملية الموجود في رسالة تأكيد التحويل. لن يتم تفعيل الاشتراك إلا بعد مراجعة الأدمن.</p>
+  <div class="admin-form"><select id="paymentPlan" class="admin-select"><option value="pro">Pro — 50 جنيه</option><option value="ultra">Ultra — 100 جنيه</option></select><input id="paymentReference" class="admin-input" type="text" maxlength="100" placeholder="رقم العملية / Transaction ID"><button id="submitPayment" class="admin-action primary" type="button">إرسال طلب الاشتراك</button></div><div id="paymentStatus" class="status"></div>
+ </div>
+ <div class="admin-section"><h3>طلباتي السابقة</h3><div id="mySubscriptionRequests">جاري التحميل...</div></div>
+</section>
 <section id="adminPanel" class="admin-panel hidden"><div class="admin-head"><div><h2>لوحة تحكم YC</h2><p>إدارة المستخدمين والاشتراكات وأكواد التفعيل</p></div><button id="adminBack" class="admin-action" type="button">العودة للمحادثات</button></div><div id="adminStats" class="admin-grid"></div><div class="admin-section"><h3>المستخدمون</h3><div id="adminUsers">جاري التحميل...</div></div><div class="admin-section"><h3>طلبات الاشتراك</h3><div id="adminRequests">جاري التحميل...</div></div><div class="admin-section"><h3>إنشاء كود تفعيل</h3><div class="admin-form"><select id="codePlan" class="admin-select"><option value="pro">Pro</option><option value="ultra">Ultra</option></select><input id="codeDays" class="admin-input" type="number" min="1" max="3650" value="30" aria-label="مدة الكود بالأيام"><button id="createCode" class="admin-action primary" type="button">إنشاء كود</button></div><div id="newCodeResult" class="admin-code-result"></div></div><div class="admin-section"><h3>أكواد التفعيل</h3><div id="adminCodes">جاري التحميل...</div></div></section>
 <div id="messages"><div class="welcome" id="welcome"><div class="welcome-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5 42 14v20L24 44.5 6 34V14L24 3.5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 16 24 25 33 16M24 25v10M32 29h-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>بماذا يمكنني مساعدتك؟</h1><p>اسأل، تعلّم، خطّط، أو ابتكر — نبدأ من هنا.</p><div class="suggestions">
 <button class="suggestion" type="button" data-prompt="اشرح لي موضوعاً صعباً بطريقة بسيطة"><b>📘 تعلّم شيئاً جديداً</b><small>شرح واضح خطوة بخطوة</small></button>
@@ -168,16 +207,45 @@ async function loadProfile(){
  document.querySelector(".profile-plan").textContent=(currentRole==="admin"?"ADMIN · ":"")+(data.plan||"free").toUpperCase();
 }
 function setAdminView(open){
- $("adminPanel").classList.toggle("hidden",!open);$("messages").classList.toggle("hidden",open);
+ $("subscriptionsPanel").classList.add("hidden");$("adminPanel").classList.toggle("hidden",!open);$("messages").classList.toggle("hidden",open);
  document.querySelector(".composer-wrap").classList.toggle("hidden",open);$("chatTitle").textContent=open?"لوحة الأدمن":"محادثة YC";
  if(open)loadAdminData();
 }
 $("adminNav").onclick=()=>setAdminView(true);$("adminBack").onclick=()=>setAdminView(false);
+
+function setSubscriptionsView(open){
+ $("adminPanel").classList.add("hidden");$("subscriptionsPanel").classList.toggle("hidden",!open);
+ $("messages").classList.toggle("hidden",open);document.querySelector(".composer-wrap").classList.toggle("hidden",open);
+ $("chatTitle").textContent=open?"الاشتراكات والخطط":"محادثة YC";
+ if(open)loadMySubscriptionRequests();
+}
+$("subscriptionsNav").onclick=()=>setSubscriptionsView(true);
+$("subscriptionsBack").onclick=()=>setSubscriptionsView(false);
+document.querySelectorAll(".choose-plan").forEach(btn=>btn.addEventListener("click",()=>{
+ $("paymentPlan").value=btn.dataset.plan;$("paymentReference").focus();
+}));
+$("copyCash").onclick=()=>{navigator.clipboard?.writeText("01034968272");$("paymentStatus").textContent="تم نسخ رقم فودافون كاش.";};
+async function loadMySubscriptionRequests(){
+ const {data,error}=await sb.from("subscription_requests").select("id,requested_plan,amount_egp,status,payment_transaction_id,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20);
+ if(error){$("mySubscriptionRequests").textContent="تعذر تحميل الطلبات: "+error.message;return;}
+ $("mySubscriptionRequests").innerHTML=data.length?'<table class="admin-table"><thead><tr><th>الخطة</th><th>المبلغ</th><th>رقم العملية</th><th>الحالة</th></tr></thead><tbody>'+data.map(r=>'<tr><td>'+escapeHtml(r.requested_plan.toUpperCase())+'</td><td>'+r.amount_egp+' جنيه</td><td>'+escapeHtml(r.payment_transaction_id||"—")+'</td><td>'+({pending:"قيد المراجعة",approved:"تمت الموافقة",rejected:"مرفوض"}[r.status]||escapeHtml(r.status))+'</td></tr>').join("")+'</tbody></table>':'لا توجد طلبات اشتراك حتى الآن.';
+}
+$("submitPayment").onclick=async()=>{
+ const plan=$("paymentPlan").value,ref=$("paymentReference").value.trim(),amount=plan==="pro"?50:100;
+ if(!ref){$("paymentStatus").textContent="اكتب رقم العملية أولاً.";return;}
+ if(ref.length<4){$("paymentStatus").textContent="رقم العملية قصير جداً، راجعه من رسالة التحويل.";return;}
+ $("submitPayment").disabled=true;$("paymentStatus").textContent="جارٍ إرسال الطلب...";
+ const {error}=await sb.from("subscription_requests").insert({user_id:currentUser.id,requested_plan:plan,amount_egp:amount,payment_method:"vodafone_cash",payment_transaction_id:ref,status:"pending"});
+ $("submitPayment").disabled=false;
+ if(error){$("paymentStatus").textContent=error.code==="23505"?"رقم العملية مستخدم بالفعل. راجع الرقم.":"تعذر إرسال الطلب: "+error.message;return;}
+ $("paymentReference").value="";$("paymentStatus").textContent="تم إرسال طلبك بنجاح. سيظهر الاشتراك بعد مراجعة الأدمن.";
+ await loadMySubscriptionRequests();
+};
 async function loadAdminData(){
  if(currentRole!=="admin")return;
  const [a,b,c,d]=await Promise.all([
   sb.from("profiles").select("id,display_name,role,plan,created_at").order("created_at",{ascending:false}).limit(100),
-  sb.from("subscription_requests").select("id,user_id,requested_plan,amount_egp,status,created_at").order("created_at",{ascending:false}).limit(100),
+  sb.from("subscription_requests").select("id,user_id,requested_plan,amount_egp,status,created_at,payment_transaction_id").order("created_at",{ascending:false}).limit(100),
   sb.from("yc_activation_codes").select("id,plan,duration_days,redeemed_at,created_at").order("created_at",{ascending:false}).limit(50),
   sb.from("yc_subscriptions").select("id,user_id,plan,status,expires_at")
  ]);
@@ -185,7 +253,7 @@ async function loadAdminData(){
  const users=a.data||[],requests=b.data||[],codes=c.data||[],subs=d.data||[];
  $("adminStats").innerHTML=[["المستخدمون",users.length],["طلبات معلقة",requests.filter(x=>x.status==="pending").length],["الاشتراكات النشطة",subs.filter(x=>x.status==="active").length]].map(x=>'<div class="admin-card"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("");
  $("adminUsers").innerHTML='<table class="admin-table"><thead><tr><th>المستخدم</th><th>الخطة</th><th>الدور</th><th>ترقية</th></tr></thead><tbody>'+users.map(u=>'<tr><td>'+escapeHtml(u.display_name||u.id.slice(0,8))+'<br><small>'+u.id.slice(0,8)+'</small></td><td>'+escapeHtml(u.plan)+'</td><td>'+escapeHtml(u.role)+'</td><td><button class="admin-action" data-grant="pro" data-user="'+u.id+'">Pro</button><button class="admin-action" data-grant="ultra" data-user="'+u.id+'">Ultra</button></td></tr>').join("")+'</tbody></table>';
- $("adminRequests").innerHTML=requests.length?'<table class="admin-table"><thead><tr><th>الخطة</th><th>المبلغ</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>'+requests.map(r=>'<tr><td>'+escapeHtml(r.requested_plan)+'</td><td>'+r.amount_egp+' ج.م</td><td>'+escapeHtml(r.status)+'</td><td>'+(r.status==="pending"?'<button class="admin-action primary" data-approve="'+r.id+'">موافقة</button><button class="admin-action" data-reject="'+r.id+'">رفض</button>':'—')+'</td></tr>').join("")+'</tbody></table>':'لا توجد طلبات.';
+ $("adminRequests").innerHTML=requests.length?'<table class="admin-table"><thead><tr><th>الخطة</th><th>المبلغ</th><th>رقم العملية</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>'+requests.map(r=>'<tr><td>'+escapeHtml(r.requested_plan)+'</td><td>'+r.amount_egp+' ج.م</td><td>'+escapeHtml(r.payment_transaction_id||"—")+'</td><td>'+escapeHtml(r.status)+'</td><td>'+(r.status==="pending"?'<button class="admin-action primary" data-approve="'+r.id+'">موافقة</button><button class="admin-action" data-reject="'+r.id+'">رفض</button>':'—')+'</td></tr>').join("")+'</tbody></table>':'لا توجد طلبات.';
  $("adminCodes").innerHTML=codes.length?'<table class="admin-table"><thead><tr><th>الخطة</th><th>المدة</th><th>الحالة</th></tr></thead><tbody>'+codes.map(c=>'<tr><td>'+escapeHtml(c.plan)+'</td><td>'+c.duration_days+' يوم</td><td>'+(c.redeemed_at?"مستخدم":"متاح")+'</td></tr>').join("")+'</tbody></table>':'لا توجد أكواد.';
 }
 $("adminPanel").addEventListener("click",async e=>{
