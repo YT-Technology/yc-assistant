@@ -222,5 +222,8 @@ sb.auth.onAuthStateChange((_event,session)=>{
   show(currentUser);
   if(currentUser)loadConversations();
 });
+const promptBox=$("prompt");
+promptBox.addEventListener("input",()=>{promptBox.style.height="auto";promptBox.style.height=Math.min(promptBox.scrollHeight,150)+"px";});
+promptBox.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("form").requestSubmit();}});
 refresh();
 </script></body></html>
