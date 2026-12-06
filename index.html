@@ -76,13 +76,34 @@ body{background:radial-gradient(ellipse at 70% -20%,#0c3450 0,transparent 42%),v
 .attach-btn{width:36px;height:36px;flex:0 0 36px;border:1px solid #24536b;border-radius:11px;background:#0b2636;color:#9de7ff;font-size:18px}
 .attach-btn:hover{border-color:#12bfff;box-shadow:0 0 15px #00b7ff22}
 @media(max-width:600px){.composer-hint{font-size:9px}.attachment-chip span{max-width:145px}}
+
+.auth-form{display:flex;flex-direction:column;gap:8px}.auth-form input{margin:4px 0}.auth-card button:disabled{opacity:.6;cursor:wait}#signupView h1{margin-top:18px}
 </style></head>
 <body>
-<section id="auth" class="auth-screen"><div class="auth-card">
+<section id="auth" class="auth-screen">
+<div class="auth-card">
 <div class="brand"><div class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5 42 14v20L24 44.5 6 34V14L24 3.5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 16 24 25 33 16M24 25v10M32 29h-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="brand-name">YC Assistant</div><div class="brand-sub">Your intelligent workspace</div></div></div>
+<div id="loginView">
 <h1>أهلاً بعودتك</h1><p>سجّل الدخول لمتابعة محادثاتك مع YC.</p>
-<input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="email"><input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
-<button id="login">تسجيل الدخول</button><button id="signup" class="secondary">إنشاء حساب جديد</button><div id="authStatus" class="status">محادثاتك محفوظة في حسابك.</div></div></section>
+<form id="loginForm" class="auth-form">
+<input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
+<input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password" required>
+<button id="login" type="submit">تسجيل الدخول</button>
+</form>
+<button id="signup" class="secondary" type="button">إنشاء حساب جديد</button>
+</div>
+<div id="signupView" class="hidden">
+<h1>إنشاء حساب جديد</h1><p>أنشئ حسابك وابدأ محادثتك مع YC.</p>
+<form id="signupForm" class="auth-form">
+<input id="signupEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
+<input id="signupPassword" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="new-password" minlength="6" required>
+<input id="signupPasswordConfirm" type="password" placeholder="تأكيد كلمة المرور" autocomplete="new-password" minlength="6" required>
+<button id="createAccount" type="submit">إنشاء الحساب</button>
+</form>
+<button id="backToLogin" class="secondary" type="button">العودة لتسجيل الدخول</button>
+</div>
+<div id="authStatus" class="status" aria-live="polite">محادثاتك محفوظة في حسابك.</div>
+</div></section>
 <div id="app" class="app-shell hidden">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5 42 14v20L24 44.5 6 34V14L24 3.5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 16 24 25 33 16M24 25v10M32 29h-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="brand-name">YC Assistant</div><div class="brand-sub">Think beyond limits</div></div></div>
 <button id="newChat" class="new-chat" type="button"><span class="new-icon">＋</span><span>محادثة جديدة</span></button>
@@ -488,20 +509,46 @@ function newChat(){
   clearMessages();
   renderConversationList();
 }
-$("login").onclick=async()=>{
-  const {error}=await sb.auth.signInWithPassword({
+function setAuthView(view){
+  const signup=view==="signup";
+  $("loginView").classList.toggle("hidden",signup);
+  $("signupView").classList.toggle("hidden",!signup);
+  status(signup?"اكتب بياناتك لإنشاء حساب جديد.":"سجّل الدخول لمتابعة محادثاتك.");
+  const focusId=signup?"signupEmail":"email";
+  setTimeout(()=>$ (focusId)?.focus(),0);
+}
+$("signup").onclick=()=>setAuthView("signup");
+$("backToLogin").onclick=()=>setAuthView("login");
+$("loginForm").onsubmit=async e=>{
+  e.preventDefault();
+  const button=$("login");button.disabled=true;button.textContent="جارٍ تسجيل الدخول...";
+  const {data,error}=await sb.auth.signInWithPassword({
     email:$("email").value.trim(),
     password:$("password").value
   });
-  status(error?error.message:"تم تسجيل الدخول");
-  if(!error)await refresh();
+  button.disabled=false;button.textContent="تسجيل الدخول";
+  if(error){status(error.message);return;}
+  status("تم تسجيل الدخول بنجاح.");
+  currentUser=data.user||data.session?.user||null;
+  await refresh();
 };
-$("signup").onclick=async()=>{
-  const {error}=await sb.auth.signUp({
-    email:$("email").value.trim(),
-    password:$("password").value
-  });
-  status(error?error.message:"تم إنشاء الحساب. افحص بريدك إذا طُلب تأكيده.");
+$("signupForm").onsubmit=async e=>{
+  e.preventDefault();
+  const email=$("signupEmail").value.trim();
+  const password=$("signupPassword").value;
+  const confirmation=$("signupPasswordConfirm").value;
+  if(password.length<6){status("كلمة المرور لازم تكون 6 أحرف على الأقل.");return;}
+  if(password!==confirmation){status("كلمتا المرور غير متطابقتين.");$("signupPasswordConfirm").focus();return;}
+  const button=$("createAccount");button.disabled=true;button.textContent="جارٍ إنشاء الحساب...";
+  const {data,error}=await sb.auth.signUp({email,password});
+  button.disabled=false;button.textContent="إنشاء الحساب";
+  if(error){status(error.message);return;}
+  if(data.session){
+    status("تم إنشاء الحساب وتسجيل الدخول بنجاح.");
+    await refresh();
+  }else{
+    status("تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.");
+  }
 };
 $("logout").onclick=async()=>{
   await sb.auth.signOut();
