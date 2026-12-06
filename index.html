@@ -177,6 +177,7 @@ async function uploadPendingAttachments(){
     const item=pendingAttachments[0];
     const formData=new FormData();
     formData.append("file",item.file,item.file.name);
+    formData.append("mimeType",item.mimeType);
     formData.append("conversationId",currentConversationId);
     try{
       const res=await fetch(SUPABASE_URL+"/functions/v1/yc-upload",{
