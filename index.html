@@ -253,23 +253,6 @@ function formatText(value){
     safe=safe.replace(/^### (.+)$/gm,"<strong>$1</strong>");
     safe=safe.replace(/^## (.+)$/gm,"<strong>$1</strong>");
     safe=safe.replace(/^- (.+)$/gm,"• $1");
-    safe=safe.replace(/^\d+\. (.+)$/gm,"<span class=\"md-list-item\">function formatText(value){
-  const chunks=String(value).split(/```/);
-  return chunks.map((chunk,index)=>{
-    if(index%2===1){
-      const first=chunk.indexOf("\n");
-      const code=first>=0?chunk.slice(first+1):chunk;
-      return "<pre><code>"+escapeHtml(code)+"</code></pre>";
-    }
-    let safe=escapeHtml(chunk);
-    safe=safe.replace(/`([^`\n]+)`/g,"<code>$1</code>");
-    safe=safe.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
-    safe=safe.replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
-    safe=safe.replace(/^### (.+)$/gm,"<strong>$1</strong>");
-    safe=safe.replace(/^- (.+)$/gm,"• $1");
-    return safe.replace(/\n/g,"<br>");
-  }).join("");
-}</span>");
     return safe.replace(/\n/g,"<br>");
   }).join("");
 }
