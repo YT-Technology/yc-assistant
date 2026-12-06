@@ -148,6 +148,7 @@ async function openConversation(id){
 function newChat(){
   currentConversationId=null;
   currentMessages=[];
+  $("sidebar").classList.remove("open");
   $("chatTitle").textContent="محادثة جديدة";
   clearMessages();
   renderConversationList();
