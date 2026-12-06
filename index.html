@@ -105,7 +105,7 @@ body{background:radial-gradient(ellipse at 70% -20%,#0c3450 0,transparent 42%),v
 <button class="suggestion" type="button" data-prompt="ساعدني في تنظيم فكرة وتحويلها إلى خطة عملية"><b>🧠 رتّب أفكارك</b><small>حوّل الفكرة إلى خطة</small></button>
 <button class="suggestion" type="button" data-prompt="اكتب لي كوداً نظيفاً واشرح طريقة عمله"><b>⌘ البرمجة والتقنية</b><small>كود ومراجعة وحل مشكلات</small></button>
 <button class="suggestion" type="button" data-prompt="اقترح أفكاراً إبداعية لمشروع جديد"><b>✦ ابتكر شيئاً</b><small>أفكار ومحتوى ومشاريع</small></button></div></div></div>
-<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint">صور · PDF · ملفات نصية · فيديو (حتى 15MB للملف)</span></div><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
+<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
 <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><h3 id="modalTitle">تأكيد</h3><p id="modalMessage"></p><div class="modal-actions"><button id="modalCancel" type="button">إلغاء</button><button id="modalConfirm" class="danger" type="button">تأكيد</button></div></div></div>
 <script>
 const SUPABASE_URL="https://rgqbihrsimcbllyokdvx.supabase.co";
@@ -120,6 +120,7 @@ let currentRole="user";
 let currentPlan="free";
 let pendingModalAction=null;
 let pendingAttachments=[];
+let currentUploadQuota=null;
 
 function status(t){$("authStatus").textContent=t}
 function escapeHtml(value){
@@ -153,23 +154,54 @@ $("fileInput").onchange=()=>{
     const mimeType=getAttachmentMime(file);
     if(!allowed.includes(mimeType)){openModal("نوع ملف غير مدعوم","ارفع صورة أو PDF أو TXT أو CSV أو JSON أو فيديو MP4/MOV.","حسناً",null);continue;}
     if(file.size>15*1024*1024){openModal("الملف كبير","الحد الأقصى لكل ملف 15 ميجابايت.","حسناً",null);continue;}
+    if(currentUploadQuota && pendingAttachments.length>=currentUploadQuota.remaining){openModal("وصلت للحد اليومي","استهلكت الحد المتاح لرفع الملفات في خطتك اليوم. يتجدد الحد عند منتصف الليل بتوقيت القاهرة.","حسناً",null);break;}
     if(pendingAttachments.length>=5){openModal("وصلت للحد الأقصى","يمكنك إرفاق 5 ملفات في الرسالة الواحدة.","حسناً",null);break;}
     pendingAttachments.push({file,mimeType});
   }
   $("fileInput").value="";renderPendingAttachments();
 };
+async function refreshUploadQuota(){
+  const hint=$("uploadQuotaHint");
+  if(!currentUser){currentUploadQuota=null;if(hint)hint.textContent="";return;}
+  const {data,error}=await sb.rpc("yc_upload_quota",{p_count:0});
+  if(error){console.warn("Upload quota:",error.message);if(hint)hint.textContent="حد الرفع اليومي غير متاح حالياً";return;}
+  currentUploadQuota=data;
+  if(hint)hint.textContent="رفع اليوم: "+data.used+"/"+data.limit+" · متبقي "+data.remaining;
+}
 async function uploadPendingAttachments(){
   const uploaded=[];
-  for(const item of pendingAttachments){
-    const safeName=item.file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,90)||"attachment";
-    const path=currentUser.id+"/"+currentConversationId+"/"+crypto.randomUUID()+"-"+safeName;
-    const {error}=await sb.storage.from("yc-attachments").upload(path,item.file,{
-      contentType:item.mimeType,cacheControl:"3600",upsert:false
-    });
-    if(error)throw new Error("تعذر رفع "+item.file.name+": "+error.message);
-    uploaded.push({name:item.file.name,mimeType:item.mimeType,path,size:item.file.size});
+  let failed=null;
+  const {data:sessionData,error:sessionError}=await sb.auth.getSession();
+  if(sessionError||!sessionData.session)throw new Error("انتهت الجلسة. سجّل الدخول مرة أخرى.");
+  while(pendingAttachments.length){
+    const item=pendingAttachments[0];
+    const formData=new FormData();
+    formData.append("file",item.file,item.file.name);
+    formData.append("conversationId",currentConversationId);
+    try{
+      const res=await fetch(SUPABASE_URL+"/functions/v1/yc-upload",{
+        method:"POST",
+        headers:{
+          "Authorization":"Bearer "+sessionData.session.access_token,
+          "apikey":SUPABASE_ANON_KEY
+        },
+        body:formData
+      });
+      const out=await res.json();
+      if(!res.ok){
+        if(out.quota){currentUploadQuota=out.quota;const hint=$("uploadQuotaHint");if(hint)hint.textContent="رفع اليوم: "+out.quota.used+"/"+out.quota.limit+" · متبقي "+out.quota.remaining;}
+        throw new Error(out.error||"تعذر رفع "+item.file.name);
+      }
+      uploaded.push(out.attachment);
+      currentUploadQuota=out.quota;
+      pendingAttachments.shift();
+      renderPendingAttachments();
+      const hint=$("uploadQuotaHint");
+      if(hint)hint.textContent="رفع اليوم: "+out.quota.used+"/"+out.quota.limit+" · متبقي "+out.quota.remaining;
+    }catch(err){failed=err;break;}
   }
-  pendingAttachments=[];renderPendingAttachments();
+  if(failed && uploaded.length===0)throw failed;
+  if(failed)openModal("تعذر رفع بعض الملفات","تم رفع الملفات السابقة بنجاح، لكن تعذر رفع الملف التالي: "+(pendingAttachments[0]?.file.name||"ملف")+" . يمكنك إعادة المحاولة لاحقاً.","حسناً",null);
   return uploaded;
 }
 function attachmentMarkup(attachments){
@@ -301,6 +333,7 @@ async function loadProfile(){
  currentPlan=active?.plan||data.plan||"free";
  $("adminNav").classList.toggle("visible",currentRole==="admin");
  renderPlanState();
+ await refreshUploadQuota();
 }
 function setAdminView(open){
  $("subscriptionsPanel").classList.add("hidden");$("subscriptionsPanel").style.display="none";
