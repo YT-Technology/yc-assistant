@@ -170,6 +170,33 @@ const SUPABASE_URL="https://rgqbihrsimcbllyokdvx.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_OTZXbZj6Q9BR8JADhwL6Qw_Ks5bewXw";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const $=id=>document.getElementById(id);
+let deferredInstallPrompt=null;
+const installButton=$("installApp");
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ if(installButton)installButton.hidden=false;
+});
+window.addEventListener("appinstalled",()=>{
+ deferredInstallPrompt=null;
+ if(installButton)installButton.hidden=true;
+});
+if(installButton){
+ installButton.addEventListener("click",async()=>{
+  if(deferredInstallPrompt){
+   deferredInstallPrompt.prompt();
+   await deferredInstallPrompt.userChoice;
+   deferredInstallPrompt=null;
+  }else{
+   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+   const isChrome=/Chrome|Chromium|Edg/i.test(navigator.userAgent);
+   const msg=localStorage.getItem("yc-language")==="en"
+    ?(isIOS?"In Safari, tap Share, then Add to Home Screen.":isChrome?"Open the browser menu (⋮) and choose Install YC Assistant.":"This browser may not support direct installation. Open this site in Chrome or Edge and choose Install app from the browser menu.")
+    :(isIOS?"افتح الموقع في Safari، اضغط مشاركة، ثم إضافة إلى الشاشة الرئيسية.":isChrome?"افتح قائمة المتصفح (⋮) واختر تثبيت YC Assistant.":"المتصفح الحالي قد لا يدعم التثبيت المباشر. افتح الموقع في Chrome أو Edge واختر تثبيت التطبيق من القائمة.");
+   alert(msg);
+  }
+ });
+}
 let currentUser=null;
 let currentConversationId=null;
 let currentMessages=[];
@@ -845,32 +872,7 @@ sb.auth.onAuthStateChange((event,session)=>{
 const promptBox=$("prompt");
 promptBox.addEventListener("input",()=>{promptBox.style.height="auto";promptBox.style.height=Math.min(promptBox.scrollHeight,150)+"px";});
 promptBox.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("form").requestSubmit();}});
-let deferredInstallPrompt=null;
-const installButton=$("installApp");
-window.addEventListener("beforeinstallprompt",event=>{
- event.preventDefault();
- deferredInstallPrompt=event;
- if(installButton)installButton.hidden=false;
-});
-window.addEventListener("appinstalled",()=>{
- deferredInstallPrompt=null;
- if(installButton)installButton.hidden=true;
-});
-if(installButton){
- installButton.addEventListener("click",async()=>{
-  if(deferredInstallPrompt){
-   deferredInstallPrompt.prompt();
-   await deferredInstallPrompt.userChoice;
-   deferredInstallPrompt=null;
-  }else{
-   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-   const msg=localStorage.getItem("yc-language")==="en"
-    ?(isIOS?"In Safari, tap Share, then Add to Home Screen.":"Open the browser menu and choose Install app or Create shortcut.")
-    :(isIOS?"افتح الموقع في Safari، اضغط مشاركة، ثم إضافة إلى الشاشة الرئيسية.":"افتح قائمة المتصفح واختر تثبيت التطبيق أو إنشاء اختصار.");
-   alert(msg);
-  }
- });
-}
+
 if("serviceWorker" in navigator && location.protocol==="https:"){
  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.error("PWA service worker:",err)));
 }
