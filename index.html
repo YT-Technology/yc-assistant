@@ -105,7 +105,7 @@ body{background:radial-gradient(ellipse at 70% -20%,#0c3450 0,transparent 42%),v
 <button class="suggestion" type="button" data-prompt="ساعدني في تنظيم فكرة وتحويلها إلى خطة عملية"><b>🧠 رتّب أفكارك</b><small>حوّل الفكرة إلى خطة</small></button>
 <button class="suggestion" type="button" data-prompt="اكتب لي كوداً نظيفاً واشرح طريقة عمله"><b>⌘ البرمجة والتقنية</b><small>كود ومراجعة وحل مشكلات</small></button>
 <button class="suggestion" type="button" data-prompt="اقترح أفكاراً إبداعية لمشروع جديد"><b>✦ ابتكر شيئاً</b><small>أفكار ومحتوى ومشاريع</small></button></div></div></div>
-<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,text/plain,text/csv,application/json,video/mp4,video/webm,video/quicktime" hidden><span class="composer-hint">صور · PDF · ملفات نصية · فيديو (حتى 15MB للملف)</span></div><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
+<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint">صور · PDF · ملفات نصية · فيديو (حتى 15MB للملف)</span></div><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
 <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><h3 id="modalTitle">تأكيد</h3><p id="modalMessage"></p><div class="modal-actions"><button id="modalCancel" type="button">إلغاء</button><button id="modalConfirm" class="danger" type="button">تأكيد</button></div></div></div>
 <script>
 const SUPABASE_URL="https://rgqbihrsimcbllyokdvx.supabase.co";
@@ -128,7 +128,7 @@ function escapeHtml(value){
 function getAttachmentMime(file){
   if(file.type)return file.type;
   const ext=file.name.toLowerCase().split(".").pop();
-  return ({jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",gif:"image/gif",pdf:"application/pdf",txt:"text/plain",csv:"text/csv",json:"application/json",mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime"})[ext]||"";
+  return ({jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",pdf:"application/pdf",txt:"text/plain",csv:"text/csv",json:"application/json",mp4:"video/mp4",mov:"video/quicktime"})[ext]||"";
 }
 function attachmentIcon(mime){
   if(mime.startsWith("image/"))return "🖼️";
@@ -148,10 +148,10 @@ function renderPendingAttachments(){
 }
 $("attachBtn").onclick=()=>$("fileInput").click();
 $("fileInput").onchange=()=>{
-  const allowed=["image/jpeg","image/png","image/webp","image/gif","application/pdf","text/plain","text/csv","application/json","video/mp4","video/webm","video/quicktime"];
+  const allowed=["image/jpeg","image/png","image/webp","application/pdf","text/plain","text/csv","application/json","video/mp4","video/quicktime"];
   for(const file of Array.from($("fileInput").files||[])){
     const mimeType=getAttachmentMime(file);
-    if(!allowed.includes(mimeType)){openModal("نوع ملف غير مدعوم","ارفع صورة أو PDF أو TXT أو CSV أو JSON أو فيديو MP4/WebM/MOV.","حسناً",null);continue;}
+    if(!allowed.includes(mimeType)){openModal("نوع ملف غير مدعوم","ارفع صورة أو PDF أو TXT أو CSV أو JSON أو فيديو MP4/MOV.","حسناً",null);continue;}
     if(file.size>15*1024*1024){openModal("الملف كبير","الحد الأقصى لكل ملف 15 ميجابايت.","حسناً",null);continue;}
     if(pendingAttachments.length>=5){openModal("وصلت للحد الأقصى","يمكنك إرفاق 5 ملفات في الرسالة الواحدة.","حسناً",null);break;}
     pendingAttachments.push({file,mimeType});
