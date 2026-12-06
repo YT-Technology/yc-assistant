@@ -391,11 +391,24 @@ function show(user){
     conversations=[];
   }
 }
+function setAuthenticatedUser(user){
+  const nextId=user?.id||null;
+  const previousId=currentUser?.id||null;
+  if(previousId!==nextId){
+    currentConversationId=null;
+    currentMessages=[];
+    conversations=[];
+    $("conversationList").innerHTML="";
+    $("messages").innerHTML="";
+    $("chatTitle").textContent="محادثة جديدة";
+  }
+  currentUser=user||null;
+  show(currentUser);
+}
 async function refresh(){
   const {data,error}=await sb.auth.getSession();
   if(error){status(authErrorMessage(error));return}
-  currentUser=data.session?.user||null;
-  show(currentUser);
+  setAuthenticatedUser(data.session?.user||null);
   if(currentUser){
     // لا تجعل فتح التطبيق ينتظر بيانات جانبية مثل الباقة أو قائمة المحادثات
     void loadProfile().catch(error=>console.warn("Profile loading:",error));
@@ -403,8 +416,10 @@ async function refresh(){
   }
 }
 async function loadConversations(){
+  if(!currentUser){conversations=[];renderConversationList();return;}
   const {data,error}=await sb.from("yc_conversations")
     .select("id,title,updated_at")
+    .eq("user_id",currentUser.id)
     .order("updated_at",{ascending:false})
     .limit(50);
   if(error){console.error("Conversation list:",error.message);return}
@@ -561,6 +576,7 @@ async function openConversation(id){
   const {data,error}=await sb.from("yc_messages")
     .select("id,role,content,attachments")
     .eq("conversation_id",id)
+    .eq("user_id",currentUser.id)
     .order("created_at",{ascending:true});
   if(error){add("تعذر تحميل المحادثة: "+error.message,"bot");return}
   currentConversationId=id;
@@ -625,8 +641,7 @@ $("loginForm").addEventListener("submit",async e=>{
   try{
     const {data,error}=await sb.auth.signInWithPassword({email,password});
     if(error) throw error;
-    currentUser=data.user||data.session?.user||null;
-    if(!currentUser) throw new Error("لم يتم إنشاء جلسة دخول. تحقق من تأكيد البريد.");
+    if(!(data.user||data.session?.user)) throw new Error("لم يتم إنشاء جلسة دخول. تحقق من تأكيد البريد.");
     status("تم تسجيل الدخول بنجاح.");
     await refresh();
   }catch(error){
@@ -653,7 +668,6 @@ $("signupForm").addEventListener("submit",async e=>{
     if(error) throw error;
     if(data.session){
       status("تم إنشاء الحساب وتسجيل الدخول بنجاح.");
-      currentUser=data.user||data.session.user;
       await refresh();
     }else if(data.user?.identities?.length===0){
       status("هذا البريد مسجل بالفعل. ارجع وسجّل الدخول.");
@@ -772,8 +786,7 @@ $("form").onsubmit=async e=>{
 // Keep this callback synchronous. Supabase auth callbacks must not start
 // other Supabase requests while the auth lock is being processed.
 sb.auth.onAuthStateChange((event,session)=>{
-  currentUser=session?.user||null;
-  show(currentUser);
+  setAuthenticatedUser(session?.user||null);
 });
 const promptBox=$("prompt");
 promptBox.addEventListener("input",()=>{promptBox.style.height="auto";promptBox.style.height=Math.min(promptBox.scrollHeight,150)+"px";});
