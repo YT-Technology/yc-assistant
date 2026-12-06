@@ -293,6 +293,12 @@ $("createCode").onclick=async()=>{
 async function openConversation(id){
   const c=conversations.find(x=>x.id===id);
   if(!c)return;
+  // Always return to the chat view when a conversation is selected.
+  $("adminPanel").classList.add("hidden");
+  $("subscriptionsPanel").classList.add("hidden");
+  $("messages").classList.remove("hidden");
+  document.querySelector(".composer-wrap").classList.remove("hidden");
+  $("chatTitle").textContent=c.title||"محادثة جديدة";
   const {data,error}=await sb.from("yc_messages")
     .select("id,role,content")
     .eq("conversation_id",id)
@@ -308,6 +314,10 @@ async function openConversation(id){
   $("sidebar").classList.remove("open");
 }
 function newChat(){
+  $("adminPanel").classList.add("hidden");
+  $("subscriptionsPanel").classList.add("hidden");
+  $("messages").classList.remove("hidden");
+  document.querySelector(".composer-wrap").classList.remove("hidden");
   currentConversationId=null;
   currentMessages=[];
   $("sidebar").classList.remove("open");
