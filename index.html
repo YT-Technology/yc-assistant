@@ -81,6 +81,13 @@ body{background:radial-gradient(ellipse at 70% -20%,#0c3450 0,transparent 42%),v
 @media(max-width:600px){.composer-hint{font-size:9px}.attachment-chip span{max-width:145px}}
 
 .auth-form{display:flex;flex-direction:column;gap:8px}.auth-form input{margin:4px 0}.auth-card button:disabled{opacity:.6;cursor:wait}#signupView h1{margin-top:18px}
+
+.grounding-panel{margin-top:14px;padding-top:11px;border-top:1px solid var(--border,#2a3345);display:flex;flex-direction:column;gap:9px}
+.grounding-heading{font-size:12px;font-weight:700;color:var(--muted,#9ba9bd)}
+.grounding-links{display:flex;flex-wrap:wrap;gap:7px}
+.grounding-link{display:inline-block;max-width:100%;overflow-wrap:anywhere;padding:6px 10px;border:1px solid var(--border,#2a3345);border-radius:9px;color:var(--accent,#54a8ff);font-size:12px;text-decoration:none}
+.grounding-link:hover{text-decoration:underline}
+.grounding-search-widget{width:100%;height:115px;border:0;border-radius:9px;background:transparent}
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
@@ -270,6 +277,43 @@ function highlightMessageCode(root){
       block.dataset.highlighted="yes";
     }catch(error){console.warn("YC code highlighting:",error);}
   });
+}
+function appendGroundingSources(root,sources,searchEntryPoint){
+  if(!root)return;
+  const validSources=Array.isArray(sources)?sources.filter(item=>{
+    try{const u=new URL(item.url);return (u.protocol==="https:"||u.protocol==="http:")&&typeof item.title==="string";}catch{return false;}
+  }):[];
+  if(!validSources.length&&!searchEntryPoint)return;
+  const panel=document.createElement("section");
+  panel.className="grounding-panel";
+  const heading=document.createElement("div");
+  heading.className="grounding-heading";
+  heading.textContent="🌐 مصادر من الإنترنت";
+  panel.appendChild(heading);
+  if(validSources.length){
+    const list=document.createElement("div");
+    list.className="grounding-links";
+    validSources.forEach(source=>{
+      const link=document.createElement("a");
+      link.href=source.url;
+      link.textContent=source.title;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.className="grounding-link";
+      list.appendChild(link);
+    });
+    panel.appendChild(list);
+  }
+  if(typeof searchEntryPoint==="string"&&searchEntryPoint.trim()){
+    const frame=document.createElement("iframe");
+    frame.className="grounding-search-widget";
+    frame.title="اقتراحات بحث Google";
+    frame.setAttribute("sandbox","");
+    frame.referrerPolicy="no-referrer";
+    frame.srcdoc=searchEntryPoint;
+    panel.appendChild(frame);
+  }
+  root.appendChild(panel);
 }
 function add(text,kind,messageId=null,attachments=[]){
   const welcome=$("welcome"); if(welcome) welcome.remove();
@@ -633,6 +677,7 @@ $("form").onsubmit=async e=>{
     const answer=out.answer||"لم يصل رد من المساعد.";
     wait.innerHTML=formatText(answer);
     highlightMessageCode(wait);
+    appendGroundingSources(wait,out.sources,out.searchEntryPoint);
     currentMessages.push({role:"assistant",content:answer});
     const {data:savedAssistant,error:saveAssistantError}=await sb.from("yc_messages").insert({
       conversation_id:currentConversationId,
