@@ -61,6 +61,19 @@ body{background:radial-gradient(ellipse at 70% -20%,#0c3450 0,transparent 42%),v
 .yc-thinking-label{font-size:12px;letter-spacing:.2px;color:#a8c9d9}
 @keyframes ycCloudPulse{0%,70%,100%{opacity:.35;transform:translateY(1px) scale(.75)}35%{opacity:1;transform:translateY(-3px) scale(1.15)}}
 @media(prefers-reduced-motion:reduce){.yc-cloud-dot{animation:none;opacity:1}}
+/* YC attachments */
+.attachment-preview{display:flex;flex-wrap:wrap;gap:8px;padding:0 2px}
+.attachment-preview:empty{display:none}
+.attachment-chip{display:flex;align-items:center;gap:8px;max-width:100%;padding:7px 10px;border:1px solid #24536b;border-radius:11px;background:#0a2231;color:#d8f5ff;font-size:11px}
+.attachment-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+.attachment-chip button{border:0;background:transparent;color:#ff9ca9;font-size:16px;padding:0 2px}
+.message-attachments{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.message-attachment{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid #1b526d;border-radius:9px;background:#0b2636;color:#bfeeff;font-size:11px;max-width:100%}
+.message-attachment span{overflow-wrap:anywhere}
+.composer-tools{display:flex;align-items:center;gap:9px;min-width:0}
+.attach-btn{width:36px;height:36px;flex:0 0 36px;border:1px solid #24536b;border-radius:11px;background:#0b2636;color:#9de7ff;font-size:18px}
+.attach-btn:hover{border-color:#12bfff;box-shadow:0 0 15px #00b7ff22}
+@media(max-width:600px){.composer-hint{font-size:9px}.attachment-chip span{max-width:145px}}
 </style></head>
 <body>
 <section id="auth" class="auth-screen"><div class="auth-card">
@@ -92,7 +105,7 @@ body{background:radial-gradient(ellipse at 70% -20%,#0c3450 0,transparent 42%),v
 <button class="suggestion" type="button" data-prompt="ساعدني في تنظيم فكرة وتحويلها إلى خطة عملية"><b>🧠 رتّب أفكارك</b><small>حوّل الفكرة إلى خطة</small></button>
 <button class="suggestion" type="button" data-prompt="اكتب لي كوداً نظيفاً واشرح طريقة عمله"><b>⌘ البرمجة والتقنية</b><small>كود ومراجعة وحل مشكلات</small></button>
 <button class="suggestion" type="button" data-prompt="اقترح أفكاراً إبداعية لمشروع جديد"><b>✦ ابتكر شيئاً</b><small>أفكار ومحتوى ومشاريع</small></button></div></div></div>
-<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off"></textarea><div class="composer-bottom"><span class="composer-hint">YC قد يخطئ أحياناً — راجع المعلومات المهمة.</span><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
+<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,text/plain,text/csv,application/json,video/mp4,video/webm,video/quicktime" hidden><span class="composer-hint">صور · PDF · ملفات نصية · فيديو (حتى 15MB للملف)</span></div><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
 <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><h3 id="modalTitle">تأكيد</h3><p id="modalMessage"></p><div class="modal-actions"><button id="modalCancel" type="button">إلغاء</button><button id="modalConfirm" class="danger" type="button">تأكيد</button></div></div></div>
 <script>
 const SUPABASE_URL="https://rgqbihrsimcbllyokdvx.supabase.co";
@@ -106,10 +119,62 @@ let conversations=[];
 let currentRole="user";
 let currentPlan="free";
 let pendingModalAction=null;
+let pendingAttachments=[];
 
 function status(t){$("authStatus").textContent=t}
 function escapeHtml(value){
   return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function getAttachmentMime(file){
+  if(file.type)return file.type;
+  const ext=file.name.toLowerCase().split(".").pop();
+  return ({jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",gif:"image/gif",pdf:"application/pdf",txt:"text/plain",csv:"text/csv",json:"application/json",mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime"})[ext]||"";
+}
+function attachmentIcon(mime){
+  if(mime.startsWith("image/"))return "🖼️";
+  if(mime.startsWith("video/"))return "🎬";
+  if(mime==="application/pdf")return "📕";
+  return "📄";
+}
+function renderPendingAttachments(){
+  const box=$("attachmentPreview");box.innerHTML="";
+  pendingAttachments.forEach((item,index)=>{
+    const chip=document.createElement("div");chip.className="attachment-chip";
+    const name=document.createElement("span");name.textContent=attachmentIcon(item.mimeType)+" "+item.file.name;
+    const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.title="إزالة الملف";
+    remove.onclick=()=>{pendingAttachments.splice(index,1);renderPendingAttachments();};
+    chip.append(name,remove);box.appendChild(chip);
+  });
+}
+$("attachBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=()=>{
+  const allowed=["image/jpeg","image/png","image/webp","image/gif","application/pdf","text/plain","text/csv","application/json","video/mp4","video/webm","video/quicktime"];
+  for(const file of Array.from($("fileInput").files||[])){
+    const mimeType=getAttachmentMime(file);
+    if(!allowed.includes(mimeType)){openModal("نوع ملف غير مدعوم","ارفع صورة أو PDF أو TXT أو CSV أو JSON أو فيديو MP4/WebM/MOV.","حسناً",null);continue;}
+    if(file.size>15*1024*1024){openModal("الملف كبير","الحد الأقصى لكل ملف 15 ميجابايت.","حسناً",null);continue;}
+    if(pendingAttachments.length>=5){openModal("وصلت للحد الأقصى","يمكنك إرفاق 5 ملفات في الرسالة الواحدة.","حسناً",null);break;}
+    pendingAttachments.push({file,mimeType});
+  }
+  $("fileInput").value="";renderPendingAttachments();
+};
+async function uploadPendingAttachments(){
+  const uploaded=[];
+  for(const item of pendingAttachments){
+    const safeName=item.file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,90)||"attachment";
+    const path=currentUser.id+"/"+currentConversationId+"/"+crypto.randomUUID()+"-"+safeName;
+    const {error}=await sb.storage.from("yc-attachments").upload(path,item.file,{
+      contentType:item.mimeType,cacheControl:"3600",upsert:false
+    });
+    if(error)throw new Error("تعذر رفع "+item.file.name+": "+error.message);
+    uploaded.push({name:item.file.name,mimeType:item.mimeType,path,size:item.file.size});
+  }
+  pendingAttachments=[];renderPendingAttachments();
+  return uploaded;
+}
+function attachmentMarkup(attachments){
+  if(!Array.isArray(attachments)||!attachments.length)return "";
+  return '<div class="message-attachments">'+attachments.map(a=>'<span class="message-attachment">'+attachmentIcon(String(a.mimeType||""))+' <span>'+escapeHtml(a.name||"مرفق")+'</span></span>').join("")+'</div>';
 }
 function formatText(value){
   const chunks=String(value).split(/```/);
@@ -128,12 +193,13 @@ function formatText(value){
     return safe.replace(/\n/g,"<br>");
   }).join("");
 }
-function add(text,kind,messageId=null){
+function add(text,kind,messageId=null,attachments=[]){
   const welcome=$("welcome"); if(welcome) welcome.remove();
   const row=document.createElement("div");
   row.className="msg-row "+(kind==="user"?"user-row":"bot-row");
   const avatar=document.createElement("div"); avatar.className="msg-avatar"; avatar.textContent=kind==="user"?"أنت":"YC";
-  const content=document.createElement("div"); content.className="msg-content"; content.innerHTML=kind==="user"?escapeHtml(text):formatText(text);
+  const content=document.createElement("div"); content.className="msg-content";
+  content.innerHTML=(kind==="user"?escapeHtml(text):formatText(text))+attachmentMarkup(attachments);
   row.append(avatar,content); $("messages").appendChild(row);
   $("messages").scrollTop=$("messages").scrollHeight;
   return content;
@@ -320,14 +386,14 @@ async function openConversation(id){
   document.querySelector(".composer-wrap").style.display="";
   $("chatTitle").textContent=c.title||"محادثة جديدة";
   const {data,error}=await sb.from("yc_messages")
-    .select("id,role,content")
+    .select("id,role,content,attachments")
     .eq("conversation_id",id)
     .order("created_at",{ascending:true});
   if(error){add("تعذر تحميل المحادثة: "+error.message,"bot");return}
   currentConversationId=id;
-  currentMessages=(data||[]).map(m=>({id:m.id,role:m.role,content:m.content}));
+  currentMessages=(data||[]).map(m=>({id:m.id,role:m.role,content:m.content,attachments:m.attachments||[]}));
   $("messages").innerHTML="";
-  currentMessages.forEach(m=>add(m.content,m.role==="user"?"user":"bot",m.id));
+  currentMessages.forEach(m=>add(m.content,m.role==="user"?"user":"bot",m.id,m.attachments||[]));
   if(!currentMessages.length)clearMessages();
   $("chatTitle").textContent=c.title||"محادثة جديدة";
   renderConversationList();
@@ -377,16 +443,19 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-prompt]");
 $("form").onsubmit=async e=>{
   e.preventDefault();
   const prompt=$("prompt").value.trim();
-  if(!prompt||!currentUser)return;
+  if((!prompt&&!pendingAttachments.length)||!currentUser)return;
+  const messageText=prompt||"من فضلك افحص المرفقات المرفقة وساعدني فيها.";
   $("prompt").value="";
   $("send").disabled=true;
-  const userMessageContent=add(prompt,"user");
-  currentMessages.push({role:"user",content:prompt});
+  const pendingMeta=pendingAttachments.map(x=>({name:x.file.name,mimeType:x.mimeType,size:x.file.size}));
+  const userMessageContent=add(messageText,"user",null,pendingMeta);
+  const userEntry={role:"user",content:messageText,attachments:[]};
+  currentMessages.push(userEntry);
   const wait=add("","bot");
   wait.innerHTML='<span class="yc-thinking" role="status" aria-label="YC يفكر"><span class="yc-cloud"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M11 23h19a7 7 0 0 0 .5-14A10 10 0 0 0 11 11a6 6 0 0 0 0 12Z"/></svg><i class="yc-cloud-dot"></i><i class="yc-cloud-dot"></i><i class="yc-cloud-dot"></i></span><span class="yc-thinking-label">YC بيفكر</span></span>';
   try{
     if(!currentConversationId){
-      const title=prompt.length>48?prompt.slice(0,48)+"…":prompt;
+      const title=messageText.length>48?messageText.slice(0,48)+"…":messageText;
       const {data:created,error:createError}=await sb.from("yc_conversations")
         .insert({user_id:currentUser.id,title})
         .select("id,title,updated_at").single();
@@ -396,11 +465,15 @@ $("form").onsubmit=async e=>{
       conversations.unshift(created);
       renderConversationList();
     }
+    const uploadedAttachments=await uploadPendingAttachments();
+    userEntry.attachments=uploadedAttachments;
+    userMessageContent.innerHTML=escapeHtml(messageText)+attachmentMarkup(uploadedAttachments);
     const {data:savedUser,error:saveUserError}=await sb.from("yc_messages").insert({
       conversation_id:currentConversationId,
       user_id:currentUser.id,
       role:"user",
-      content:prompt
+      content:messageText,
+      attachments:uploadedAttachments
     }).select("id").single();
     if(saveUserError)throw new Error("تعذر حفظ رسالتك: "+saveUserError.message);
     currentMessages[currentMessages.length-1].id=savedUser.id;
@@ -437,7 +510,7 @@ $("form").onsubmit=async e=>{
     await loadConversations();
   }catch(err){
     wait.textContent="حصل خطأ: "+(err?.message||"تعذر إكمال الطلب");
-    currentMessages.pop();
+    if(currentMessages[currentMessages.length-1]===userEntry)currentMessages.pop();
   }finally{
     $("send").disabled=false;
     $("prompt").focus();
