@@ -321,9 +321,9 @@ function appendGroundingSources(root,sources,searchEntryPoint){
   }
   root.appendChild(panel);
 }
-function responseStatus(answer,out){
+function responseStatus(answer,out,question){
   const hasSources=Array.isArray(out?.sources)&&out.sources.length>0;
-  const currentRequest=/(ابحث|دور|بحث|الجو|طقس|درجة الحرارة|سعر|اسعار|أسعار|بكام|متاح|موجود دلوقتي|آخر|اخر|حالي|اليوم|دلوقتي|حالياً|موقع|رابط|تحميل|تنزيل|لعبة|اخبار|أخبار|تحديث|إصدار|version|price|weather|forecast|latest|current|today|news|search|find|website|download|release|where can i buy)/i.test(messageText);
+  const currentRequest=/(ابحث|دور|بحث|الجو|طقس|درجة الحرارة|سعر|اسعار|أسعار|بكام|متاح|موجود دلوقتي|آخر|اخر|حالي|اليوم|دلوقتي|حالياً|موقع|رابط|تحميل|تنزيل|لعبة|اخبار|أخبار|تحديث|إصدار|version|price|weather|forecast|latest|current|today|news|search|find|website|download|release|where can i buy)/i.test(String(question||''));
   const uncertain=/(تقريباً|تقريبا|على الأرجح|غالباً|غالبا|قد يكون|ربما|لست متأكداً|غير مؤكد|لا أستطيع التأكد|approximately|likely|might be|possibly|uncertain)/i.test(String(answer||""));
   if(hasSources&&!uncertain)return {type:"success",label:"✓ تم التحقق من مصادر الإنترنت"};
   if(currentRequest||uncertain)return {type:"partial",label:"◐ النتيجة تقريبية أو بدون مصادر كافية"};
@@ -692,7 +692,7 @@ $("form").onsubmit=async e=>{
     const out=await res.json();
     if(!res.ok)throw new Error(out.error||out.message||"تعذر الاتصال بالمساعد");
     const answer=out.answer||"لم يصل رد من المساعد.";
-    const resultStatus=responseStatus(answer,out);
+    const resultStatus=responseStatus(answer,out,messageText);
     wait.innerHTML=responseStatusMarkup(resultStatus.type,resultStatus.label)+formatText(answer);
     highlightMessageCode(wait);
     appendGroundingSources(wait,out.sources,out.searchEntryPoint);
