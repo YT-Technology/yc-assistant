@@ -93,6 +93,7 @@ let currentConversationId=null;
 let currentMessages=[];
 let conversations=[];
 let currentRole="user";
+let currentPlan="free";
 let pendingModalAction=null;
 
 function status(t){$("authStatus").textContent=t}
@@ -200,11 +201,29 @@ async function deleteConversation(id){
   conversations=conversations.filter(c=>c.id!==id);if(currentConversationId===id)newChat();renderConversationList();
  });
 }
+function renderPlanState(){
+ const names={free:"FREE",pro:"PRO",ultra:"ULTRA"};
+ const badge=document.querySelector(".profile-plan");
+ if(badge)badge.textContent=(currentRole==="admin"?"ADMIN · ":"")+"الخطة "+(names[currentPlan]||"FREE");
+ document.querySelectorAll(".choose-plan").forEach(btn=>{
+  const selected=btn.dataset.plan===currentPlan;
+  btn.disabled=selected;
+  btn.textContent=selected?"✓ باقتك الحالية":(currentPlan==="free"?"اشترك في "+btn.dataset.plan.toUpperCase():"الترقية إلى "+btn.dataset.plan.toUpperCase());
+  btn.style.opacity=selected?".72":"1";
+  btn.style.cursor=selected?"default":"pointer";
+ });
+}
 async function loadProfile(){
  const {data,error}=await sb.from("profiles").select("role,plan,display_name").eq("id",currentUser.id).single();
- if(error){console.warn(error.message);return;}currentRole=data.role||"user";
+ if(error){console.warn(error.message);return;}
+ currentRole=data.role||"user";
+ const {data:activeSubs,error:subError}=await sb.from("yc_subscriptions").select("plan,expires_at,started_at").eq("user_id",currentUser.id).eq("status","active").order("started_at",{ascending:false}).limit(5);
+ if(subError)console.warn("Subscription status:",subError.message);
+ const now=Date.now();
+ const active=(activeSubs||[]).find(s=>!s.expires_at||new Date(s.expires_at).getTime()>now);
+ currentPlan=active?.plan||data.plan||"free";
  $("adminNav").classList.toggle("visible",currentRole==="admin");
- document.querySelector(".profile-plan").textContent=(currentRole==="admin"?"ADMIN · ":"")+(data.plan||"free").toUpperCase();
+ renderPlanState();
 }
 function setAdminView(open){
  $("subscriptionsPanel").classList.add("hidden");$("adminPanel").classList.toggle("hidden",!open);$("messages").classList.toggle("hidden",open);
@@ -258,10 +277,10 @@ async function loadAdminData(){
 }
 $("adminPanel").addEventListener("click",async e=>{
  const g=e.target.closest("[data-grant]"),a=e.target.closest("[data-approve]"),r=e.target.closest("[data-reject]");
- if(g){const {error}=await sb.rpc("yc_admin_grant_subscription",{target_user:g.dataset.user,target_plan:g.dataset.grant,duration_days:30});if(error){openModal("فشل الترقية",error.message,"حسناً",null);return;}await loadAdminData();return;}
+ if(g){const {error}=await sb.rpc("yc_admin_grant_subscription",{target_user:g.dataset.user,target_plan:g.dataset.grant,duration_days:30});if(error){openModal("فشل الترقية",error.message,"حسناً",null);return;}if(g.dataset.user===currentUser.id)await loadProfile();await loadAdminData();return;}
  if(a){const {data:req,error:re}=await sb.from("subscription_requests").select("*").eq("id",a.dataset.approve).single();if(re||!req)return;
   const {error:ge}=await sb.rpc("yc_admin_grant_subscription",{target_user:req.user_id,target_plan:req.requested_plan,duration_days:30});if(ge){openModal("تعذرت الموافقة",ge.message,"حسناً",null);return;}
-  const {error}=await sb.from("subscription_requests").update({status:"approved",reviewed_at:new Date().toISOString()}).eq("id",req.id);if(error){openModal("تم التفعيل لكن تحديث الطلب فشل",error.message,"حسناً",null);return;}await loadAdminData();return;}
+  const {error}=await sb.from("subscription_requests").update({status:"approved",reviewed_at:new Date().toISOString()}).eq("id",req.id);if(error){openModal("تم التفعيل لكن تحديث الطلب فشل",error.message,"حسناً",null);return;}if(req.user_id===currentUser.id)await loadProfile();await loadAdminData();return;}
  if(r){const {error}=await sb.from("subscription_requests").update({status:"rejected",reviewed_at:new Date().toISOString()}).eq("id",r.dataset.reject);if(error){openModal("تعذر رفض الطلب",error.message,"حسناً",null);return;}await loadAdminData();}
 });
 $("createCode").onclick=async()=>{
