@@ -347,7 +347,7 @@ function decodeSavedStatus(content,attachments=[]){
   const match=String(content??"").match(/\n?\n?\[\[YC_STATUS:(success|partial|failed)\|([^\]]*)\]\]$/);
   const status=match?{_ycStatus:true,type:match[1],label:match[2]}:
     (Array.isArray(attachments)?attachments.find(a=>a?._ycStatus):null);
-  return {content:match?String(content).slice(0,match.index).replace(/\\n+$/,""):String(content??""),status};
+  return {content:match?String(content).slice(0,match.index).replace(/\n+$/,""):String(content??""),status};
 }
 function add(text,kind,messageId=null,attachments=[]){
   const welcome=$("welcome"); if(welcome) welcome.remove();
