@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050914"><title>YC Assistant</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark;--bg:#050914;--panel:#0b1425;--line:#172b48;--blue:#168cff;--cyan:#45d8ff;--muted:#91a5c2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#103b70 0,transparent 48%),var(--bg);color:#edf6ff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}.shell{max-width:1050px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;padding:12px 4px 24px}.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(140deg,#1a9cff,#063b80);display:grid;place-items:center;box-shadow:0 0 28px #168cff55;font-weight:900}
+.pill{border:1px solid #1c3b5e;color:#80caff;padding:8px 13px;border-radius:30px;font-size:12px}
+main{display:grid;grid-template-columns:1fr 290px;gap:18px}.chat,.side,.auth{background:linear-gradient(145deg,#0d1a2dE8,#08111fF2);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 70px #0006}.chat{min-height:70vh;display:flex;flex-direction:column;overflow:hidden}.chathead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.chathead small,.muted{color:var(--muted)}#messages{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1;overflow:auto;max-height:56vh}.msg{max-width:85%;padding:13px 16px;border-radius:17px;line-height:1.8;white-space:pre-wrap}.user{align-self:flex-start;background:#103e70;border:1px solid #1a67a8}.bot{align-self:flex-end;background:#101e31;border:1px solid #203957}.composer{padding:15px;display:flex;gap:10px;border-top:1px solid var(--line)}input{background:#07101e;color:white;border:1px solid #203957;border-radius:13px;padding:14px;outline:none;min-width:0}input:focus{border-color:var(--blue)}#prompt{flex:1}button{border:0;border-radius:13px;background:linear-gradient(120deg,#168cff,#0756b4);color:white;padding:0 22px;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}.side{padding:22px;height:max-content}.side h2{font-size:17px}.side p{color:var(--muted);line-height:1.9;font-size:13px}.feature{padding:12px 0;border-top:1px solid var(--line);font-size:13px}.auth{max-width:420px;margin:7vh auto;padding:26px}.auth h1{font-size:23px}.auth input{width:100%;margin:7px 0}.auth button{width:100%;padding:14px;margin-top:10px}.switch{background:transparent;border:1px solid var(--line);margin-top:9px!important}.hidden{display:none!important}.status{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+@media(max-width:760px){main{grid-template-columns:1fr}.side{order:2}.chat{min-height:68vh}.shell{padding:12px}.top{padding-bottom:15px}#messages{max-height:54vh}.msg{max-width:94%}.composer{padding:10px}.composer button{padding:0 16px}}
+</style></head>
+<body><div class="shell">
+<header class="top"><div class="brand"><div class="logo">YC</div><span>YC Assistant</span></div><span class="pill">AI · FREE</span></header>
+<section id="auth" class="auth"><h1>أهلاً بك في YC Assistant</h1><p class="muted">سجّل الدخول وابدأ محادثتك.</p><input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="email"><input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password"><button id="login">تسجيل الدخول</button><button id="signup" class="switch">إنشاء حساب جديد</button><div id="authStatus" class="status">أكمل إعداد بيانات Supabase داخل الملف لتفعيل الحسابات.</div></section>
+<main id="app" class="hidden"><section class="chat"><div class="chathead"><div><b>محادثة جديدة</b><br><small id="who">متصل</small></div><button id="logout" class="switch" style="padding:9px 13px;margin:0">خروج</button></div><div id="messages"><div class="msg bot">أهلاً! أنا YC Assistant. اكتب سؤالك للبدء.</div></div><form id="form" class="composer"><input id="prompt" placeholder="اكتب رسالتك هنا..." autocomplete="off"><button id="send">إرسال</button></form></section><aside class="side"><h2>مساعدك الذكي</h2><p>واجهة YC Assistant الجديدة بتصميم داكن وأزرق نيون، جاهزة للويب والموبايل.</p><div class="feature">✦ محادثة ذكية</div><div class="feature">✦ حساب شخصي</div><div class="feature">✦ تصميم Liquid Glass</div><p id="configNote">يلزم ربط مشروع Supabase لتشغيل تسجيل الدخول والذكاء الاصطناعي.</p></aside></main>
+</div>
+<script>
+const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
+const configured=SUPABASE_URL.startsWith("https://")&&SUPABASE_ANON_KEY!=="YOUR_SUPABASE_ANON_KEY";
+const sb=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const $=id=>document.getElementById(id);
+function status(t){$("authStatus").textContent=t}
+function add(text,kind){const el=document.createElement("div");el.className="msg "+kind;el.textContent=text;$("messages").appendChild(el);$("messages").scrollTop=$("messages").scrollHeight;return el}
+function show(user){$("auth").classList.toggle("hidden",!!user);$("app").classList.toggle("hidden",!user);if(user)$("who").textContent=user.email||"حساب YC"}
+async function refresh(){if(!sb)return;const {data}=await sb.auth.getSession();show(data.session?.user)}
+$("login").onclick=async()=>{if(!sb)return status("الإعداد ناقص: أضف Supabase URL و anon key في أعلى ملف index.html.");const {error}=await sb.auth.signInWithPassword({email:$("email").value,password:$("password").value});status(error?error.message:"تم تسجيل الدخول");await refresh()};
+$("signup").onclick=async()=>{if(!sb)return status("الإعداد ناقص: أضف Supabase URL و anon key في أعلى ملف index.html.");const {error}=await sb.auth.signUp({email:$("email").value,password:$("password").value});status(error?error.message:"تم إنشاء الحساب. افحص بريدك إذا طُلب تأكيده.")};
+$("logout").onclick=async()=>{await sb?.auth.signOut();show(null)};
+$("form").onsubmit=async e=>{e.preventDefault();const prompt=$("prompt").value.trim();if(!prompt)return;$("prompt").value="";add(prompt,"user");const wait=add("جاري التفكير...","bot");$("send").disabled=true;try{const {data}=await sb.auth.getSession();const res=await fetch(SUPABASE_URL+"/functions/v1/yc-chat",{method:"POST",headers:{ "Content-Type":"application/json","Authorization":"Bearer "+data.session.access_token,"apikey":SUPABASE_ANON_KEY},body:JSON.stringify({messages:[{role:"user",content:prompt}]})});const out=await res.json();if(!res.ok)throw new Error(out.error||out.message||"تعذر الاتصال بالمساعد");wait.textContent=out.answer||"لم يصل رد من المساعد."}catch(err){wait.textContent="حصل خطأ: "+err.message}finally{$("send").disabled=false}};
+if(!configured){$("configNote").textContent="الواجهة اتنشرت، لكن يلزم وضع Supabase Project URL و anon key لتفعيل الحسابات والمحادثة."}
+if(sb){sb.auth.onAuthStateChange((_e,s)=>show(s?.user));refresh()}
+</script></body></html>
