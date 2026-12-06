@@ -518,41 +518,74 @@ function setAuthView(view){
   $("signupView").classList.toggle("hidden",!signup);
   status(signup?"اكتب بياناتك لإنشاء حساب جديد.":"سجّل الدخول لمتابعة محادثاتك.");
   const focusId=signup?"signupEmail":"email";
-  setTimeout(()=>$ (focusId)?.focus(),0);
+  setTimeout(() => $(focusId)?.focus(), 0);
 }
-$("signup").onclick=()=>setAuthView("signup");
-$("backToLogin").onclick=()=>setAuthView("login");
-$("loginForm").onsubmit=async e=>{
+function setAuthBusy(buttonId,busy,label){
+  const button=$(buttonId);
+  button.disabled=busy;
+  button.textContent=busy?label:(buttonId==="login"?"تسجيل الدخول":"إنشاء الحساب");
+}
+function authErrorMessage(error){
+  const message=String(error?.message||"");
+  if(/Invalid login credentials/i.test(message)) return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+  if(/Email not confirmed/i.test(message)) return "أكد بريدك الإلكتروني من رسالة Supabase ثم حاول تسجيل الدخول.";
+  if(/User already registered/i.test(message)) return "هذا البريد مسجل بالفعل. ارجع وسجّل الدخول.";
+  if(/Password should be at least/i.test(message)) return "كلمة المرور لازم تكون 6 أحرف على الأقل.";
+  if(/rate limit/i.test(message)) return "محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.";
+  return message || "حصل خطأ غير متوقع. حاول مرة أخرى.";
+}
+$("signup").addEventListener("click",()=>setAuthView("signup"));
+$("backToLogin").addEventListener("click",()=>setAuthView("login"));
+$("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const button=$("login");button.disabled=true;button.textContent="جارٍ تسجيل الدخول...";
-  const {data,error}=await sb.auth.signInWithPassword({
-    email:$("email").value.trim(),
-    password:$("password").value
-  });
-  button.disabled=false;button.textContent="تسجيل الدخول";
-  if(error){status(error.message);return;}
-  status("تم تسجيل الدخول بنجاح.");
-  currentUser=data.user||data.session?.user||null;
-  await refresh();
-};
-$("signupForm").onsubmit=async e=>{
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  setAuthBusy("login",true,"جارٍ تسجيل الدخول...");
+  try{
+    const {data,error}=await sb.auth.signInWithPassword({email,password});
+    if(error) throw error;
+    currentUser=data.user||data.session?.user||null;
+    if(!currentUser) throw new Error("لم يتم إنشاء جلسة دخول. تحقق من تأكيد البريد.");
+    status("تم تسجيل الدخول بنجاح.");
+    await refresh();
+  }catch(error){
+    status(authErrorMessage(error));
+    console.error("YC login error:",error);
+  }finally{
+    setAuthBusy("login",false);
+  }
+});
+$("signupForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const email=$("signupEmail").value.trim();
   const password=$("signupPassword").value;
   const confirmation=$("signupPasswordConfirm").value;
   if(password.length<6){status("كلمة المرور لازم تكون 6 أحرف على الأقل.");return;}
   if(password!==confirmation){status("كلمتا المرور غير متطابقتين.");$("signupPasswordConfirm").focus();return;}
-  const button=$("createAccount");button.disabled=true;button.textContent="جارٍ إنشاء الحساب...";
-  const {data,error}=await sb.auth.signUp({email,password});
-  button.disabled=false;button.textContent="إنشاء الحساب";
-  if(error){status(error.message);return;}
-  if(data.session){
-    status("تم إنشاء الحساب وتسجيل الدخول بنجاح.");
-    await refresh();
-  }else{
-    status("تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.");
+  setAuthBusy("createAccount",true,"جارٍ إنشاء الحساب...");
+  try{
+    const {data,error}=await sb.auth.signUp({
+      email,
+      password,
+      options:{emailRedirectTo:window.location.origin+window.location.pathname}
+    });
+    if(error) throw error;
+    if(data.session){
+      status("تم إنشاء الحساب وتسجيل الدخول بنجاح.");
+      currentUser=data.user||data.session.user;
+      await refresh();
+    }else if(data.user?.identities?.length===0){
+      status("هذا البريد مسجل بالفعل. ارجع وسجّل الدخول.");
+    }else{
+      status("تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.");
+    }
+  }catch(error){
+    status(authErrorMessage(error));
+    console.error("YC signup error:",error);
+  }finally{
+    setAuthBusy("createAccount",false);
   }
-};
+});
 $("logout").onclick=async()=>{
   await sb.auth.signOut();
   show(null);
