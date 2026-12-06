@@ -319,7 +319,7 @@ function show(user){
     conversations=[];
   }
 }
-async function refresh(){
+async async function refresh(){
   const {data,error}=await sb.auth.getSession();
   if(error){status(error.message);return}
   currentUser=data.session?.user||null;
