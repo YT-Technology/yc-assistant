@@ -178,7 +178,7 @@ body{background:radial-gradient(ellipse at 70% -20%,#0c3450 0,transparent 42%),v
 <script>
 const SUPABASE_URL="https://rgqbihrsimcbllyokdvx.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_OTZXbZj6Q9BR8JADhwL6Qw_Ks5bewXw";
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{storageKey:"yc-assistant-auth-v2",autoRefreshToken:true,persistSession:true,detectSessionInUrl:false}});
 const $=id=>document.getElementById(id);
 let deferredInstallPrompt=null;
 window.addEventListener("beforeinstallprompt",event=>{
