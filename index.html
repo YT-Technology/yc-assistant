@@ -875,23 +875,36 @@ sb.auth.onAuthStateChange((event,session)=>{
 });
 const promptBox=$("prompt");
 promptBox.addEventListener("input",()=>{promptBox.style.height="auto";promptBox.style.height=Math.min(promptBox.scrollHeight,150)+"px";});
-// Reliable Enter submission: bind directly to each form (desktop + mobile keyboards).
+// Enter-key compatibility for physical and virtual keyboards.
 function bindEnterSubmit(formId){
   const form=$(formId);
   if(!form)return;
-  form.addEventListener("keydown",e=>{
-    const isEnter=e.key==="Enter"||e.keyCode===13;
+  const submitEnter=e=>{
+    const target=e.target;
+    const isEnter=e.key==="Enter"||e.code==="Enter"||e.keyCode===13||e.which===13;
     if(!isEnter||e.shiftKey||e.isComposing||e.keyCode===229)return;
-    if(!(e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement))return;
+    if(!(target instanceof HTMLInputElement||target instanceof HTMLTextAreaElement))return;
+    if(formId==="form"&&target instanceof HTMLTextAreaElement&&e.shiftKey)return;
     e.preventDefault();
-    e.stopPropagation();
+    e.stopImmediatePropagation();
+    if(form.dataset.ycEnterPending==="1")return;
+    form.dataset.ycEnterPending="1";
     const submit=form.querySelector('button[type="submit"]');
-    if(submit&&!submit.disabled)form.requestSubmit(submit);
-  },true);
+    if(submit&&!submit.disabled){
+      if(typeof form.requestSubmit==="function")form.requestSubmit(submit);
+      else submit.click();
+    }
+    window.setTimeout(()=>{delete form.dataset.ycEnterPending;},350);
+  };
+  ["keydown","keypress","keyup"].forEach(type=>form.addEventListener(type,submitEnter,true));
 }
 bindEnterSubmit("loginForm");
 bindEnterSubmit("signupForm");
 bindEnterSubmit("form");
+$("email").setAttribute("enterkeyhint","next");
+$("password").setAttribute("enterkeyhint","go");
+$("signupPasswordConfirm").setAttribute("enterkeyhint","go");
+$("prompt").setAttribute("enterkeyhint","send");
 
 if("serviceWorker" in navigator && location.protocol==="https:"){
  window.addEventListener("load",async()=>{
