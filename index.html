@@ -865,7 +865,13 @@ $("form").onsubmit=async e=>{
 // Keep this callback synchronous. Supabase auth callbacks must not start
 // other Supabase requests while the auth lock is being processed.
 sb.auth.onAuthStateChange((event,session)=>{
-  setAuthenticatedUser(session?.user||null);
+  // Ignore transient auth events without a session. Only an explicit
+  // SIGNED_OUT event should switch the interface back to the login screen.
+  if(session?.user){
+    setAuthenticatedUser(session.user);
+  }else if(event==="SIGNED_OUT"){
+    setAuthenticatedUser(null);
+  }
 });
 const promptBox=$("prompt");
 promptBox.addEventListener("input",()=>{promptBox.style.height="auto";promptBox.style.height=Math.min(promptBox.scrollHeight,150)+"px";});
