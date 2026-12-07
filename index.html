@@ -191,6 +191,8 @@ window.addEventListener("appinstalled",()=>{
  window.__ycInstallPrompt=null;
 });
 let currentUser=null;
+let isSendingMessage=false;
+let manualSignOutInProgress=false;
 let currentConversationId=null;
 let currentMessages=[];
 let conversations=[];
@@ -715,7 +717,9 @@ $("signupForm").addEventListener("submit",async e=>{
   }
 });
 $("logout").onclick=async()=>{
+  manualSignOutInProgress=true;
   await sb.auth.signOut();
+  manualSignOutInProgress=false;
   show(null);
 };
 $("newChat").onclick=newChat;
@@ -767,7 +771,7 @@ $("accountToggle").onclick=()=>$("accountMenu").classList.toggle("hidden");
  $("uploadAvatarButton").onclick=()=>$("avatarFile").click();
  $("avatarFile").onchange=()=>{const file=$("avatarFile").files?.[0];if(!file||!currentUser)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>2*1024*1024){openModal("صورة غير صالحة","اختر PNG أو JPG أو WEBP بحجم أقل من 2MB.","حسناً",null);return;}const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem("yc-avatar-"+currentUser.id,String(reader.result));renderAvatar();}catch(e){openModal("تعذر حفظ الصورة","مساحة التخزين المحلية غير كافية. جرّب صورة أصغر.","حسناً",null);}};reader.readAsDataURL(file);};
  applyLanguage(localStorage.getItem("yc-language")||"ar");
-$("topLogout").onclick=async()=>{await sb.auth.signOut();$("accountMenu").classList.add("hidden");show(null);};
+$("topLogout").onclick=async()=>{manualSignOutInProgress=true;await sb.auth.signOut();manualSignOutInProgress=false;$("accountMenu").classList.add("hidden");show(null);};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-prompt]");if(b){$("prompt").value=b.dataset.prompt;$("prompt").focus();}});
 
 $("form").onsubmit=async e=>{
@@ -777,6 +781,7 @@ $("form").onsubmit=async e=>{
   const messageText=prompt||"من فضلك افحص المرفقات المرفقة وساعدني فيها.";
   $("prompt").value="";
   $("send").disabled=true;
+  isSendingMessage=true;
   const pendingMeta=pendingAttachments.map(x=>({name:x.file.name,mimeType:x.mimeType,size:x.file.size}));
   const userMessageContent=add(messageText,"user",null,pendingMeta);
   const userEntry={role:"user",content:messageText,attachments:[]};
@@ -808,8 +813,13 @@ $("form").onsubmit=async e=>{
     if(saveUserError)throw new Error("تعذر حفظ رسالتك: "+saveUserError.message);
     currentMessages[currentMessages.length-1].id=savedUser.id;
 
-    const {data:sessionData,error:sessionError}=await sb.auth.getSession();
-    if(sessionError||!sessionData.session)throw new Error("انتهت الجلسة. سجّل الدخول مرة أخرى.");
+    let {data:sessionData,error:sessionError}=await sb.auth.getSession();
+    if(sessionError||!sessionData.session){
+      const refreshed=await sb.auth.refreshSession();
+      sessionData=refreshed.data;
+      sessionError=refreshed.error;
+    }
+    if(sessionError||!sessionData?.session)throw new Error("تعذر استعادة جلسة الدخول. سجّل الخروج ثم ادخل مرة أخرى.");
     const res=await fetch(SUPABASE_URL+"/functions/v1/yc-chat",{
       method:"POST",
       headers:{
@@ -858,6 +868,7 @@ $("form").onsubmit=async e=>{
       else console.error("Failed response save:",saveFailureError.message);
     }
   }finally{
+    isSendingMessage=false;
     $("send").disabled=false;
     $("prompt").focus();
   }
@@ -870,7 +881,13 @@ sb.auth.onAuthStateChange((event,session)=>{
   if(session?.user){
     setAuthenticatedUser(session.user);
   }else if(event==="SIGNED_OUT"){
-    setAuthenticatedUser(null);
+    if(manualSignOutInProgress){
+      setAuthenticatedUser(null);
+    }else if(isSendingMessage){
+      status("جلسة الدخول بتتجدد؛ جاري محاولة استعادتها...");
+    }else{
+      setAuthenticatedUser(null);
+    }
   }
 });
 const promptBox=$("prompt");
