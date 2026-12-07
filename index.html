@@ -749,7 +749,7 @@ $("accountToggle").onclick=()=>$("accountMenu").classList.toggle("hidden");
  document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";
  const set=(id,v)=>{const n=$(id);if(n)n.textContent=v;};
  set("newChat",t.newChat);$("newChat").lastElementChild.textContent=t.newChat;set("installApp",t.install);
- document.querySelector(".side-label").textContent=t.history;set("adminNav",t.admin);set("subscriptionsNav",t.plans);set("logout", "↪");$("logout").title=t.logout;$("accountToggle").title=t.account;set("topLogout",t.logout);set("languageToggle",t.language);set("uploadAvatarButton",t.upload);
+ const sideLabel=document.querySelector(".side-label");if(sideLabel)sideLabel.textContent=t.history;set("adminNav",t.admin);set("subscriptionsNav",t.plans);set("logout", "↪");$("logout").title=t.logout;$("accountToggle").title=t.account;set("topLogout",t.logout);set("languageToggle",t.language);set("uploadAvatarButton",t.upload);
  const txt=(sel,v)=>{const n=document.querySelector(sel);if(n)n.textContent=v;};
  txt(".brand-sub",en?"Think beyond limits":"فكّر بلا حدود");
  txt("#loginView h1",t.loginTitle);txt("#loginView p",t.loginSub);txt("#signupView h1",t.signupTitle);txt("#signupView p",t.signupSub);
