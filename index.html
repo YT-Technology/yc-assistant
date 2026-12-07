@@ -875,7 +875,18 @@ sb.auth.onAuthStateChange((event,session)=>{
 });
 const promptBox=$("prompt");
 promptBox.addEventListener("input",()=>{promptBox.style.height="auto";promptBox.style.height=Math.min(promptBox.scrollHeight,150)+"px";});
-promptBox.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("form").requestSubmit();}});
+// Consistent Enter-key submission for login, signup, and chat on desktop and mobile.
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Enter"||e.shiftKey||e.isComposing||e.keyCode===229)return;
+  const target=e.target;
+  if(!(target instanceof HTMLElement))return;
+  const form=target.closest("form");
+  if(!form||!["loginForm","signupForm","form"].includes(form.id))return;
+  if(!target.matches("input,textarea"))return;
+  e.preventDefault();
+  e.stopPropagation();
+  if(!form.querySelector('button[type="submit"]:disabled'))form.requestSubmit();
+},true);
 
 if("serviceWorker" in navigator && location.protocol==="https:"){
  window.addEventListener("load",async()=>{
