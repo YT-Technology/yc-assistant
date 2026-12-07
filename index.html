@@ -876,18 +876,16 @@ $("form").onsubmit=async e=>{
 // Keep this callback synchronous. Supabase auth callbacks must not start
 // other Supabase requests while the auth lock is being processed.
 sb.auth.onAuthStateChange((event,session)=>{
-  // Ignore transient auth events without a session. Only an explicit
-  // SIGNED_OUT event should switch the interface back to the login screen.
+  // A background token refresh can emit SIGNED_OUT transiently.
+  // Never send the user back to the login screen unless they explicitly
+  // pressed one of the logout buttons.
   if(session?.user){
     setAuthenticatedUser(session.user);
+  }else if(event==="SIGNED_OUT" && manualSignOutInProgress){
+    setAuthenticatedUser(null);
   }else if(event==="SIGNED_OUT"){
-    if(manualSignOutInProgress){
-      setAuthenticatedUser(null);
-    }else if(isSendingMessage){
-      status("جلسة الدخول بتتجدد؛ جاري محاولة استعادتها...");
-    }else{
-      setAuthenticatedUser(null);
-    }
+    console.warn("YC ignored an unexpected SIGNED_OUT event", {isSendingMessage});
+    status("انقطع تحديث الجلسة مؤقتاً؛ لم يتم تسجيل خروجك. حاول الإرسال مرة أخرى.");
   }
 });
 const promptBox=$("prompt");
