@@ -1872,7 +1872,8 @@ async function loadProfile(){
  currentPlan=active?.plan||"free";
  $("adminNav").classList.toggle("visible",currentRole==="admin");
  renderPlanState();
- await refreshUploadQuota();\n await refreshGeneratedFileQuota();
+ await refreshUploadQuota();
+ await refreshGeneratedFileQuota();
 }
 function setAdminView(open){
  $("subscriptionsPanel").classList.add("hidden");$("subscriptionsPanel").style.display="none";
