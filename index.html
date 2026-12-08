@@ -945,12 +945,15 @@ function setAuthenticatedUser(user){
     currentConversationId=null;
     currentMessages=[];
     conversations=[];
-    $("conversationList").innerHTML="";
+    const pinnedList=$("pinnedConversationList");if(pinnedList)pinnedList.replaceChildren();
+    const recentList=$("recentConversationList");if(recentList)recentList.replaceChildren();
     $("messages").innerHTML="";
     $("chatTitle").textContent="محادثة جديدة";
   }
   currentUser=user||null;
   show(currentUser);
+  // Refresh the redesigned sidebar safely; old conversationList node no longer exists.
+  renderConversationList();
 }
 async function refresh(){
   const {data,error}=await sb.auth.getSession();
@@ -995,10 +998,13 @@ function renderConversationList(){
   const pinnedIds=new Set(getPinnedConversationIds());
   const pinned=filtered.filter(c=>pinnedIds.has(c.id));
   const recent=filtered.filter(c=>!pinnedIds.has(c.id));
-  $("conversationCount").textContent=String(recent.length);
-  $("pinnedCount").textContent=String(pinned.length);
+  const recentCount=$("conversationCount");
+  const pinnedCount=$("pinnedCount");
+  if(recentCount)recentCount.textContent=String(recent.length);
+  if(pinnedCount)pinnedCount.textContent=String(pinned.length);
   const renderGroup=(list,items,emptyText)=>{
-    list.innerHTML="";
+    if(!list)return;
+    list.replaceChildren();
     if(!items.length){
       const empty=document.createElement("div");
       empty.className="history-empty compact-empty";
