@@ -966,8 +966,8 @@ button:focus-visible{outline:2px solid rgba(18,191,255,.72);outline-offset:3px}
 <section id="subscriptionsPanel" class="admin-panel hidden">
  <div class="admin-head"><div><h2>خطط YC</h2><p>المجانية: 4 ملفات يومياً · Pro: 8 · Ultra: 16 · Fast: 20</p></div><button id="subscriptionsBack" class="admin-action" type="button">العودة للمحادثات</button></div>
  <div class="plan-grid">
-  <article class="plan-card"><div class="plan-tag">STARTER</div><h3>YC Pro</h3><div class="plan-price">50 <small>جنيه / 30 يوم</small></div><ul><li>8 ملفات أو صور يومياً</li><li>حدود استخدام أعلى</li><li>أولوية أفضل في الاستخدام</li><li>تجربة YC محسّنة</li></ul><button class="choose-plan" data-plan="pro" type="button">اختيار Pro</button></article>
-  <article class="plan-card"><div class="plan-tag">FAST · 3 DAYS</div><h3>YC Fast</h3><div class="plan-price">40 <small>جنيه / 3 أيام</small></div><ul><li>20 ملفاً يومياً</li><li>رفع أسرع للمرفقات</li><li>تفعيل لمدة 3 أيام</li></ul><button class="choose-plan" data-plan="fast" type="button">اختيار Fast</button></article>\n  <article class="plan-card featured"><div class="plan-tag">ADVANCED</div><h3>YC Ultra</h3><div class="plan-price">100 <small>جنيه / 30 يوم</small></div><ul><li>16 ملفاً أو صورة يومياً</li><li>أعلى حدود استخدام متاحة</li><li>أولوية Ultra</li><li>أفضل تجربة متاحة</li></ul><button class="choose-plan" data-plan="ultra" type="button">اختيار Ultra</button></article>
+  <article class="plan-card"><div class="plan-tag">STARTER</div><h3>YC Pro</h3><div class="plan-price">50 <small>جنيه / 30 يوم</small></div><ul><li>نموذج Gemini 4 Argon المتقدم</li><li>استدلال أقوى للمهام المعقدة</li><li>برمجة وتحليل بمستوى أعلى</li><li>8 ملفات أو صور يومياً</li></ul><button class="choose-plan" data-plan="pro" type="button">اختيار Pro</button></article>
+  <article class="plan-card"><div class="plan-tag">FAST · 3 DAYS</div><h3>YC Fast</h3><div class="plan-price">40 <small>جنيه / 3 أيام</small></div><ul><li>نموذج Gemini 3.8 Flash الموجّه للبرمجة</li><li>مناسب لتطوير المواقع والتطبيقات</li><li>20 ملفاً يومياً</li><li>تفعيل لمدة 3 أيام</li></ul><button class="choose-plan" data-plan="fast" type="button">اختيار Fast</button></article>\n  <article class="plan-card featured"><div class="plan-tag">ADVANCED</div><h3>YC Ultra</h3><div class="plan-price">100 <small>جنيه / 30 يوم</small></div><ul><li>نموذج Gemini 4 Argon المتقدم</li><li>16 ملفاً أو صورة يومياً</li><li>أعلى حدود استخدام متاحة</li><li>أولوية Ultra</li></ul><button class="choose-plan" data-plan="ultra" type="button">اختيار Ultra</button></article>
  </div>
  <div class="admin-section payment-box"><h3>الدفع عبر فودافون كاش</h3><div class="cash-number"><span>01034968272</span><button id="copyCash" class="admin-action" type="button">نسخ الرقم</button></div><p>حوّل قيمة الخطة، ثم اكتب رقم العملية الموجود في رسالة تأكيد التحويل. لن يتم تفعيل الاشتراك إلا بعد مراجعة الأدمن.</p>
   <div class="admin-form"><select id="paymentPlan" class="admin-select"><option value="fast">Fast — 40 جنيه / 3 أيام</option><option value="pro">Pro — 50 جنيه</option><option value="ultra">Ultra — 100 جنيه</option></select><input id="paymentReference" class="admin-input" type="text" maxlength="100" placeholder="رقم العملية / Transaction ID"><button id="submitPayment" class="admin-action primary" type="button">إرسال طلب الاشتراك</button></div><div id="paymentStatus" class="status"></div>
@@ -1799,7 +1799,7 @@ async function loadProfile(){
  if(subError)console.warn("Subscription status:",subError.message);
  const now=Date.now();
  const active=(activeSubs||[]).find(s=>!s.expires_at||new Date(s.expires_at).getTime()>now);
- currentPlan=active?.plan||data.plan||"free";
+ currentPlan=active?.plan||"free";
  $("adminNav").classList.toggle("visible",currentRole==="admin");
  renderPlanState();
  await refreshUploadQuota();
