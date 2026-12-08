@@ -966,8 +966,8 @@ button:focus-visible{outline:2px solid rgba(18,191,255,.72);outline-offset:3px}
 <section id="subscriptionsPanel" class="admin-panel hidden">
  <div class="admin-head"><div><h2>خطط YC</h2><p>المجانية: 4 ملفات يومياً · Pro: 8 · Ultra: 16 · Fast: 20</p></div><button id="subscriptionsBack" class="admin-action" type="button">العودة للمحادثات</button></div>
  <div class="plan-grid">
-  <article class="plan-card"><div class="plan-tag">STARTER</div><h3>YC Pro</h3><div class="plan-price">50 <small>جنيه / 30 يوم</small></div><ul><li>نموذج Gemini 4 Argon المتقدم</li><li>استدلال أقوى للمهام المعقدة</li><li>برمجة وتحليل بمستوى أعلى</li><li>8 ملفات أو صور يومياً</li></ul><button class="choose-plan" data-plan="pro" type="button">اختيار Pro</button></article>
-  <article class="plan-card"><div class="plan-tag">FAST · 3 DAYS</div><h3>YC Fast</h3><div class="plan-price">40 <small>جنيه / 3 أيام</small></div><ul><li>نموذج Gemini 3.8 Flash الموجّه للبرمجة</li><li>مناسب لتطوير المواقع والتطبيقات</li><li>20 ملفاً يومياً</li><li>تفعيل لمدة 3 أيام</li></ul><button class="choose-plan" data-plan="fast" type="button">اختيار Fast</button></article>\n  <article class="plan-card featured"><div class="plan-tag">ADVANCED</div><h3>YC Ultra</h3><div class="plan-price">100 <small>جنيه / 30 يوم</small></div><ul><li>نموذج Gemini 4 Argon المتقدم</li><li>16 ملفاً أو صورة يومياً</li><li>أعلى حدود استخدام متاحة</li><li>أولوية Ultra</li></ul><button class="choose-plan" data-plan="ultra" type="button">اختيار Ultra</button></article>
+  <article class="plan-card"><div class="plan-tag">FREE · STARTER</div><h3>YC Free</h3><div class="plan-price">0 <small>جنيه / مجانًا</small></div><ul><li>محادثات يومية ومساعدة عامة</li><li>4 ملفات أو صور يوميًا</li><li>أوضاع المساعد الأساسية</li><li>بدون اشتراك</li></ul><button class="choose-plan" data-plan="free" type="button" disabled>باقتك المجانية</button></article>\n  <article class="plan-card"><div class="plan-tag">STARTER</div><h3>YC Pro</h3><div class="plan-price">50 <small>جنيه / 30 يوم</small></div><ul><li>نموذج Gemini 4 Argon المتقدم</li><li>استدلال أقوى للمهام المعقدة</li><li>برمجة وتحليل بمستوى أعلى</li><li>8 ملفات أو صور يومياً</li><li>اختيار YC Free أو YC Pro</li><li>استدلال متقدم للمهام المعقدة</li></ul><button class="choose-plan" data-plan="pro" type="button">اختيار Pro</button></article>
+  <article class="plan-card"><div class="plan-tag">FAST · 3 DAYS</div><h3>YC Fast</h3><div class="plan-price">40 <small>جنيه / 3 أيام</small></div><ul><li>نموذج Gemini 3.8 Flash الموجّه للبرمجة</li><li>مناسب لتطوير المواقع والتطبيقات</li><li>20 ملفاً يومياً · حتى 10 مرفقات بالرسالة</li><li>اختيار YC Free أو YC Fast</li><li>تفعيل لمدة 3 أيام</li></ul><button class="choose-plan" data-plan="fast" type="button">اختيار Fast</button></article>\n  <article class="plan-card featured"><div class="plan-tag">ADVANCED</div><h3>YC Ultra</h3><div class="plan-price">100 <small>جنيه / 30 يوم</small></div><ul><li>نموذج Gemini 4 Argon المتقدم</li><li>16 ملفاً أو صورة يومياً</li><li>أعلى حدود استخدام متاحة</li><li>اختيار Free وFast وPro</li><li>أولوية Ultra</li></ul><button class="choose-plan" data-plan="ultra" type="button">اختيار Ultra</button></article>
  </div>
  <div class="admin-section payment-box"><h3>الدفع عبر فودافون كاش</h3><div class="cash-number"><span>01034968272</span><button id="copyCash" class="admin-action" type="button">نسخ الرقم</button></div><p>حوّل قيمة الخطة، ثم اكتب رقم العملية الموجود في رسالة تأكيد التحويل. لن يتم تفعيل الاشتراك إلا بعد مراجعة الأدمن.</p>
   <div class="admin-form"><select id="paymentPlan" class="admin-select"><option value="fast">Fast — 40 جنيه / 3 أيام</option><option value="pro">Pro — 50 جنيه</option><option value="ultra">Ultra — 100 جنيه</option></select><input id="paymentReference" class="admin-input" type="text" maxlength="100" placeholder="رقم العملية / Transaction ID"><button id="submitPayment" class="admin-action primary" type="button">إرسال طلب الاشتراك</button></div><div id="paymentStatus" class="status"></div>
@@ -981,7 +981,7 @@ button:focus-visible{outline:2px solid rgba(18,191,255,.72);outline-offset:3px}
 <button class="suggestion" type="button" data-prompt="اكتب لي كوداً نظيفاً واشرح طريقة عمله"><b>⌘ البرمجة والتقنية</b><small>كود ومراجعة وحل مشكلات</small></button>
 <button class="suggestion" type="button" data-prompt="اقترح أفكاراً إبداعية لمشروع جديد"><b>✦ ابتكر شيئاً</b><small>أفكار ومحتوى ومشاريع</small></button></div></div></div>
 <button id="scrollToBottom" type="button" aria-label="النزول إلى آخر المحادثة" title="النزول إلى آخر المحادثة"><span class="scroll-down-arrow" aria-hidden="true">↓</span><span class="scroll-thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
-<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off" aria-label="اكتب رسالتك إلى YC" enterkeyhint="send"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><div class="composer-submit-group"><select id="ycMode" class="yc-mode-select" aria-label="وضع المساعد"><option value="general">عام</option><option value="tutor" title="شرح الدروس وحل الواجبات خطوة بخطوة">المدرّس</option><option value="coding">برمجة</option><option value="writing">كتابة</option><option value="summary">تلخيص</option></select><div class="model-picker-wrap"><button id="modelPicker" class="model-picker" type="button" aria-haspopup="listbox" aria-expanded="false" title="اختيار نموذج YC"><span class="model-picker-label">YC Smart</span><span class="model-picker-chevron" aria-hidden="true">⌄</span></button><div id="modelMenu" class="model-menu hidden" role="listbox" aria-label="نموذج YC"><div class="model-option selected" id="activeModelOption"><span><b id="activeModelName">YC Smart</b><small id="activeModelDescription">النموذج النشط في باقتك</small></span><span class="model-check">✓</span></div><div class="model-menu-divider"></div><div class="model-coming-soon" id="modelPlanNote">يتم اختيار النموذج تلقائيًا حسب باقتك النشطة.</div></div></div><button id="voiceInput" class="attach-btn voice-btn" type="button" aria-label="إملاء صوتي" title="التحدث إلى YC">🎙</button><button id="stop" class="stop-btn hidden" type="button" aria-label="إيقاف الرد" title="إيقاف الرد">■</button><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
+<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off" aria-label="اكتب رسالتك إلى YC" enterkeyhint="send"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><div class="composer-submit-group"><select id="ycMode" class="yc-mode-select" aria-label="وضع المساعد"><option value="general">عام</option><option value="tutor" title="شرح الدروس وحل الواجبات خطوة بخطوة">المدرّس</option><option value="coding">برمجة</option><option value="writing">كتابة</option><option value="summary">تلخيص</option></select><div class="model-picker-wrap"><button id="modelPicker" class="model-picker" type="button" aria-haspopup="listbox" aria-expanded="false" title="اختيار نموذج YC"><span class="model-picker-label">YC Smart</span><span class="model-picker-chevron" aria-hidden="true">⌄</span></button><div id="modelMenu" class="model-menu hidden" role="listbox" aria-label="نموذج YC"><div id="modelChoices"><button type="button" class="model-option" data-model-choice="free"><span><b>YC Free</b><small>للمحادثات اليومية</small></span><span class="model-check"></span></button><button type="button" class="model-option" data-model-choice="fast"><span><b>YC Fast</b><small>برمجة وتحليل الملفات</small></span><span class="model-lock">🔒</span></button><button type="button" class="model-option" data-model-choice="pro"><span><b>YC Pro</b><small>استدلال متقدم</small></span><span class="model-lock">🔒</span></button></div><div class="model-menu-divider"></div><div class="model-coming-soon" id="modelPlanNote"></div></div></div><button id="voiceInput" class="attach-btn voice-btn" type="button" aria-label="إملاء صوتي" title="التحدث إلى YC">🎙</button><button id="stop" class="stop-btn hidden" type="button" aria-label="إيقاف الرد" title="إيقاف الرد">■</button><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
 <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><h3 id="modalTitle">تأكيد</h3><p id="modalMessage"></p><input id="modalTextInput" class="modal-text-input hidden" type="text" maxlength="80" autocomplete="off"><textarea id="modalTextArea" class="modal-text-area hidden" rows="5" maxlength="6000" placeholder="اكتب رسالتك..."></textarea>
 <div id="assistantSettings" class="assistant-settings hidden">
  <nav class="settings-tabs" aria-label="أقسام الإعدادات">
@@ -1382,7 +1382,7 @@ async function editUserMessage(messageId,oldText,content){
    const res=await fetch(SUPABASE_URL+"/functions/v1/yc-chat",{
     method:"POST",signal:activeChatRequest.signal,
     headers:{"Content-Type":"application/json","Authorization":"Bearer "+sessionData.session.access_token,"apikey":SUPABASE_ANON_KEY},
-    body:JSON.stringify({messages:currentMessages,mode:$("ycMode").value,preferences:assistantPreferences,stream:true})
+    body:JSON.stringify({messages:currentMessages,mode:$("ycMode").value,modelChoice:selectedYCModel,preferences:assistantPreferences,stream:true})
    });
    if(!res.ok){const failure=await res.json().catch(()=>({}));throw new Error(failure.error||failure.message||(en?"Could not regenerate the response":"تعذر إعادة توليد الرد"));}
    const out=await readYCStream(res,(_delta,partial)=>{wait.textContent=partial;if(isMessagesNearBottom())scrollMessagesToBottom();});
@@ -1603,7 +1603,7 @@ async function regenerateLastResponse(){
  activeChatRequest=new AbortController();
  content.textContent="YC يعيد التفكير...";
  try{
-  const res=await fetch(SUPABASE_URL+"/functions/v1/yc-chat",{method:"POST",signal:activeChatRequest.signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,"apikey":SUPABASE_ANON_KEY},body:JSON.stringify({messages:currentMessages.slice(0,index),mode:$("ycMode").value,preferences:assistantPreferences})});
+  const res=await fetch(SUPABASE_URL+"/functions/v1/yc-chat",{method:"POST",signal:activeChatRequest.signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,"apikey":SUPABASE_ANON_KEY},body:JSON.stringify({messages:currentMessages.slice(0,index),mode:$("ycMode").value,modelChoice:selectedYCModel,preferences:assistantPreferences})});
   const out=await res.json();if(!res.ok)throw new Error(out.error||"تعذر إعادة التوليد");
   const answer=out.answer||"لم يصل رد من المساعد.";
   const state=responseStatus(answer,out,lastUser.content);
@@ -1776,21 +1776,22 @@ async function deleteConversation(id){
   conversations=conversations.filter(c=>c.id!==id);if(currentConversationId===id)newChat();renderConversationList();
  });
 }
+let selectedYCModel="free";
+function allowedYCModels(){if(currentPlan==="ultra")return ["free","fast","pro"];if(currentPlan==="pro")return ["free","pro"];if(currentPlan==="fast")return ["free","fast"];return ["free"];}
 function renderModelState(){
- const en=document.documentElement.lang==="en";
- const config={
-  free:{name:"YC Smart",ar:"النموذج الأساسي للمحادثات اليومية",en:"The standard model for everyday chats",noteAr:"اشترك في Fast لتحصل على نموذج متخصص في البرمجة وتحليل الملفات.",noteEn:"Upgrade to Fast for coding and advanced file analysis."},
-  fast:{name:"YC Fast",ar:"متخصص في البرمجة وتحليل الملفات والمرفقات",en:"Specialized in coding, files and attachments",noteAr:"باقة Fast النشطة تستخدم نموذج البرمجة وتحليل الملفات تلقائيًا.",noteEn:"Your active Fast plan automatically uses the coding and file-analysis model."},
-  pro:{name:"YC Pro",ar:"أعلى مستوى للاستدلال والمهام المعقدة",en:"Advanced reasoning for complex tasks",noteAr:"باقة Pro النشطة تستخدم النموذج المتقدم تلقائيًا.",noteEn:"Your active Pro plan automatically uses the advanced model."},
-  ultra:{name:"YC Pro",ar:"أعلى مستوى للاستدلال والمهام المعقدة",en:"Advanced reasoning for complex tasks",noteAr:"باقة Ultra تستخدم النموذج المتقدم تلقائيًا.",noteEn:"Your active Ultra plan uses the advanced model automatically."}
- };
- const item=config[currentPlan]||config.free;
- const name=$("activeModelName"),description=$("activeModelDescription"),note=$("modelPlanNote"),label=$("modelPicker")?.querySelector(".model-picker-label");
- if(name)name.textContent=item.name;
- if(description)description.textContent=en?item.en:item.ar;
- if(note)note.textContent=en?item.noteEn:item.noteAr;
- if(label)label.textContent=item.name;
+ const en=document.documentElement.lang==="en",allowed=allowedYCModels();
+ if(!allowed.includes(selectedYCModel))selectedYCModel="free";
+ const names={free:"YC Free",fast:"YC Fast",pro:"YC Pro"},label=$("modelPicker")?.querySelector(".model-picker-label");
+ if(label)label.textContent=names[selectedYCModel];
+ document.querySelectorAll("[data-model-choice]").forEach(option=>{
+  const key=option.dataset.modelChoice,ok=allowed.includes(key),active=selectedYCModel===key;
+  option.disabled=!ok;option.classList.toggle("selected",active);
+  const status=option.querySelector(".model-check,.model-lock");if(status){status.className=ok?"model-check":"model-lock";status.textContent=ok?(active?"✓":""):"🔒";}
+  const small=option.querySelector("small");if(small)small.textContent=!ok?(en?"Upgrade to unlock":"اشترك لفتح النموذج"):({free:en?"Everyday chats":"للمحادثات اليومية",fast:en?"Coding and file analysis":"برمجة وتحليل الملفات",pro:en?"Advanced reasoning":"استدلال متقدم"}[key]);
+ });
+ const note=$("modelPlanNote");if(note)note.textContent=en?({free:"Free: YC Free only.",fast:"Fast: choose Free or Fast.",pro:"Pro: choose Free or Pro.",ultra:"Ultra: all models are available."}[currentPlan]):({free:"المجاني: نموذج Free فقط.",fast:"Fast: اختيار Free أو Fast.",pro:"Pro: اختيار Free أو Pro.",ultra:"Ultra: جميع النماذج متاحة."}[currentPlan]);
 }
+
 function renderPlanState(){
  const names={free:"FREE",fast:"FAST",pro:"PRO",ultra:"ULTRA"};
  const en=document.documentElement.lang==="en";
@@ -2597,6 +2598,10 @@ modelPicker.onclick=()=>{
  modelMenu.classList.toggle("hidden",!opening);
  modelPicker.setAttribute("aria-expanded",String(opening));
 };
+document.querySelectorAll("[data-model-choice]").forEach(option=>option.addEventListener("click",()=>{
+ const choice=option.dataset.modelChoice;if(!allowedYCModels().includes(choice))return;
+ selectedYCModel=choice;renderModelState();modelMenu.classList.add("hidden");modelPicker.setAttribute("aria-expanded","false");
+}));
 
 document.addEventListener("click",event=>{
  if(!event.target.closest(".model-picker-wrap")){
