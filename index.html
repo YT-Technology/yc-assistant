@@ -551,6 +551,72 @@ html,body{background:#000!important;color:#f4f4f5}
 .user-row .msg-content{background:#101010!important;border-color:#292929!important}
 input,textarea,select{background-color:#0b0b0b}
 
+
+/* YC 2026 experience update: black surfaces, clearer mobile layout and controls */
+:root{--bg:#000;--side:#080808;--panel:#101010;--line:#242424;--accent:#19bfff;--text:#f5f5f5;--muted:#a1a1aa;--user:#111}
+html,body,.app-shell,.main,#messages{background:#000!important;color:#f4f4f5}
+.sidebar.yc-sidebar,.sidebar{background:#080808!important;border-color:#242424!important}
+.topbar{background:rgba(0,0,0,.96)!important;border-bottom-color:#202020!important}
+.main{background:#000!important}
+.composer-wrap{background:linear-gradient(180deg,transparent,#000 18%)!important}
+.composer{background:#0b0b0b!important;border-color:#292929!important;box-shadow:0 10px 34px #000!important}
+.user-row .msg-content{background:#101010!important;border-color:#292929!important}
+.bot-row .msg-content{color:#ededed}
+.msg-content pre{background:#080808!important;border-color:#292929!important}
+.msg-content code{background:#1b1b1b!important}
+.welcome-mark{background:linear-gradient(145deg,#111,#202020)!important;border:1px solid #303030;box-shadow:none!important}
+.suggestion{background:#0c0c0c!important;border-color:#292929!important;color:#eee}
+.suggestion:hover{background:#171717!important;border-color:#444!important}
+.sidebar-bottom{border-top-color:#242424!important}
+.conversation-entry.current-entry,.conversation-item.active{background:#1a1a1a!important;border-color:#303030!important;box-shadow:none!important}
+.conversation-item:hover,.sidebar-more:hover,.sidebar-profile:hover{background:#171717!important}
+.model-picker-wrap{position:relative}
+.model-picker{opacity:1;cursor:pointer;background:#111!important;border-color:#303030!important;color:#e5e7eb!important;transition:border-color .18s,background .18s}
+.model-picker:hover,.model-picker[aria-expanded="true"]{border-color:#19bfff!important;background:#171717!important}
+.model-menu{position:absolute;bottom:calc(100% + 10px);inset-inline-end:0;width:230px;padding:7px;border:1px solid #303030;border-radius:14px;background:#101010;box-shadow:0 16px 45px #000d;z-index:30}
+.model-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:0;border-radius:9px;background:transparent;color:#eee;text-align:start}
+.model-option.selected,.model-option:hover:not(:disabled){background:#202020}
+.model-option span:first-child{display:grid;gap:3px}
+.model-option b{font-size:12px}
+.model-option small,.model-coming-soon{font-size:10px;color:#929292}
+.model-check{color:#31c78a}
+.model-option.unavailable{opacity:.42;cursor:not-allowed}
+.model-menu-divider{height:1px;background:#292929;margin:5px 3px}
+.model-coming-soon{padding:6px 10px}
+.stop-btn{width:40px;height:40px;min-width:40px;border:1px solid #67343a;border-radius:12px;background:#211114;color:#ff8b91;font-size:15px}
+.stop-btn:hover{background:#35191e;border-color:#a84b55}
+.global-search-results{position:relative;z-index:7;max-height:42vh;overflow:auto;margin:0 2px 8px;padding:6px;border:1px solid #2b2b2b;border-radius:12px;background:#101010;box-shadow:0 10px 28px #0008}
+.global-search-results.hidden{display:none}
+.global-search-heading{padding:7px 9px;color:#999;font-size:10px;font-weight:700}
+.global-search-result{display:block;width:100%;padding:9px;border:0;border-radius:8px;background:transparent;color:#e8e8e8;text-align:start}
+.global-search-result:hover{background:#202020}
+.global-search-result strong{display:block;font-size:11px;margin-bottom:4px}
+.global-search-result span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#a3a3a3;font-size:10px;line-height:1.5}
+.global-search-empty{padding:12px 9px;color:#999;font-size:11px}
+.more-menu-action{width:100%;height:38px;padding:0 9px;border:0;border-radius:8px;background:transparent;color:#ddd;text-align:start;font-size:12px}
+.more-menu-action:hover{background:#252525}
+.sidebar.yc-sidebar .conversation-rename{width:25px;height:27px;flex:0 0 25px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:#999;opacity:0;font-size:12px}
+.sidebar.yc-sidebar .conversation-entry:hover .conversation-rename,.sidebar.yc-sidebar .conversation-rename:focus-visible{opacity:1}
+.sidebar.yc-sidebar .conversation-rename:hover{background:#303030;color:#fff}
+@media(hover:none){.sidebar.yc-sidebar .conversation-rename{opacity:1}}
+@media(max-width:800px){
+ .sidebar.yc-sidebar{width:min(330px,88vw);flex-basis:min(330px,88vw)}
+ .global-search-results{max-height:34vh}
+ .composer-submit-group{gap:6px}
+ .model-picker{height:38px;padding-inline:9px;font-size:10px}
+ .model-menu{width:min(230px,calc(100vw - 80px))}
+ .stop-btn,.send-btn{width:40px;height:40px;min-width:40px}
+ .composer{border-radius:16px}
+ #prompt{font-size:16px;line-height:1.65}
+ .message-copy,.code-copy{min-width:36px;min-height:36px}
+}
+@media(max-width:390px){
+ .composer-hint{max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .model-picker-label{max-width:68px;overflow:hidden;text-overflow:ellipsis}
+ .model-picker{gap:5px}
+ .composer-submit-group{gap:5px}
+}
+
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
@@ -590,14 +656,14 @@ input,textarea,select{background-color:#0b0b0b}
   <button id="newChat" class="new-chat" type="button"><svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg><span>محادثة جديدة</span></button>
   <button id="sidebarImages" class="sidebar-secondary-action" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg><span>الصور والملفات</span></button>
  </div>
- <div class="conversation-search" id="conversationSearchWrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg><input id="conversationSearch" type="search" placeholder="ابحث في المحادثات..." autocomplete="off" aria-label="ابحث في المحادثات"><button id="clearConversationSearch" type="button" aria-label="مسح البحث" title="مسح البحث">×</button></div>
+ <div class="conversation-search" id="conversationSearchWrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg><input id="conversationSearch" type="search" placeholder="ابحث في المحادثات والرسائل..." autocomplete="off" aria-label="ابحث في المحادثات والرسائل"><button id="clearConversationSearch" type="button" aria-label="مسح البحث" title="مسح البحث">×</button></div><div id="globalSearchResults" class="global-search-results hidden" role="region" aria-label="نتائج البحث"></div>
  <div class="sidebar-history">
   <section class="history-section"><div class="side-label">المثبتة <span id="pinnedCount" class="conversation-count">0</span></div><div id="pinnedConversationList"></div></section>
   <section class="history-section recent-section"><div class="side-label">الأحدث <span id="conversationCount" class="conversation-count">0</span></div><div id="recentConversationList"></div></section>
  </div>
  <div class="sidebar-bottom">
   <div class="sidebar-more-wrap"><button id="moreToggle" class="sidebar-more" type="button" aria-expanded="false"><span class="more-dots">•••</span><span>المزيد</span><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"></path></svg></button>
-   <div id="moreMenu" class="sidebar-more-menu hidden"><button id="adminNav" class="admin-nav" type="button">⚙ لوحة الأدمن</button><button id="subscriptionsNav" class="subscription-nav" type="button">✦ الاشتراكات والخطط</button></div>
+   <div id="moreMenu" class="sidebar-more-menu hidden"><button id="exportCurrentChat" class="more-menu-action" type="button">⇩ تصدير المحادثة الحالية</button><button id="adminNav" class="admin-nav" type="button">⚙ لوحة الأدمن</button><button id="subscriptionsNav" class="subscription-nav" type="button">✦ الاشتراكات والخطط</button></div>
   </div>
   <button class="profile sidebar-profile" type="button" id="sidebarProfileButton"><div class="avatar">YC</div><div class="profile-info"><div class="profile-name" id="who">حسابك</div><div class="profile-plan">الخطة المجانية</div></div><span class="profile-more">•••</span></button>
   <button id="logout" class="side-action sidebar-logout" type="button" title="تسجيل الخروج">تسجيل الخروج</button>
@@ -624,7 +690,7 @@ input,textarea,select{background-color:#0b0b0b}
 <button class="suggestion" type="button" data-prompt="اكتب لي كوداً نظيفاً واشرح طريقة عمله"><b>⌘ البرمجة والتقنية</b><small>كود ومراجعة وحل مشكلات</small></button>
 <button class="suggestion" type="button" data-prompt="اقترح أفكاراً إبداعية لمشروع جديد"><b>✦ ابتكر شيئاً</b><small>أفكار ومحتوى ومشاريع</small></button></div></div></div>
 <button id="scrollToBottom" type="button" aria-label="النزول إلى آخر المحادثة" title="النزول إلى آخر المحادثة"><span class="scroll-down-arrow" aria-hidden="true">↓</span><span class="scroll-thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
-<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off" aria-label="اكتب رسالتك إلى YC" enterkeyhint="send"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><div class="composer-submit-group"><button id="modelPicker" class="model-picker" type="button" disabled title="اختيار النموذج — سيتم تفعيله لاحقًا" aria-label="اختيار النموذج، قريبًا"><span class="model-picker-label">النموذج</span><span class="model-picker-chevron" aria-hidden="true">⌄</span></button><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
+<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off" aria-label="اكتب رسالتك إلى YC" enterkeyhint="send"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><div class="composer-submit-group"><div class="model-picker-wrap"><button id="modelPicker" class="model-picker" type="button" aria-haspopup="listbox" aria-expanded="false" title="اختيار نموذج YC"><span class="model-picker-label">YC Smart</span><span class="model-picker-chevron" aria-hidden="true">⌄</span></button><div id="modelMenu" class="model-menu hidden" role="listbox" aria-label="اختيار النموذج"><button type="button" class="model-option selected" data-model="smart" role="option" aria-selected="true"><span><b>YC Smart</b><small>النموذج المتاح حاليًا</small></span><span class="model-check">✓</span></button><div class="model-menu-divider"></div><div class="model-coming-soon">نماذج إضافية قريبًا</div><button type="button" class="model-option unavailable" disabled><span><b>YC Fast</b><small>قريبًا</small></span><span>⌁</span></button><button type="button" class="model-option unavailable" disabled><span><b>YC Pro</b><small>قريبًا</small></span><span>✦</span></button></div></div><button id="stop" class="stop-btn hidden" type="button" aria-label="إيقاف الرد" title="إيقاف الرد">■</button><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
 <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><h3 id="modalTitle">تأكيد</h3><p id="modalMessage"></p><div class="modal-actions"><button id="modalCancel" type="button">إلغاء</button><button id="modalConfirm" class="danger" type="button">تأكيد</button></div></div></div>
 <script>
 const SUPABASE_URL="https://rgqbihrsimcbllyokdvx.supabase.co";
@@ -643,6 +709,8 @@ window.addEventListener("appinstalled",()=>{
 });
 let currentUser=null;
 let isSendingMessage=false;
+let activeChatRequest=null;
+let conversationSearchTimer=null;
 let manualSignOutInProgress=false;
 let currentConversationId=null;
 let currentMessages=[];
@@ -1047,6 +1115,21 @@ function renderConversationList(){
       b.textContent=c.title||"محادثة جديدة";
       b.title=c.title||"محادثة جديدة";
       b.onclick=()=>openConversation(c.id);
+      const rename=document.createElement("button");
+      rename.type="button";rename.className="conversation-rename";rename.textContent="✎";
+      rename.title="إعادة تسمية المحادثة";rename.setAttribute("aria-label",rename.title);
+      rename.onclick=async event=>{
+        event.stopPropagation();
+        const nextTitle=window.prompt("اكتب اسم المحادثة الجديد:",c.title||"محادثة جديدة");
+        if(nextTitle===null)return;
+        const cleanTitle=nextTitle.trim().slice(0,80);
+        if(!cleanTitle){openModal("اسم غير صالح","اكتب اسماً للمحادثة.","حسناً",null);return;}
+        const {error}=await sb.from("yc_conversations").update({title:cleanTitle}).eq("id",c.id).eq("user_id",currentUser.id);
+        if(error){openModal("تعذر تغيير الاسم",error.message,"حسناً",null);return;}
+        c.title=cleanTitle;
+        if(currentConversationId===c.id)$("chatTitle").textContent=cleanTitle;
+        renderConversationList();
+      };
       const pin=document.createElement("button");
       pin.type="button";pin.className="conversation-pin"+(pinnedIds.has(c.id)?" pinned":"");
       pin.textContent=pinnedIds.has(c.id)?"◆":"◇";
@@ -1062,7 +1145,7 @@ function renderConversationList(){
       del.type="button";del.className="conversation-delete";del.textContent="×";
       del.title="حذف المحادثة";del.setAttribute("aria-label",del.title);
       del.onclick=event=>{event.stopPropagation();deleteConversation(c.id);};
-      entry.append(b,pin,del);list.appendChild(entry);
+      entry.append(b,rename,pin,del);list.appendChild(entry);
     });
   };
   const en=document.documentElement.lang==="en";
@@ -1325,6 +1408,16 @@ $("moreToggle").onclick=()=>{
   menu.classList.toggle("hidden",!opening);
   $("moreToggle").setAttribute("aria-expanded",String(opening));
 };
+$("exportCurrentChat").onclick=()=>{
+ if(!currentMessages.length){openModal("لا توجد محادثة","ابدأ محادثة أولاً لتصديرها.","حسناً",null);return;}
+ const title=conversations.find(c=>c.id===currentConversationId)?.title||"محادثة YC";
+ const body=currentMessages.map(m=>(m.role==="user"?"أنت":"YC Assistant")+":\n"+String(m.content||"")).join("\n\n--------------------\n\n");
+ const blob=new Blob(["محادثة: "+title+"\n\n"+body],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=(title.replace(/[\\/:*?\\"<>|]/g,"-").slice(0,60)||"yc-chat")+".txt";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ $("moreMenu").classList.add("hidden");
+};
 $("sidebarProfileButton").onclick=()=> $("accountMenu").classList.toggle("hidden");
 
 function closeMobileSidebar(){ $("sidebar").classList.remove("open"); $("sidebarBackdrop")?.classList.remove("open"); $("menuToggle")?.setAttribute("aria-expanded","false"); }
@@ -1445,6 +1538,7 @@ $("form").onsubmit=async e=>{
   $("prompt").value="";
   $("prompt").style.height="auto";
   $("send").disabled=true;
+  $("stop").classList.remove("hidden");$("stop").disabled=false;
   isSendingMessage=true;
   const pendingMeta=pendingAttachments.map(x=>({name:x.file.name,mimeType:x.mimeType,size:x.file.size}));
   const userMessageContent=add(messageText,"user",null,pendingMeta);
@@ -1485,8 +1579,10 @@ $("form").onsubmit=async e=>{
       sessionError=refreshed.error;
     }
     if(sessionError||!sessionData?.session)throw new Error("تعذر استعادة جلسة الدخول. سجّل الخروج ثم ادخل مرة أخرى.");
+    activeChatRequest=new AbortController();
     const res=await fetch(SUPABASE_URL+"/functions/v1/yc-chat",{
       method:"POST",
+      signal:activeChatRequest.signal,
       headers:{
         "Content-Type":"application/json",
         "Authorization":"Bearer "+sessionData.session.access_token,
@@ -1523,6 +1619,21 @@ $("form").onsubmit=async e=>{
       .eq("id",currentConversationId);
     await loadConversations();
   }catch(err){
+    if(err?.name==="AbortError"){
+      const stoppedText="تم إيقاف الرد بناءً على طلبك.";
+      const stoppedStatus={_ycStatus:true,type:"partial",label:"⏸ تم إيقاف الرد"};
+      wait.innerHTML=responseStatusMarkup(stoppedStatus.type,stoppedStatus.label)+escapeHtml(stoppedText);
+      addMessageCopyAction(wait,stoppedText,"bot");
+      currentMessages.push({role:"assistant",content:stoppedText,attachments:[stoppedStatus]});
+      if(currentConversationId){
+        const {error:stopSaveError}=await sb.from("yc_messages").insert({
+          conversation_id:currentConversationId,user_id:currentUser.id,role:"assistant",
+          content:encodeSavedStatus(stoppedText,stoppedStatus),attachments:[stoppedStatus]
+        });
+        if(stopSaveError)console.warn("Stopped response save:",stopSaveError.message);
+      }
+      return;
+    }
     const failureText="حصل خطأ: "+(err?.message||"تعذر إكمال الطلب");
     const failureStatus={_ycStatus:true,type:"failed",label:"✕ فشل تنفيذ الطلب"};
     const stickToBottom=isMessagesNearBottom();
@@ -1540,7 +1651,9 @@ $("form").onsubmit=async e=>{
       else console.error("Failed response save:",saveFailureError.message);
     }
   }finally{
+    activeChatRequest=null;
     isSendingMessage=false;
+    $("stop").classList.add("hidden");$("stop").disabled=false;
     $("send").disabled=false;
     updateScrollToBottom();
     $("prompt").focus();
@@ -1562,9 +1675,47 @@ sb.auth.onAuthStateChange((event,session)=>{
   }
 });
 
-$("conversationSearch").addEventListener("input",renderConversationList);
+async function searchInsideYC(rawQuery){
+ const box=$("globalSearchResults");
+ const query=String(rawQuery||"").trim();
+ if(!box)return;
+ if(query.length<2){box.classList.add("hidden");box.replaceChildren();return;}
+ if(!currentUser){box.classList.add("hidden");return;}
+ box.classList.remove("hidden");
+ box.innerHTML='<div class="global-search-empty">جاري البحث داخل محادثاتك…</div>';
+ const ownerId=currentUser.id;
+ const safeQuery=query.replace(/[\\%_]/g,"\\$("conversationSearch").addEventListener("input",renderConversationList);");
+ const {data,error}=await sb.from("yc_messages")
+  .select("conversation_id,content,role,created_at")
+  .eq("user_id",ownerId)
+  .ilike("content","%"+safeQuery+"%")
+  .order("created_at",{ascending:false})
+  .limit(30);
+ if(currentUser?.id!==ownerId||$("conversationSearch").value.trim()!==query)return;
+ box.replaceChildren();
+ const heading=document.createElement("div");heading.className="global-search-heading";heading.textContent="نتائج البحث داخل المحادثات";box.appendChild(heading);
+ if(error){const err=document.createElement("div");err.className="global-search-empty";err.textContent="تعذر البحث: "+error.message;box.appendChild(err);return;}
+ if(!data?.length){const empty=document.createElement("div");empty.className="global-search-empty";empty.textContent="لم يتم العثور على رسائل مطابقة.";box.appendChild(empty);return;}
+ data.forEach(item=>{
+  const conv=conversations.find(c=>c.id===item.conversation_id);
+  const button=document.createElement("button");button.type="button";button.className="global-search-result";
+  const title=document.createElement("strong");title.textContent=(conv?.title||"محادثة")+(item.role==="user"?" · رسالتك":" · رد YC");
+  const snippet=document.createElement("span");snippet.textContent=String(item.content||"").replace(/\\s+/g," ").slice(0,180);
+  button.append(title,snippet);
+  button.onclick=async()=>{box.classList.add("hidden");await openConversation(item.conversation_id);};
+  box.appendChild(button);
+ });
+}
+$("conversationSearch").addEventListener("input",()=>{
+ renderConversationList();
+ clearTimeout(conversationSearchTimer);
+ const query=$("conversationSearch").value;
+ conversationSearchTimer=setTimeout(()=>searchInsideYC(query),260);
+});
 $("clearConversationSearch").addEventListener("click",()=>{
   $("conversationSearch").value="";
+  $("globalSearchResults").classList.add("hidden");
+  $("globalSearchResults").replaceChildren();
   renderConversationList();
   $("conversationSearch").focus();
 });
@@ -1595,6 +1746,27 @@ $("scrollToBottom").addEventListener("mouseenter",()=>{
   }
 });
 requestAnimationFrame(updateScrollToBottom);
+
+const modelPicker=$("modelPicker"),modelMenu=$("modelMenu");
+modelPicker.onclick=()=>{
+ const opening=modelMenu.classList.contains("hidden");
+ modelMenu.classList.toggle("hidden",!opening);
+ modelPicker.setAttribute("aria-expanded",String(opening));
+};
+document.querySelectorAll(".model-option[data-model]").forEach(option=>option.addEventListener("click",()=>{
+ localStorage.setItem("yc-selected-model","smart");
+ modelPicker.querySelector(".model-picker-label").textContent="YC Smart";
+ modelMenu.classList.add("hidden");modelPicker.setAttribute("aria-expanded","false");
+}));
+document.addEventListener("click",event=>{
+ if(!event.target.closest(".model-picker-wrap")){
+  modelMenu.classList.add("hidden");modelPicker.setAttribute("aria-expanded","false");
+ }
+});
+$("stop").onclick=()=>{
+ if(activeChatRequest){activeChatRequest.abort();$("stop").disabled=true;}
+};
+
 const promptBox=$("prompt");
 promptBox.addEventListener("input",()=>{promptBox.style.height="auto";promptBox.style.height=Math.min(promptBox.scrollHeight,150)+"px";});
 
