@@ -1438,7 +1438,9 @@ async function editUserMessage(messageId,oldText,content){
    const answer=out.answer||"لم يصل رد من المساعد.";
    const state=responseStatus(answer,out,next);
    const statusData={_ycStatus:true,type:state.type,label:state.label};
-   const fileOutput=await prepareYCGeneratedOutput(answer,true);\n   wait.innerHTML=responseStatusMarkup(state.type,state.label)+formatText(fileOutput.text);\n   if(fileOutput.files.length)appendYCGeneratedFiles(wait,fileOutput.files);
+   const fileOutput=await prepareYCGeneratedOutput(answer,true);
+   wait.innerHTML=responseStatusMarkup(state.type,state.label)+formatText(fileOutput.text);
+   if(fileOutput.files.length)appendYCGeneratedFiles(wait,fileOutput.files);
    highlightMessageCode(wait);addCodeCopyActions(wait);appendGroundingSources(wait,out.sources,out.searchEntryPoint);
    addMessageCopyAction(wait,answer,"bot");
    const assistantEntry={role:"assistant",content:answer,attachments:[statusData]};
@@ -1584,7 +1586,9 @@ function add(text,kind,messageId=null,attachments=[]){
   const avatar=document.createElement("div"); avatar.className="msg-avatar"; avatar.textContent=kind==="user"?(document.documentElement.lang==="en"?"You":"أنت"):"YC";
   const content=document.createElement("div"); content.className="msg-content";
   const savedStatus=kind!=="user"&&Array.isArray(attachments)?attachments.find(a=>a?._ycStatus):null;
-  const savedOutput=kind==="user"?null:extractYCGeneratedFiles(text);\n  content.innerHTML=(savedStatus?responseStatusMarkup(savedStatus.type,savedStatus.label):"")+(kind==="user"?escapeHtml(text):formatText(savedOutput.clean))+attachmentMarkup(attachments);\n  if(savedOutput?.files?.length)appendYCGeneratedFiles(content,savedOutput.files);
+  const savedOutput=kind==="user"?null:extractYCGeneratedFiles(text);
+  content.innerHTML=(savedStatus?responseStatusMarkup(savedStatus.type,savedStatus.label):"")+(kind==="user"?escapeHtml(text):formatText(savedOutput.clean))+attachmentMarkup(attachments);
+  if(savedOutput?.files?.length)appendYCGeneratedFiles(content,savedOutput.files);
   if(kind!=="user")highlightMessageCode(content);
   addCodeCopyActions(content);
   addMessageCopyAction(content,text,kind,messageId);
@@ -2488,7 +2492,9 @@ $("form").onsubmit=async e=>{
     const answer=out.answer||"لم يصل رد من المساعد.";
     const resultStatus=responseStatus(answer,out,messageText);
     const stickToBottom=isMessagesNearBottom();
-    const fileOutput=await prepareYCGeneratedOutput(answer,true);\n    wait.innerHTML=responseStatusMarkup(resultStatus.type,resultStatus.label)+formatText(fileOutput.text);\n    if(fileOutput.files.length)appendYCGeneratedFiles(wait,fileOutput.files);
+    const fileOutput=await prepareYCGeneratedOutput(answer,true);
+    wait.innerHTML=responseStatusMarkup(resultStatus.type,resultStatus.label)+formatText(fileOutput.text);
+    if(fileOutput.files.length)appendYCGeneratedFiles(wait,fileOutput.files);
     highlightMessageCode(wait);
     addCodeCopyActions(wait);
     appendGroundingSources(wait,out.sources,out.searchEntryPoint);
