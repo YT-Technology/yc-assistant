@@ -1267,6 +1267,7 @@ function renderConversationList(){
   renderGroup($("recentConversationList"),recent,conversations.length?(en?"No recent matches":"لا توجد نتائج حديثة"):(en?"No conversations yet":"ابدأ محادثة جديدة"));
 }
 function openModal(title,message,confirmLabel,action){
+ $("memoryManager").classList.add("hidden");$("assistantSettings").classList.add("hidden");
  $("modalTitle").textContent=title;$("modalMessage").textContent=message;$("modalConfirm").textContent=confirmLabel||"تأكيد";
  $("modalTextInput").classList.add("hidden");$("modalTextInput").value="";
  pendingModalAction=action;$("appModal").classList.add("open");
@@ -1279,7 +1280,7 @@ function openTextModal({title,message,placeholder,value,confirmLabel,onConfirm})
  $("appModal").classList.add("open");
  requestAnimationFrame(()=>{input.focus();input.select();});
 }
-function closeModal(){$("appModal").classList.remove("open");$("modalTextInput").classList.add("hidden");pendingModalAction=null;}
+function closeModal(){$("appModal").classList.remove("open");$("modalTextInput").classList.add("hidden");$("memoryManager").classList.add("hidden");$("assistantSettings").classList.add("hidden");pendingModalAction=null;}
 $("modalCancel").onclick=closeModal;
 $("modalConfirm").onclick=async()=>{const action=pendingModalAction;closeModal();if(action)await action();};
 $("appModal").addEventListener("click",e=>{if(e.target===$("appModal"))closeModal();});
@@ -1657,6 +1658,15 @@ $("accountToggle").onclick=()=>$("accountMenu").classList.toggle("hidden");
  const modal=$("appModal");if(modal)modal.setAttribute("aria-label",en?"Confirmation":"تأكيد");
  document.title=en?"YC Assistant | AI assistant by YC Technology":"YC Assistant | مساعد ذكاء اصطناعي من YC Technology";
 
+ const modeSelect=$("ycMode");
+ if(modeSelect){
+  const labels=en?["General","Tutor","Coding","Writing","Summarize"]:["عام","شرح وتعليم","برمجة","كتابة","تلخيص"];
+  [...modeSelect.options].forEach((option,index)=>{if(labels[index])option.textContent=labels[index];});
+  modeSelect.setAttribute("aria-label",en?"Assistant mode":"وضع المساعد");
+ }
+ const library=$("libraryToggle");if(library?.lastElementChild)library.lastElementChild.textContent=en?"Conversation library":"مكتبة المحادثات";
+ const settingsButton=$("assistantSettingsButton");if(settingsButton)settingsButton.textContent=en?"⚙ Customize YC":"⚙ تخصيص YC";
+ const memoryButton=$("memoryManagerButton");if(memoryButton)memoryButton.textContent=en?"🧠 YC memory":"🧠 ذاكرة YC";
  localStorage.setItem("yc-language",lang);
 }
  $("languageToggle").onclick=()=>applyLanguage(localStorage.getItem("yc-language")==="en"?"ar":"en");
