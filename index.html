@@ -632,6 +632,45 @@ html,body,.app-shell,.main,#messages{background:#000!important;color:#f4f4f5}
  .sidebar.yc-sidebar .conversation-delete,.sidebar.yc-sidebar .conversation-pin,.sidebar.yc-sidebar .conversation-rename{width:28px;flex-basis:28px}
 }
 
+
+/* Complete RTL/LTR layout adaptation */
+html[dir="ltr"]{font-family:"DM Sans","Noto Sans Arabic",system-ui,sans-serif}
+html[dir="ltr"] body{direction:ltr;text-align:left}
+html[dir="ltr"] .yc-sidebar{direction:ltr;text-align:left}
+html[dir="ltr"] .sidebar-brand,html[dir="ltr"] .sidebar-primary,html[dir="ltr"] .sidebar-history,html[dir="ltr"] .sidebar-bottom{direction:ltr;text-align:left}
+html[dir="ltr"] .side-label,html[dir="ltr"] .conversation-search,html[dir="ltr"] .conversation-item,html[dir="ltr"] .profile-info{text-align:left}
+html[dir="ltr"] .conversation-search svg{left:12px;right:auto}
+html[dir="ltr"] .conversation-search input{padding-left:36px;padding-right:32px;text-align:left}
+html[dir="ltr"] .conversation-search button{right:8px;left:auto}
+html[dir="ltr"] .main,html[dir="ltr"] #messages{direction:ltr;text-align:left}
+html[dir="ltr"] .msg-row{direction:ltr}
+html[dir="ltr"] .msg-content{ text-align:left;direction:ltr}
+html[dir="ltr"] .msg-content pre,html[dir="ltr"] .msg-content code{direction:ltr;text-align:left}
+html[dir="ltr"] .composer-wrap,html[dir="ltr"] .composer,html[dir="ltr"] .composer-bottom{direction:ltr}
+html[dir="ltr"] #prompt{text-align:left;direction:ltr}
+html[dir="ltr"] .composer-tools{direction:ltr}
+html[dir="ltr"] .composer-submit-group{direction:ltr}
+html[dir="ltr"] .model-menu{right:0;left:auto}
+html[dir="ltr"] .model-option{text-align:left}
+html[dir="ltr"] .account-menu{right:0;left:auto;text-align:left}
+html[dir="ltr"] .admin-head,html[dir="ltr"] .admin-section,html[dir="ltr"] .admin-form,html[dir="ltr"] .plan-card{text-align:left;direction:ltr}
+html[dir="ltr"] .payment-box .cash-number{direction:ltr}
+html[dir="ltr"] .global-search-result{text-align:left;direction:ltr}
+html[dir="ltr"] .response-status{direction:ltr;text-align:left}
+html[dir="ltr"] .msg-content blockquote{border-left:3px solid var(--accent);border-right:0;padding-left:12px;padding-right:0}
+html[dir="ltr"] .msg-content ul,html[dir="ltr"] .msg-content ol{padding-left:24px;padding-right:0}
+html[dir="ltr"] input,html[dir="ltr"] select,html[dir="ltr"] textarea{direction:ltr;text-align:left}
+html[dir="ltr"] .profile-plan{direction:ltr}
+html[dir="ltr"] .welcome,html[dir="ltr"] .welcome h1,html[dir="ltr"] .welcome p{text-align:center}
+html[dir="ltr"] .disclaimer{text-align:center}
+html[dir="ltr"] .admin-table{direction:ltr}
+html[dir="ltr"] .admin-table th,html[dir="ltr"] .admin-table td{text-align:left}
+@media(max-width:800px){
+ html[dir="ltr"] .sidebar.yc-sidebar{left:0;right:auto;transform:translateX(-105%)}
+ html[dir="ltr"] .sidebar.yc-sidebar.open{transform:translateX(0)}
+ html[dir="ltr"] .sidebar-backdrop{inset:0}
+}
+
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
@@ -1490,6 +1529,60 @@ $("accountToggle").onclick=()=>$("accountMenu").classList.toggle("hidden");
  txt("#adminPanel .admin-head h2",t.adminTitle);txt("#adminPanel .admin-head p",t.adminDesc);set("adminBack",t.backChats);
  const ah=document.querySelectorAll("#adminPanel .admin-section h3");[t.users,t.requests,t.createCodeTitle,t.codes].forEach((v,i)=>{if(ah[i])ah[i].textContent=v;});set("createCode",t.createCode);
  set("modalCancel",t.cancel);set("modalConfirm",t.confirm);
+
+ // Translate the remaining navigation, controls, and secondary screens.
+ const extraText={
+  sidebarImages:en?"Images & files":"الصور والملفات",
+  moreToggle:en?"More":"المزيد",
+  exportCurrentChat:en?"⇩ Export current chat":"⇩ تصدير المحادثة الحالية",
+  clearConversationSearch:en?"Clear search":"مسح البحث",
+  scrollToBottom:en?"Back to latest message":"النزول إلى آخر المحادثة",
+  stop:en?"Stop response":"إيقاف الرد",
+  modelPicker:en?"Choose model":"اختيار نموذج YC",
+  modelComing:en?"More models coming soon":"نماذج إضافية قريبًا",
+  modalTitle:en?"Confirm":"تأكيد",modalCancel:en?"Cancel":"إلغاء",modalConfirm:en?"Confirm":"تأكيد"
+ };
+ Object.entries(extraText).forEach(([id,value])=>{const n=$(id);if(n){if(id==="modelPicker"){n.title=value;n.setAttribute("aria-label",value);}else if(id==="clearConversationSearch"||id==="scrollToBottom"||id==="stop"){n.title=value;n.setAttribute("aria-label",value);}else if(id==="modelComing")n.textContent=value;else if(id==="modelPicker")n.title=value;else n.textContent=value;}});
+ const setPlaceholder=(id,value)=>{const n=$(id);if(n)n.placeholder=value;};
+ setPlaceholder("conversationSearch",en?"Search chats and messages...":"ابحث في المحادثات والرسائل...");
+ setPlaceholder("paymentReference",en?"Transaction ID":"رقم العملية / Transaction ID");
+ const aria=(id,value)=>{const n=$(id);if(n)n.setAttribute("aria-label",value);};
+ aria("conversationSearch",en?"Search chats and messages":"ابحث في المحادثات والرسائل");
+ aria("prompt",en?"Message YC":"اكتب رسالتك إلى YC");
+ aria("attachBtn",en?"Attach files":"إرفاق ملفات");
+ const more=$("moreToggle");if(more?.children[1])more.children[1].textContent=en?"More":"المزيد";
+ const images=$("sidebarImages");if(images?.lastElementChild)images.lastElementChild.textContent=en?"Images & files":"الصور والملفات";
+ const pinnedLabel=$("pinnedConversationList")?.parentElement?.querySelector(".side-label");
+ const recentLabel=$("recentConversationList")?.parentElement?.querySelector(".side-label");
+ if(pinnedLabel?.firstChild)pinnedLabel.firstChild.textContent=en?"Pinned ":"المثبتة ";
+ if(recentLabel?.firstChild)recentLabel.firstChild.textContent=en?"Recents ":"الأحدث ";
+ const planDesc=document.querySelector("#subscriptionsPanel .admin-head p");
+ if(planDesc)planDesc.textContent=en?"Free: 4 files/day · Pro: 8 · Ultra: 16 · Fast: 20":"المجانية: 4 ملفات يومياً · Pro: 8 · Ultra: 16 · Fast: 20";
+ const planCards=document.querySelectorAll("#subscriptionsPanel .plan-card");
+ const planCopy=en?[
+  ["EGP / 30 days",["8 files or images per day","Higher usage limits","Better usage priority","Enhanced YC experience"]],
+  ["EGP / 3 days",["20 files per day","Faster attachment uploads","Active for 3 days"]],
+  ["EGP / 30 days",["16 files or images per day","Highest available usage limits","Ultra priority","Best available experience"]]
+ ]:[
+  ["جنيه / 30 يوم",["8 ملفات أو صور يومياً","حدود استخدام أعلى","أولوية أفضل في الاستخدام","تجربة YC محسّنة"]],
+  ["جنيه / 3 أيام",["20 ملفاً يومياً","رفع أسرع للمرفقات","تفعيل لمدة 3 أيام"]],
+  ["جنيه / 30 يوم",["16 ملفاً أو صورة يومياً","أعلى حدود استخدام متاحة","أولوية Ultra","أفضل تجربة متاحة"]]
+ ];
+ planCards.forEach((card,i)=>{
+  const price=card.querySelector(".plan-price small");if(price)price.textContent=planCopy[i]?.[0]||price.textContent;
+  card.querySelectorAll("li").forEach((li,j)=>{if(planCopy[i]?.[1][j])li.textContent=planCopy[i][1][j];});
+ });
+ const paymentTitle=document.querySelector(".payment-box h3");if(paymentTitle)paymentTitle.textContent=en?"Pay with Vodafone Cash":"الدفع عبر فودافون كاش";
+ const paymentText=document.querySelector(".payment-box>p");if(paymentText)paymentText.textContent=en?"Transfer the plan amount, then enter the transaction ID from your confirmation message. Activation is subject to admin review.":"حوّل قيمة الخطة، ثم اكتب رقم العملية الموجود في رسالة تأكيد التحويل. لن يتم تفعيل الاشتراك إلا بعد مراجعة الأدمن.";
+ const adminBack=$("adminBack");if(adminBack)adminBack.textContent=t.backChats;
+ const subsBack=$("subscriptionsBack");if(subsBack)subsBack.textContent=t.backChats;
+ const quota=$("uploadQuotaHint");if(quota&&/جاري تحميل حد الرفع|Loading daily upload limit/.test(quota.textContent))quota.textContent=t.quota;
+ const picker=$("modelPicker");if(picker){picker.title=en?"Choose YC model":"اختيار نموذج YC";picker.setAttribute("aria-label",picker.title);}
+ const modelMenu=$("modelMenu");if(modelMenu){const label=modelMenu.querySelector(".model-coming-soon");if(label)label.textContent=en?"More models coming soon":"نماذج إضافية قريبًا";const smart=modelMenu.querySelector('[data-model="smart"] small');if(smart)smart.textContent=en?"Currently available model":"النموذج المتاح حاليًا";modelMenu.querySelectorAll(".model-option.unavailable small").forEach(n=>n.textContent=en?"Coming soon":"قريبًا");}
+ const title=$("chatTitle");if(title&&["محادثة جديدة","New chat"].includes(title.textContent))title.textContent=en?"New chat":"محادثة جديدة";
+ const modal=$("appModal");if(modal)modal.setAttribute("aria-label",en?"Confirmation":"تأكيد");
+ document.title=en?"YC Assistant | AI assistant by YC Technology":"YC Assistant | مساعد ذكاء اصطناعي من YC Technology";
+
  localStorage.setItem("yc-language",lang);
 }
  $("languageToggle").onclick=()=>applyLanguage(localStorage.getItem("yc-language")==="en"?"ar":"en");
