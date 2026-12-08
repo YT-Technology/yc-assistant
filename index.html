@@ -745,6 +745,7 @@ html[dir="ltr"] .auth-card input{direction:ltr;text-align:left}
 <div id="signupView" class="hidden">
 <h1>إنشاء حساب جديد</h1><p>أنشئ حسابك وابدأ محادثتك مع YC.</p>
 <form id="signupForm" class="auth-form">
+<input id="signupName" type="text" placeholder="الاسم" autocomplete="name" maxlength="60" required>
 <input id="signupEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
 <input id="signupPassword" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="new-password" minlength="6" required>
 <input id="signupPasswordConfirm" type="password" placeholder="تأكيد كلمة المرور" autocomplete="new-password" minlength="6" required>
@@ -1570,9 +1571,11 @@ $("loginForm").addEventListener("submit",async e=>{
 });
 $("signupForm").addEventListener("submit",async e=>{
   e.preventDefault();
+  const name=$("signupName").value.trim().replace(/\s+/g," ").slice(0,60);
   const email=$("signupEmail").value.trim();
   const password=$("signupPassword").value;
   const confirmation=$("signupPasswordConfirm").value;
+  if(!name){status("اكتب اسمك أولاً.");$("signupName").focus();return;}
   if(password.length<6){status("كلمة المرور لازم تكون 6 أحرف على الأقل.");return;}
   if(password!==confirmation){status("كلمتا المرور غير متطابقتين.");$("signupPasswordConfirm").focus();return;}
   setAuthBusy("createAccount",true,"جارٍ إنشاء الحساب...");
@@ -1580,7 +1583,7 @@ $("signupForm").addEventListener("submit",async e=>{
     const {data,error}=await sb.auth.signUp({
       email,
       password,
-      options:{emailRedirectTo:window.location.origin+window.location.pathname}
+      options:{data:{display_name:name},emailRedirectTo:window.location.origin+window.location.pathname}
     });
     if(error) throw error;
     if(data.session){
@@ -1659,12 +1662,12 @@ $("accountToggle").onclick=()=>$("accountMenu").classList.toggle("hidden");
  const en=lang==="en";
  const t=en?{
   newChat:"New chat",install:"⬇ Install app",history:"Chat history",admin:"⚙ Admin panel",plans:"✦ Plans & subscriptions",logout:"Log out",account:"Account",language:"🌐 Switch to Arabic",upload:"📷 Upload profile picture",welcome:"How can I help you?",sub:"Ask, learn, plan, or create — let’s start.",
-  loginTitle:"Welcome back",loginSub:"Sign in to continue your conversations with YC.",email:"Email address",password:"Password",login:"Log in",signup:"Create a new account",signupTitle:"Create your account",signupSub:"Create your account and start chatting with YC.",passwordHint:"Password (at least 6 characters)",confirmPassword:"Confirm password",create:"Create account",backLogin:"Back to login",saved:"Your conversations are saved to your account.",
+  loginTitle:"Welcome back",loginSub:"Sign in to continue your conversations with YC.",email:"Email address",password:"Password",login:"Log in",signup:"Create a new account",signupTitle:"Create your account",signupSub:"Create your account and start chatting with YC.",name:"Full name",passwordHint:"Password (at least 6 characters)",confirmPassword:"Confirm password",create:"Create account",backLogin:"Back to login",saved:"Your conversations are saved to your account.",
   profilePlan:"Free plan",settings:"Account settings",suggest1:"📘 Learn something new",suggest1s:"Clear step-by-step explanations",suggest2:"🧠 Organize your ideas",suggest2s:"Turn an idea into a practical plan",suggest3:"⌘ Programming & technology",suggest3s:"Code, review, and troubleshooting",suggest4:"✦ Create something",suggest4s:"Ideas, content, and projects",
   prompt:"Message YC...",attach:"Attach images, files, or videos",disclaimer:"YC Assistant · A smart space for your ideas",backChats:"Back to chats",plansTitle:"YC Plans",plansDesc:"Free: 4 attachments/day · Pro: 8 · Ultra: 16",proChoose:"Choose Pro",ultraChoose:"Choose Ultra",payTitle:"Pay with Vodafone Cash",copy:"Copy number",payDesc:"Pay for your plan, then enter the transaction ID from your confirmation message. Your subscription activates after admin review.",transaction:"Transaction ID",submit:"Submit subscription request",previous:"Previous requests",adminTitle:"YC Admin Dashboard",adminDesc:"Manage users, subscriptions, and activation codes",users:"Users",requests:"Subscription requests",createCodeTitle:"Create activation code",createCode:"Create code",codes:"Activation codes",cancel:"Cancel",confirm:"Confirm",loading:"Loading...",quota:"Loading daily upload limit...",send:"Send"
  }:{
   newChat:"محادثة جديدة",install:"⬇ تثبيت التطبيق",history:"سجل المحادثات",admin:"⚙ لوحة الأدمن",plans:"✦ الاشتراكات والخطط",logout:"تسجيل الخروج",account:"الحساب",language:"🌐 Switch to English",upload:"📷 رفع صورة للحساب",welcome:"بماذا يمكنني مساعدتك؟",sub:"اسأل، تعلّم، خطّط، أو ابتكر — نبدأ من هنا.",
-  loginTitle:"أهلاً بعودتك",loginSub:"سجّل الدخول لمتابعة محادثاتك مع YC.",email:"البريد الإلكتروني",password:"كلمة المرور",login:"تسجيل الدخول",signup:"إنشاء حساب جديد",signupTitle:"إنشاء حساب جديد",signupSub:"أنشئ حسابك وابدأ محادثتك مع YC.",passwordHint:"كلمة المرور (6 أحرف على الأقل)",confirmPassword:"تأكيد كلمة المرور",create:"إنشاء الحساب",backLogin:"العودة لتسجيل الدخول",saved:"محادثاتك محفوظة في حسابك.",
+  loginTitle:"أهلاً بعودتك",loginSub:"سجّل الدخول لمتابعة محادثاتك مع YC.",email:"البريد الإلكتروني",password:"كلمة المرور",login:"تسجيل الدخول",signup:"إنشاء حساب جديد",signupTitle:"إنشاء حساب جديد",signupSub:"أنشئ حسابك وابدأ محادثتك مع YC.",name:"الاسم",passwordHint:"كلمة المرور (6 أحرف على الأقل)",confirmPassword:"تأكيد كلمة المرور",create:"إنشاء الحساب",backLogin:"العودة لتسجيل الدخول",saved:"محادثاتك محفوظة في حسابك.",
   profilePlan:"الخطة المجانية",settings:"إعدادات الحساب",suggest1:"📘 تعلّم شيئاً جديداً",suggest1s:"شرح واضح خطوة بخطوة",suggest2:"🧠 رتّب أفكارك",suggest2s:"حوّل الفكرة إلى خطة عملية",suggest3:"⌘ البرمجة والتقنية",suggest3s:"كود ومراجعة وحل مشكلات",suggest4:"✦ ابتكر شيئاً",suggest4s:"أفكار ومحتوى ومشاريع",
   prompt:"اكتب رسالتك إلى YC...",attach:"إرفاق صور أو ملفات أو فيديوهات",disclaimer:"YC Assistant · مساحة ذكية لأفكارك",backChats:"العودة للمحادثات",plansTitle:"خطط YC",plansDesc:"المجانية: 4 ملفات يومياً · Pro: 8 · Ultra: 16 · Fast: 20",proChoose:"اختيار Pro",ultraChoose:"اختيار Ultra",payTitle:"الدفع عبر فودافون كاش",copy:"نسخ الرقم",payDesc:"حوّل قيمة الخطة، ثم اكتب رقم العملية الموجود في رسالة تأكيد التحويل. لن يتم تفعيل الاشتراك إلا بعد مراجعة الأدمن.",transaction:"رقم العملية / Transaction ID",submit:"إرسال طلب الاشتراك",previous:"طلباتي السابقة",adminTitle:"لوحة تحكم YC",adminDesc:"إدارة المستخدمين والاشتراكات وأكواد التفعيل",users:"المستخدمون",requests:"طلبات الاشتراك",createCodeTitle:"إنشاء كود تفعيل",createCode:"إنشاء كود",codes:"أكواد التفعيل",cancel:"إلغاء",confirm:"تأكيد",loading:"جاري التحميل...",quota:"جاري تحميل حد الرفع اليومي...",send:"إرسال"
  };
@@ -1676,7 +1679,7 @@ $("accountToggle").onclick=()=>$("accountMenu").classList.toggle("hidden");
  txt(".brand-sub",en?"Think beyond limits":"فكّر بلا حدود");
  txt("#loginView h1",t.loginTitle);txt("#loginView p",t.loginSub);txt("#signupView h1",t.signupTitle);txt("#signupView p",t.signupSub);
  set("login",t.login);set("signup",t.signup);set("createAccount",t.create);set("backToLogin",t.backLogin);set("authStatus",t.saved);
- [["email",t.email],["signupEmail",t.email],["password",t.password],["signupPassword",t.passwordHint],["signupPasswordConfirm",t.confirmPassword]].forEach(([id,value])=>{const node=$(id);if(node)node.placeholder=value;});
+ [["email",t.email],["signupEmail",t.email],["signupName",t.name],["password",t.password],["signupPassword",t.passwordHint],["signupPasswordConfirm",t.confirmPassword]].forEach(([id,value])=>{const node=$(id);if(node)node.placeholder=value;});
  txt(".profile-plan",t.profilePlan);txt(".account-setting-label",t.settings);
  const heading=document.querySelector(".welcome h1"),sub=document.querySelector(".welcome p");if(heading)heading.textContent=t.welcome;if(sub)sub.textContent=t.sub;
  const cards=document.querySelectorAll(".suggestion");[[t.suggest1,t.suggest1s],[t.suggest2,t.suggest2s],[t.suggest3,t.suggest3s],[t.suggest4,t.suggest4s]].forEach((v,i)=>{if(cards[i]){cards[i].querySelector("b").textContent=v[0];cards[i].querySelector("small").textContent=v[1];}});
