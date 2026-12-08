@@ -1491,7 +1491,7 @@ function openTextModal({title,message,placeholder,value,confirmLabel,onConfirm,m
  $("appModal").classList.add("open");
  requestAnimationFrame(()=>{input.focus();input.select();});
 }
-function closeModal(){$("appModal").classList.remove("open");$("modalTextInput").classList.add("hidden");$("modalTextArea").classList.add("hidden");$("memoryManager").classList.add("hidden");$("assistantSettings").classList.add("hidden");$("modalCancel").classList.remove("hidden");pendingModalAction=null;}
+function closeModal(){$("appModal").classList.remove("open");$("modalTextInput").classList.add("hidden");$("modalTextArea").classList.add("hidden");$("assistantSettings").classList.add("hidden");$("modalCancel").classList.remove("hidden");pendingModalAction=null;}
 $("modalCancel").onclick=closeModal;
 $("modalConfirm").onclick=async()=>{const action=pendingModalAction;closeModal();if(action)await action();};
 $("appModal").addEventListener("click",e=>{if(e.target===$("appModal"))closeModal();});
