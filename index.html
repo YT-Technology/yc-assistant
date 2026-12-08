@@ -360,6 +360,88 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  .conversation-item,.suggestion,.send-btn{transition:none}
 }
 
+
+/* YC major UX pass: searchable history, clearer hierarchy, adaptive touch UI */
+:root{--yc-glow:rgba(18,191,255,.16);--yc-panel:rgba(10,27,41,.94);--yc-border:#1d4962}
+html{scrollbar-color:#24536b #07111b;scrollbar-width:thin}
+body{font-family:"Noto Sans Arabic","DM Sans",Tahoma,sans-serif;font-feature-settings:"kern"}
+.app-shell{min-height:0;min-height:100dvh}
+.sidebar{min-height:0;backdrop-filter:blur(18px)}
+.brand{padding-bottom:20px}
+.brand-name{letter-spacing:-.4px}
+.side-label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.conversation-count{min-width:22px;height:22px;padding:0 6px;display:inline-grid;place-items:center;border:1px solid #1b4c66;border-radius:999px;background:#0c2638;color:#83dcff;font-size:10px;font-variant-numeric:tabular-nums}
+.conversation-search{height:42px;display:flex;align-items:center;gap:8px;padding:0 10px;margin:0 2px 11px;border:1px solid #1a4056;border-radius:12px;background:linear-gradient(145deg,#0b1e2b,#081521);transition:border-color .18s,box-shadow .18s}
+.conversation-search:focus-within{border-color:#16bfff;box-shadow:0 0 0 3px #00b7ff14}
+.conversation-search svg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:#78b8d2;stroke-width:1.8;stroke-linecap:round}
+.conversation-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#eaf8ff;font-size:12px}
+.conversation-search input::placeholder{color:#7893a4}
+.conversation-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.conversation-search button{width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:#8db7ca;font-size:19px;line-height:1}
+.conversation-search button:hover{background:#17364a;color:#fff}
+#conversationList{min-height:80px;overscroll-behavior:contain;scrollbar-width:thin}
+.history-empty{margin:7px 2px;padding:15px 10px;border:1px dashed #1c4055;border-radius:12px;color:#829dad;text-align:center;font-size:11px;line-height:1.8}
+.conversation-entry{min-width:0}
+.conversation-item{min-height:43px;transition:background .18s,border-color .18s,transform .18s}
+.conversation-delete{width:34px;height:34px;padding:0;display:grid;place-items:center;opacity:.72;transition:opacity .18s,background .18s}
+.conversation-entry:hover .conversation-delete,.conversation-delete:focus-visible{opacity:1}
+#messages{min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:stable}
+.msg-content{font-size:14px;line-height:1.95;overflow-wrap:anywhere;word-break:normal}
+.msg-content img,.message-attachment img{max-width:100%;height:auto;border-radius:13px}
+.msg-content table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+.msg-content th,.msg-content td{padding:8px 10px;border:1px solid #24465a}
+.msg-content blockquote{margin:12px 0;padding:8px 14px;border-right:3px solid #17bfff;background:#0b1c29;border-radius:8px;color:#b9d1df}
+.msg-content ul,.msg-content ol{padding-inline-start:1.6em}
+.msg-content pre{max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin}
+.message-actions{opacity:.72;transition:opacity .18s}
+.msg-row:hover .message-actions,.message-actions:focus-within{opacity:1}
+.composer-wrap{padding-top:14px}
+.composer{backdrop-filter:blur(18px);transition:border-color .2s,box-shadow .2s,transform .2s}
+#prompt{resize:none;overflow-y:auto;scrollbar-width:thin}
+.composer-hint{max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attach-btn,.send-btn{transition:transform .16s,filter .16s,box-shadow .16s}
+.attach-btn:active,.send-btn:active{transform:scale(.95)}
+.send-btn:not(:disabled):hover{filter:brightness(1.12);box-shadow:0 0 20px #00b7ff55}
+.model-picker{transition:border-color .18s,background .18s}
+.disclaimer{padding-inline:8px}
+#scrollToBottom{backdrop-filter:blur(12px)}
+@media(min-width:1100px){
+ .sidebar{width:292px;flex-basis:292px;padding-inline:15px}
+ #messages{padding-top:38px}
+ .msg-content{font-size:14.5px}
+}
+@media(max-width:800px){
+ .app-shell{height:100dvh;min-height:0}
+ .sidebar{width:min(330px,88vw);flex-basis:min(330px,88vw);padding-top:max(14px,env(safe-area-inset-top))}
+ .main{min-height:0}
+ .topbar{flex-shrink:0;padding-inline:10px}
+ #messages{padding:18px 12px max(24px,env(safe-area-inset-bottom));scrollbar-gutter:auto}
+ .composer-wrap{padding:8px 10px max(10px,env(safe-area-inset-bottom))}
+ .composer{padding:9px 10px 8px}
+ #prompt{font-size:16px;line-height:1.65;min-height:42px;max-height:min(34dvh,170px)}
+ .composer-hint{max-width:31vw;font-size:9px}
+ .attach-btn,.send-btn{width:42px;height:42px;min-width:42px;min-height:42px}
+ .model-picker{min-height:42px}
+ .message-actions{opacity:1}
+ .code-copy{position:sticky}
+ .suggestions{grid-template-columns:1fr}
+ .welcome{padding:24px 10px}
+ .welcome p{max-width:32ch;line-height:1.8}
+ .msg-content pre{font-size:11px;padding:12px}
+}
+@media(max-width:390px){
+ .conversation-search{height:44px}
+ .composer-hint{max-width:26vw}
+ .model-picker{padding-inline:8px}
+ .model-picker-label{font-size:9px}
+ .composer-submit-group{gap:6px}
+ .attach-btn,.send-btn{width:40px;height:40px;min-width:40px;min-height:40px}
+}
+@media(hover:none){
+ .message-actions{opacity:1}
+ .conversation-delete{opacity:1}
+}
+
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
@@ -389,7 +471,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 <div id="app" class="app-shell hidden">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5 42 14v20L24 44.5 6 34V14L24 3.5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 16 24 25 33 16M24 25v10M32 29h-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="brand-name">YC Assistant</div><div class="brand-sub">Think beyond limits</div></div></div>
 <button id="newChat" class="new-chat" type="button"><span class="new-icon">＋</span><span>محادثة جديدة</span></button>
-<button id="adminNav" class="admin-nav" type="button">⚙ لوحة الأدمن</button><button id="subscriptionsNav" class="subscription-nav" type="button">✦ الاشتراكات والخطط</button><div class="side-label">سجل المحادثات</div><div id="conversationList"></div>
+<button id="adminNav" class="admin-nav" type="button">⚙ لوحة الأدمن</button><button id="subscriptionsNav" class="subscription-nav" type="button">✦ الاشتراكات والخطط</button><div class="side-label">سجل المحادثات <span id="conversationCount" class="conversation-count">0</span></div><div class="conversation-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg><input id="conversationSearch" type="search" placeholder="ابحث في المحادثات..." autocomplete="off" aria-label="ابحث في المحادثات"><button id="clearConversationSearch" type="button" aria-label="مسح البحث" title="مسح البحث">×</button></div><div id="conversationList"></div>
 <div class="profile"><div class="avatar">YC</div><div class="profile-info"><div class="profile-name" id="who">حسابك</div><div class="profile-plan">الخطة المجانية</div></div><button id="logout" class="side-action" type="button" title="تسجيل الخروج">↪</button></div></aside>
 <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="إغلاق القائمة"></button>
 <main class="main"><header class="topbar"><div class="top-left"><button id="menuToggle" class="icon-btn mobile-only" type="button" aria-label="القائمة">☰</button><button class="model-select" type="button">YC Assistant <span>● ONLINE</span></button><button id="installApp" class="install-btn" type="button">⬇ تثبيت التطبيق</button></div><div class="top-actions" style="display:flex;align-items:center;gap:10px"><span id="chatTitle">محادثة جديدة</span><button id="accountToggle" class="icon-btn" type="button" title="الحساب" aria-label="الحساب"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20c.8-3.5 3.2-5.3 7.2-5.3s6.4 1.8 7.2 5.3"/></svg></button><div id="accountMenu" class="account-menu hidden"><div id="accountEmail" class="account-email">حسابك</div><div class="account-setting-label">إعدادات الحساب</div><button id="languageToggle" type="button">🌐 Switch to English</button><button id="uploadAvatarButton" type="button">📷 رفع صورة للحساب</button><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"><button id="topLogout" type="button">تسجيل الخروج</button></div></div></header>
@@ -660,7 +742,25 @@ function addCopyButton(container,text,label,className){
   button.setAttribute("aria-label",label);
   button.onclick=async()=>{
     try{
-      await navigator.clipboard.writeText(String(text??""));
+      const value=String(text??"");
+      if(navigator.clipboard?.writeText){
+        try{await navigator.clipboard.writeText(value);}
+        catch(clipboardError){
+          const fallback=document.createElement("textarea");
+          fallback.value=value;fallback.setAttribute("readonly","");
+          fallback.style.position="fixed";fallback.style.opacity="0";
+          document.body.appendChild(fallback);fallback.select();
+          const copied=document.execCommand("copy");fallback.remove();
+          if(!copied)throw clipboardError;
+        }
+      }else{
+        const fallback=document.createElement("textarea");
+        fallback.value=value;fallback.setAttribute("readonly","");
+        fallback.style.position="fixed";fallback.style.opacity="0";
+        document.body.appendChild(fallback);fallback.select();
+        const copied=document.execCommand("copy");fallback.remove();
+        if(!copied)throw new Error("Clipboard unavailable");
+      }
       button.innerHTML=copyIconMarkup(true);
       button.title="تم النسخ";
       button.setAttribute("aria-label","تم النسخ");
@@ -672,7 +772,7 @@ function addCopyButton(container,text,label,className){
         button.classList.remove("copied");
       },1400);
     }catch(error){
-      openModal("تعذر النسخ تلقائياً","اسمح للموقع بالوصول إلى الحافظة أو انسخ النص يدوياً.","حسناً",null);
+      openModal("تعذر النسخ","لم يتمكن المتصفح من الوصول إلى الحافظة. جرّب السماح بإذن النسخ.","حسناً",null);
     }
   };
   container.appendChild(button);
@@ -768,17 +868,29 @@ async function loadConversations(){
   conversations=data||[];
   renderConversationList();
 }
+function normalizeConversationSearch(value){
+  return String(value||"").toLocaleLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g,"")
+    .replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").trim();
+}
 function renderConversationList(){
   const list=$("conversationList");
+  const search=$("conversationSearch");
+  const query=normalizeConversationSearch(search?.value||"");
+  const filtered=conversations.filter(c=>normalizeConversationSearch(c.title||"محادثة جديدة").includes(query));
+  const count=$("conversationCount");
+  if(count)count.textContent=String(conversations.length);
   list.innerHTML="";
-  if(!conversations.length){
+  if(!conversations.length||!filtered.length){
     const empty=document.createElement("div");
     empty.className="history-empty";
-    empty.textContent="لا توجد محادثات بعد";
+    empty.textContent=conversations.length
+      ? (document.documentElement.lang==="en"?"No matching conversations":"لا توجد محادثات مطابقة")
+      : (document.documentElement.lang==="en"?"No conversations yet":"لا توجد محادثات بعد");
     list.appendChild(empty);
     return;
   }
-  conversations.forEach(c=>{
+  filtered.forEach(c=>{
     const entry=document.createElement("div");
     entry.className="conversation-entry";
     const b=document.createElement("button");
@@ -791,8 +903,8 @@ function renderConversationList(){
     del.type="button";
     del.className="conversation-delete";
     del.textContent="×";
-    del.title="حذف المحادثة";
-    del.setAttribute("aria-label","حذف المحادثة");
+    del.title=document.documentElement.lang==="en"?"Delete conversation":"حذف المحادثة";
+    del.setAttribute("aria-label",del.title);
     del.onclick=(event)=>{event.stopPropagation();deleteConversation(c.id);};
     entry.append(b,del);
     list.appendChild(entry);
@@ -1078,7 +1190,7 @@ $("accountToggle").onclick=()=>$("accountMenu").classList.toggle("hidden");
  document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";
  const set=(id,v)=>{const n=$(id);if(n)n.textContent=v;};
  set("newChat",t.newChat);const newChatButton=$("newChat");if(newChatButton?.lastElementChild)newChatButton.lastElementChild.textContent=t.newChat;set("installApp",t.install);
- const sideLabel=document.querySelector(".side-label");if(sideLabel)sideLabel.textContent=t.history;set("adminNav",t.admin);set("subscriptionsNav",t.plans);set("logout", "↪");const logoutButton=$("logout"),accountToggle=$("accountToggle");if(logoutButton)logoutButton.title=t.logout;if(accountToggle)accountToggle.title=t.account;set("topLogout",t.logout);set("languageToggle",t.language);set("uploadAvatarButton",t.upload);
+ const sideLabel=document.querySelector(".side-label");if(sideLabel){const count=$("conversationCount");sideLabel.textContent=t.history+" ";if(count)sideLabel.appendChild(count);}const searchBox=$("conversationSearch");if(searchBox)searchBox.placeholder=en?"Search conversations...":"ابحث في المحادثات...";set("adminNav",t.admin);set("subscriptionsNav",t.plans);set("logout", "↪");const logoutButton=$("logout"),accountToggle=$("accountToggle");if(logoutButton)logoutButton.title=t.logout;if(accountToggle)accountToggle.title=t.account;set("topLogout",t.logout);set("languageToggle",t.language);set("uploadAvatarButton",t.upload);
  const txt=(sel,v)=>{const n=document.querySelector(sel);if(n)n.textContent=v;};
  txt(".brand-sub",en?"Think beyond limits":"فكّر بلا حدود");
  txt("#loginView h1",t.loginTitle);txt("#loginView p",t.loginSub);txt("#signupView h1",t.signupTitle);txt("#signupView p",t.signupSub);
@@ -1272,6 +1384,32 @@ sb.auth.onAuthStateChange((event,session)=>{
     status("انقطع تحديث الجلسة مؤقتاً؛ لم يتم تسجيل خروجك. حاول الإرسال مرة أخرى.");
   }
 });
+
+$("conversationSearch").addEventListener("input",renderConversationList);
+$("clearConversationSearch").addEventListener("click",()=>{
+  $("conversationSearch").value="";
+  renderConversationList();
+  $("conversationSearch").focus();
+});
+document.addEventListener("keydown",event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){
+    event.preventDefault();
+    $("conversationSearch").focus();
+    $("conversationSearch").select();
+    $("sidebar").classList.add("open");
+    $("sidebarBackdrop").classList.add("open");
+  }
+  if(event.key==="Escape"){
+    if(document.activeElement===$("conversationSearch")&&$("conversationSearch").value){
+      $("conversationSearch").value="";
+      renderConversationList();
+    }
+    $("accountMenu").classList.add("hidden");
+    $("sidebar").classList.remove("open");
+    $("sidebarBackdrop").classList.remove("open");
+  }
+});
+
 $("messages").addEventListener("scroll",updateScrollToBottom,{passive:true});
 $("scrollToBottom").addEventListener("click",scrollMessagesToBottom);
 $("scrollToBottom").addEventListener("mouseenter",()=>{
