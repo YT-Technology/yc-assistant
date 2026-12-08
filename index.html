@@ -981,7 +981,7 @@ button:focus-visible{outline:2px solid rgba(18,191,255,.72);outline-offset:3px}
 <button class="suggestion" type="button" data-prompt="اكتب لي كوداً نظيفاً واشرح طريقة عمله"><b>⌘ البرمجة والتقنية</b><small>كود ومراجعة وحل مشكلات</small></button>
 <button class="suggestion" type="button" data-prompt="اقترح أفكاراً إبداعية لمشروع جديد"><b>✦ ابتكر شيئاً</b><small>أفكار ومحتوى ومشاريع</small></button></div></div></div>
 <button id="scrollToBottom" type="button" aria-label="النزول إلى آخر المحادثة" title="النزول إلى آخر المحادثة"><span class="scroll-down-arrow" aria-hidden="true">↓</span><span class="scroll-thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
-<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off" aria-label="اكتب رسالتك إلى YC" enterkeyhint="send"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><div class="composer-submit-group"><select id="ycMode" class="yc-mode-select" aria-label="وضع المساعد"><option value="general">عام</option><option value="tutor" title="شرح الدروس وحل الواجبات خطوة بخطوة">المدرّس</option><option value="coding">برمجة</option><option value="writing">كتابة</option><option value="summary">تلخيص</option></select><div class="model-picker-wrap"><button id="modelPicker" class="model-picker" type="button" aria-haspopup="listbox" aria-expanded="false" title="اختيار نموذج YC"><span class="model-picker-label">YC Smart</span><span class="model-picker-chevron" aria-hidden="true">⌄</span></button><div id="modelMenu" class="model-menu hidden" role="listbox" aria-label="اختيار النموذج"><button type="button" class="model-option selected" data-model="smart" role="option" aria-selected="true"><span><b>YC Smart</b><small>النموذج المتاح حاليًا</small></span><span class="model-check">✓</span></button><div class="model-menu-divider"></div><div class="model-coming-soon">نماذج إضافية قريبًا</div><button type="button" class="model-option unavailable" disabled><span><b>YC Fast</b><small>قريبًا</small></span><span>⌁</span></button><button type="button" class="model-option unavailable" disabled><span><b>YC Pro</b><small>قريبًا</small></span><span>✦</span></button></div></div><button id="voiceInput" class="attach-btn voice-btn" type="button" aria-label="إملاء صوتي" title="التحدث إلى YC">🎙</button><button id="stop" class="stop-btn hidden" type="button" aria-label="إيقاف الرد" title="إيقاف الرد">■</button><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
+<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off" aria-label="اكتب رسالتك إلى YC" enterkeyhint="send"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><div class="composer-submit-group"><select id="ycMode" class="yc-mode-select" aria-label="وضع المساعد"><option value="general">عام</option><option value="tutor" title="شرح الدروس وحل الواجبات خطوة بخطوة">المدرّس</option><option value="coding">برمجة</option><option value="writing">كتابة</option><option value="summary">تلخيص</option></select><div class="model-picker-wrap"><button id="modelPicker" class="model-picker" type="button" aria-haspopup="listbox" aria-expanded="false" title="اختيار نموذج YC"><span class="model-picker-label">YC Smart</span><span class="model-picker-chevron" aria-hidden="true">⌄</span></button><div id="modelMenu" class="model-menu hidden" role="listbox" aria-label="نموذج YC"><div class="model-option selected" id="activeModelOption"><span><b id="activeModelName">YC Smart</b><small id="activeModelDescription">النموذج النشط في باقتك</small></span><span class="model-check">✓</span></div><div class="model-menu-divider"></div><div class="model-coming-soon" id="modelPlanNote">يتم اختيار النموذج تلقائيًا حسب باقتك النشطة.</div></div></div><button id="voiceInput" class="attach-btn voice-btn" type="button" aria-label="إملاء صوتي" title="التحدث إلى YC">🎙</button><button id="stop" class="stop-btn hidden" type="button" aria-label="إيقاف الرد" title="إيقاف الرد">■</button><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
 <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><h3 id="modalTitle">تأكيد</h3><p id="modalMessage"></p><input id="modalTextInput" class="modal-text-input hidden" type="text" maxlength="80" autocomplete="off"><textarea id="modalTextArea" class="modal-text-area hidden" rows="5" maxlength="6000" placeholder="اكتب رسالتك..."></textarea>
 <div id="assistantSettings" class="assistant-settings hidden">
  <nav class="settings-tabs" aria-label="أقسام الإعدادات">
@@ -1776,6 +1776,21 @@ async function deleteConversation(id){
   conversations=conversations.filter(c=>c.id!==id);if(currentConversationId===id)newChat();renderConversationList();
  });
 }
+function renderModelState(){
+ const en=document.documentElement.lang==="en";
+ const config={
+  free:{name:"YC Smart",ar:"النموذج الأساسي للمحادثات اليومية",en:"The standard model for everyday chats",noteAr:"اشترك في Fast لتحصل على نموذج متخصص في البرمجة وتحليل الملفات.",noteEn:"Upgrade to Fast for coding and advanced file analysis."},
+  fast:{name:"YC Fast",ar:"متخصص في البرمجة وتحليل الملفات والمرفقات",en:"Specialized in coding, files and attachments",noteAr:"باقة Fast النشطة تستخدم نموذج البرمجة وتحليل الملفات تلقائيًا.",noteEn:"Your active Fast plan automatically uses the coding and file-analysis model."},
+  pro:{name:"YC Pro",ar:"أعلى مستوى للاستدلال والمهام المعقدة",en:"Advanced reasoning for complex tasks",noteAr:"باقة Pro النشطة تستخدم النموذج المتقدم تلقائيًا.",noteEn:"Your active Pro plan automatically uses the advanced model."},
+  ultra:{name:"YC Pro",ar:"أعلى مستوى للاستدلال والمهام المعقدة",en:"Advanced reasoning for complex tasks",noteAr:"باقة Ultra تستخدم النموذج المتقدم تلقائيًا.",noteEn:"Your active Ultra plan uses the advanced model automatically."}
+ };
+ const item=config[currentPlan]||config.free;
+ const name=$("activeModelName"),description=$("activeModelDescription"),note=$("modelPlanNote"),label=$("modelPicker")?.querySelector(".model-picker-label");
+ if(name)name.textContent=item.name;
+ if(description)description.textContent=en?item.en:item.ar;
+ if(note)note.textContent=en?item.noteEn:item.noteAr;
+ if(label)label.textContent=item.name;
+}
 function renderPlanState(){
  const names={free:"FREE",fast:"FAST",pro:"PRO",ultra:"ULTRA"};
  const en=document.documentElement.lang==="en";
@@ -1788,6 +1803,7 @@ function renderPlanState(){
   btn.style.opacity=selected?".72":"1";
   btn.style.cursor=selected?"default":"pointer";
  });
+ renderModelState();
 }
 async function loadProfile(){
  const {data,error}=await sb.from("profiles").select("role,plan,display_name").eq("id",currentUser.id).single();
@@ -2174,7 +2190,7 @@ $("accountToggle").onclick=()=>$("accountMenu").classList.toggle("hidden");
  const subsBack=$("subscriptionsBack");if(subsBack)subsBack.textContent=t.backChats;
  const quota=$("uploadQuotaHint");if(quota&&/جاري تحميل حد الرفع|Loading daily upload limit/.test(quota.textContent))quota.textContent=t.quota;
  const picker=$("modelPicker");if(picker){picker.title=en?"Choose YC model":"اختيار نموذج YC";picker.setAttribute("aria-label",picker.title);}
- const modelMenu=$("modelMenu");if(modelMenu){const label=modelMenu.querySelector(".model-coming-soon");if(label)label.textContent=en?"More models coming soon":"نماذج إضافية قريبًا";const smart=modelMenu.querySelector('[data-model="smart"] small');if(smart)smart.textContent=en?"Currently available model":"النموذج المتاح حاليًا";modelMenu.querySelectorAll(".model-option.unavailable small").forEach(n=>n.textContent=en?"Coming soon":"قريبًا");}
+ renderModelState();
  const title=$("chatTitle");if(title&&["محادثة جديدة","New chat"].includes(title.textContent))title.textContent=en?"New chat":"محادثة جديدة";
  const modal=$("appModal");if(modal)modal.setAttribute("aria-label",en?"Confirmation":"تأكيد");
  document.title=en?"YC Assistant | AI assistant by YC Technology":"YC Assistant | مساعد ذكاء اصطناعي من YC Technology";
@@ -2581,11 +2597,7 @@ modelPicker.onclick=()=>{
  modelMenu.classList.toggle("hidden",!opening);
  modelPicker.setAttribute("aria-expanded",String(opening));
 };
-document.querySelectorAll(".model-option[data-model]").forEach(option=>option.addEventListener("click",()=>{
- localStorage.setItem("yc-selected-model","smart");
- modelPicker.querySelector(".model-picker-label").textContent="YC Smart";
- modelMenu.classList.add("hidden");modelPicker.setAttribute("aria-expanded","false");
-}));
+
 document.addEventListener("click",event=>{
  if(!event.target.closest(".model-picker-wrap")){
   modelMenu.classList.add("hidden");modelPicker.setAttribute("aria-expanded","false");
