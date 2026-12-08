@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="theme-color" content="#050914">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=3">
 <link rel="shortcut icon" href="./favicon.svg?v=3">
 <link rel="manifest" href="./manifest.json">
@@ -615,6 +615,21 @@ html,body,.app-shell,.main,#messages{background:#000!important;color:#f4f4f5}
  .model-picker-label{max-width:68px;overflow:hidden;text-overflow:ellipsis}
  .model-picker{gap:5px}
  .composer-submit-group{gap:5px}
+}
+
+
+/* Keep secondary screens consistent with the pure-black chat theme */
+.admin-panel,.admin-section,.plan-card,.auth-card,.modal-card,.account-menu,.sidebar-more-menu{
+ background:#090909!important;border-color:#292929!important;color:#ededed;
+}
+.admin-input,.admin-select,.auth-form input,.payment-box input{
+ background:#101010!important;border-color:#303030!important;color:#f1f1f1!important;
+}
+.admin-head,.admin-table th{border-color:#292929!important}
+@media(max-width:800px){
+ .global-search-result{padding:11px 9px}
+ .sidebar-profile{min-height:60px}
+ .sidebar.yc-sidebar .conversation-delete,.sidebar.yc-sidebar .conversation-pin,.sidebar.yc-sidebar .conversation-rename{width:28px;flex-basis:28px}
 }
 
 </style></head>
