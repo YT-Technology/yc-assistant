@@ -1880,7 +1880,7 @@ $("accountToggle").onclick=()=>$("accountMenu").classList.toggle("hidden");
   modeSelect.setAttribute("aria-label",en?"Assistant mode":"وضع المساعد");
  }
  const library=$("libraryToggle");if(library?.lastElementChild)library.lastElementChild.textContent=en?"Conversation library":"مكتبة المحادثات";
- const settingsButton=$("assistantSettingsButton");if(settingsButton)settingsButton.textContent=en?"⚙ Customize YC":"⚙ تخصيص YC";
+ const settingsButton=$("assistantSettingsButton");if(settingsButton)settingsButton.textContent=en?"⚙ Settings":"⚙ الإعدادات";
  const memoryButton=$("memoryManagerButton");if(memoryButton)memoryButton.textContent=en?"🧠 YC memory":"🧠 ذاكرة YC";
  const settingsTabLabels=en?["Account","Personalization","Memory","General"]:["الحساب","التخصيص","الذاكرة","عام"];
  document.querySelectorAll("[data-settings-tab]").forEach((button,index)=>button.textContent=settingsTabLabels[index]||button.textContent);
