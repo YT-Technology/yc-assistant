@@ -528,6 +528,29 @@ body{font-family:"Noto Sans Arabic","DM Sans",Tahoma,sans-serif;font-feature-set
  .sidebar.yc-sidebar .conversation-pin,.sidebar.yc-sidebar .conversation-delete{opacity:1}
 }
 
+
+/* Pure-black YC theme: keep electric blue only as an accent */
+:root{
+ color-scheme:dark;
+ --bg:#000000;
+ --side:#080808;
+ --panel:#0b0b0b;
+ --line:#242424;
+ --accent:#16b8ff;
+ --text:#f4f4f5;
+ --muted:#a1a1aa;
+ --user:#111111;
+}
+html,body{background:#000!important;color:#f4f4f5}
+.app-shell,.main,.main-content,.chat-area,.chat-container,#messages{background:#000!important}
+.sidebar.yc-sidebar,.sidebar{background:#080808!important;border-color:#202020!important}
+.composer-wrap,.composer,.input-wrap,.prompt-wrap{background:#000!important}
+#messages{scroll-behavior:smooth;overscroll-behavior:contain}
+.msg-content pre{background:#090909!important;border-color:#242424!important}
+.msg-content code{background:#171717!important}
+.user-row .msg-content{background:#101010!important;border-color:#292929!important}
+input,textarea,select{background-color:#0b0b0b}
+
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
@@ -1574,27 +1597,18 @@ $("scrollToBottom").addEventListener("mouseenter",()=>{
 requestAnimationFrame(updateScrollToBottom);
 const promptBox=$("prompt");
 promptBox.addEventListener("input",()=>{promptBox.style.height="auto";promptBox.style.height=Math.min(promptBox.scrollHeight,150)+"px";});
-promptBox.addEventListener("keydown",event=>{
- if(event.isComposing||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
- if(event.key==="ArrowUp"){
-  const atStart=promptBox.selectionStart===0&&promptBox.selectionEnd===0;
-  if(!atStart||!sentPromptHistory.length)return;
-  event.preventDefault();
-  if(promptHistoryIndex===-1)promptHistoryDraft=promptBox.value;
-  promptHistoryIndex=Math.min(promptHistoryIndex+1,sentPromptHistory.length-1);
-  promptBox.value=sentPromptHistory[sentPromptHistory.length-1-promptHistoryIndex];
-  promptBox.setSelectionRange(promptBox.value.length,promptBox.value.length);
-  promptBox.dispatchEvent(new Event("input",{bubbles:true}));
- }else if(event.key==="ArrowDown"&&promptHistoryIndex!==-1){
-  const atEnd=promptBox.selectionStart===promptBox.value.length&&promptBox.selectionEnd===promptBox.value.length;
-  if(!atEnd)return;
-  event.preventDefault();
-  promptHistoryIndex--;
-  promptBox.value=promptHistoryIndex===-1?promptHistoryDraft:sentPromptHistory[sentPromptHistory.length-1-promptHistoryIndex];
-  promptBox.setSelectionRange(promptBox.value.length,promptBox.value.length);
-  promptBox.dispatchEvent(new Event("input",{bubbles:true}));
- }
-});
+
+// Arrow keys scroll the conversation smoothly when focus is outside text fields.
+document.addEventListener("keydown",event=>{
+ if(event.key!=="ArrowUp"&&event.key!=="ArrowDown")return;
+ if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.isComposing)return;
+ const target=event.target;
+ if(target instanceof HTMLInputElement||target instanceof HTMLTextAreaElement||target?.isContentEditable)return;
+ const box=$("messages");
+ if(!box||!document.body.contains(box))return;
+ event.preventDefault();
+ box.scrollBy({top:event.key==="ArrowUp"?-115:115,behavior:"smooth"});
+},{passive:false});
 // One delegated Enter handler for login, signup, and chat.
 // Use keydown only: listening to keypress/keyup as well can trigger duplicate submits.
 document.addEventListener("keydown",e=>{
