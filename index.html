@@ -142,6 +142,44 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .response-status.success{color:#55df91;background:#123a2a66;border-color:#2b9d64}
 .response-status.partial{color:#ffc16b;background:#49311666;border-color:#b9782b}
 .response-status.failed{color:#ff777e;background:#481d2666;border-color:#b64a58}
+
+/* YC responsive chat controls */
+#scrollToBottom .scroll-thinking-dots{display:none;align-items:center;justify-content:center;gap:4px}
+#scrollToBottom .scroll-thinking-dots i{display:block;width:5px;height:5px;border-radius:50%;background:currentColor;animation:ycJumpDot .75s ease-in-out infinite}
+#scrollToBottom .scroll-thinking-dots i:nth-child(2){animation-delay:.12s}
+#scrollToBottom .scroll-thinking-dots i:nth-child(3){animation-delay:.24s}
+#scrollToBottom.thinking-jump{width:52px;height:34px;border-radius:18px;background:linear-gradient(145deg,#123d55,#092337);border-color:#279ac4;color:#bcefff;box-shadow:0 5px 22px #00b7ff38}
+#scrollToBottom.thinking-jump .scroll-down-arrow{display:none}
+#scrollToBottom.thinking-jump .scroll-thinking-dots{display:flex}
+@keyframes ycJumpDot{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-5px);opacity:1}}
+@media(max-width:600px){
+  #messages{padding:16px 10px 22px;gap:20px}
+  #messages>.msg-row{gap:8px}
+  .msg-avatar{width:28px;height:28px;flex-basis:28px;border-radius:9px;font-size:10px}
+  .msg-content{max-width:calc(100% - 36px);font-size:14px;line-height:1.8}
+  .user-row .msg-content{max-width:88%;padding:9px 12px}
+  .bot-row .msg-content{padding:1px 0}
+  .message-actions{margin-top:8px}
+  .message-copy,.code-copy{width:36px;height:36px;min-width:36px}
+  .code-copy{position:sticky;top:4px}
+  .msg-content pre{max-width:100%;padding:12px 10px;font-size:11px}
+  .composer-wrap{padding:8px 10px max(12px,env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#030812 14%)}
+  .composer{padding:9px 10px 8px;border-radius:17px}
+  #prompt{min-height:42px;max-height:120px;font-size:16px;resize:none;padding:7px 3px}
+  .composer-bottom{gap:8px;padding-top:8px}
+  .composer-tools{gap:7px;flex:1;min-width:0}
+  .attach-btn,.send-btn{width:42px;height:42px;min-width:42px;flex-basis:42px;border-radius:12px}
+  .composer-hint{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+  .disclaimer{font-size:9px;margin-top:6px}
+  #scrollToBottom{right:14px;bottom:calc(112px + env(safe-area-inset-bottom));width:42px;height:42px}
+  #scrollToBottom.thinking-jump{width:54px;height:36px}
+}
+@media(hover:none){
+  #scrollToBottom.thinking-jump{box-shadow:0 5px 22px #00b7ff38}
+}
+@media(prefers-reduced-motion:reduce){
+  #scrollToBottom .scroll-thinking-dots i{animation:none;opacity:1}
+}
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
@@ -193,7 +231,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <button class="suggestion" type="button" data-prompt="ساعدني في تنظيم فكرة وتحويلها إلى خطة عملية"><b>🧠 رتّب أفكارك</b><small>حوّل الفكرة إلى خطة</small></button>
 <button class="suggestion" type="button" data-prompt="اكتب لي كوداً نظيفاً واشرح طريقة عمله"><b>⌘ البرمجة والتقنية</b><small>كود ومراجعة وحل مشكلات</small></button>
 <button class="suggestion" type="button" data-prompt="اقترح أفكاراً إبداعية لمشروع جديد"><b>✦ ابتكر شيئاً</b><small>أفكار ومحتوى ومشاريع</small></button></div></div></div>
-<button id="scrollToBottom" type="button" aria-label="النزول إلى آخر المحادثة" title="النزول إلى آخر المحادثة">↓</button>
+<button id="scrollToBottom" type="button" aria-label="النزول إلى آخر المحادثة" title="النزول إلى آخر المحادثة"><span class="scroll-down-arrow" aria-hidden="true">↓</span><span class="scroll-thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off" aria-label="اكتب رسالتك إلى YC" enterkeyhint="send"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
 <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><h3 id="modalTitle">تأكيد</h3><p id="modalMessage"></p><div class="modal-actions"><button id="modalCancel" type="button">إلغاء</button><button id="modalConfirm" class="danger" type="button">تأكيد</button></div></div></div>
 <script>
@@ -417,7 +455,12 @@ function isMessagesNearBottom(){
 function updateScrollToBottom(){
   const box=$("messages"),button=$("scrollToBottom");
   if(!box||!button)return;
-  button.classList.toggle("visible",box.scrollHeight-box.scrollTop-box.clientHeight>180);
+  const awayFromBottom=box.scrollHeight-box.scrollTop-box.clientHeight>180;
+  const thinking=awayFromBottom&&isSendingMessage;
+  button.classList.toggle("visible",awayFromBottom);
+  button.classList.toggle("thinking-jump",thinking);
+  button.title=thinking?"YC بيفكر — ارجع لآخر المحادثة":"النزول إلى آخر المحادثة";
+  button.setAttribute("aria-label",button.title);
 }
 function scrollMessagesToBottom(){
   const box=$("messages");
@@ -973,6 +1016,7 @@ $("form").onsubmit=async e=>{
   }finally{
     isSendingMessage=false;
     $("send").disabled=false;
+    updateScrollToBottom();
     $("prompt").focus();
   }
 };
@@ -993,6 +1037,11 @@ sb.auth.onAuthStateChange((event,session)=>{
 });
 $("messages").addEventListener("scroll",updateScrollToBottom,{passive:true});
 $("scrollToBottom").addEventListener("click",scrollMessagesToBottom);
+$("scrollToBottom").addEventListener("mouseenter",()=>{
+  if(isSendingMessage&&window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+    scrollMessagesToBottom();
+  }
+});
 requestAnimationFrame(updateScrollToBottom);
 const promptBox=$("prompt");
 promptBox.addEventListener("input",()=>{promptBox.style.height="auto";promptBox.style.height=Math.min(promptBox.scrollHeight,150)+"px";});
