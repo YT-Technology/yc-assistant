@@ -993,11 +993,13 @@ input,textarea,[contenteditable="true"],#messages,#messages *{-webkit-user-selec
 #messages button,#messages button *,#messages input,#messages textarea,#messages select,#messages .message-actions,#messages .message-toolbar{-webkit-user-select:none!important;user-select:none!important}
 button,svg,svg *{-webkit-user-select:none!important;user-select:none!important}
 
+
+.brand-version,.release-version{display:inline-flex;align-items:center;vertical-align:middle;margin-inline-start:6px;padding:2px 6px;border:1px solid #147eaa;border-radius:6px;background:#09283a;color:#76dcff;font-size:9px;font-weight:900;letter-spacing:.5px;line-height:1.5;box-shadow:inset 0 1px #ffffff12,0 0 12px #00b7ff12}.release-version{font-size:10px}.sidebar-brand .brand-version{font-size:8px}
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
 <div class="auth-card">
-<div class="brand"><div class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5 42 14v20L24 44.5 6 34V14L24 3.5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 16 24 25 33 16M24 25v10M32 29h-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="brand-name">YC Assistant</div><div class="brand-sub">Your intelligent workspace</div></div></div>
+<div class="brand"><div class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5 42 14v20L24 44.5 6 34V14L24 3.5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 16 24 25 33 16M24 25v10M32 29h-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="brand-name">YC Assistant <span class="brand-version">V4.1</span></div><div class="brand-sub">Your intelligent workspace</div></div></div>
 <div id="loginView">
 <h1>أهلاً بعودتك</h1><p>سجّل الدخول لمتابعة محادثاتك مع YC.</p>
 <form id="loginForm" class="auth-form">
@@ -1023,7 +1025,7 @@ button,svg,svg *{-webkit-user-select:none!important;user-select:none!important}
 <div id="app" class="app-shell hidden">
 <aside class="sidebar yc-sidebar" id="sidebar">
  <div class="sidebar-head">
-  <div class="sidebar-brand"><div class="sidebar-brand-mark">YC</div><span>YC Assistant</span></div>
+  <div class="sidebar-brand"><div class="sidebar-brand-mark">YC</div><span>YC Assistant <small class="brand-version">V4.1</small></span></div>
   <div class="sidebar-head-actions">
    <button id="sidebarSearchToggle" class="sidebar-icon-btn" type="button" title="بحث في المحادثات" aria-label="بحث في المحادثات"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg></button>
    <button id="sidebarCollapse" class="sidebar-icon-btn" type="button" title="طي القائمة" aria-label="طي القائمة"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"></rect><path d="M9 4v16"></path></svg></button>
@@ -1047,7 +1049,7 @@ button,svg,svg *{-webkit-user-select:none!important;user-select:none!important}
  </div>
 </aside>
 <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="إغلاق القائمة"></button>
-<main class="main"><header class="topbar"><div class="top-left"><button id="menuToggle" class="icon-btn mobile-only" type="button" aria-label="القائمة">☰</button><button class="model-select" type="button">YC Assistant <span>● ONLINE</span></button><button id="installApp" class="install-btn" type="button">⬇ تثبيت التطبيق</button></div><div class="top-actions" style="display:flex;align-items:center;gap:10px"><span id="chatTitle">محادثة جديدة</span><button id="accountToggle" class="icon-btn" type="button" title="الحساب" aria-label="الحساب"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20c.8-3.5 3.2-5.3 7.2-5.3s6.4 1.8 7.2 5.3"/></svg></button><div id="accountMenu" class="account-menu hidden"><div class="account-menu-identity"><div id="accountEmail" class="account-email">حسابك</div><button id="assistantSettingsButton" class="account-settings-trigger" type="button" aria-label="الإعدادات" title="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.1 1.9-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-2.2l-.4-1.4a7.8 7.8 0 0 1-1.7 0l-.8 1.2-2-.9.3-1.5a7.8 7.8 0 0 1-1.2-1.2l-1.5.2-.8-2 1.2-.8a7.8 7.8 0 0 1 0-1.7l-1.2-.8.9-2 1.5.3a7.8 7.8 0 0 1 1.2-1.2l-.2-1.5 2-.8.8 1.2a7.8 7.8 0 0 1 1.7 0l.8-1.2 2 .9-.3 1.5a7.8 7.8 0 0 1 1.2 1.2l1.5-.2.8 2-1.2.8a7.8 7.8 0 0 1 0 1.7Z"/></svg></button></div><div class="account-menu-caption">YC ACCOUNT</div><button id="memoryManagerButton" class="hidden" type="button">🧠 ذاكرة YC</button><button id="languageToggle" class="hidden" type="button">🌐 Switch to English</button><button id="uploadAvatarButton" class="hidden" type="button">📷 رفع صورة للحساب</button><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"><button id="topLogout" class="hidden" type="button">تسجيل الخروج</button></div></div></header>
+<main class="main"><header class="topbar"><div class="top-left"><button id="menuToggle" class="icon-btn mobile-only" type="button" aria-label="القائمة">☰</button><button class="model-select" type="button">YC Assistant <span class="release-version">V4.1</span><span>● ONLINE</span></button><button id="installApp" class="install-btn" type="button">⬇ تثبيت التطبيق</button></div><div class="top-actions" style="display:flex;align-items:center;gap:10px"><span id="chatTitle">محادثة جديدة</span><button id="accountToggle" class="icon-btn" type="button" title="الحساب" aria-label="الحساب"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20c.8-3.5 3.2-5.3 7.2-5.3s6.4 1.8 7.2 5.3"/></svg></button><div id="accountMenu" class="account-menu hidden"><div class="account-menu-identity"><div id="accountEmail" class="account-email">حسابك</div><button id="assistantSettingsButton" class="account-settings-trigger" type="button" aria-label="الإعدادات" title="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.1 1.9-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-2.2l-.4-1.4a7.8 7.8 0 0 1-1.7 0l-.8 1.2-2-.9.3-1.5a7.8 7.8 0 0 1-1.2-1.2l-1.5.2-.8-2 1.2-.8a7.8 7.8 0 0 1 0-1.7l-1.2-.8.9-2 1.5.3a7.8 7.8 0 0 1 1.2-1.2l-.2-1.5 2-.8.8 1.2a7.8 7.8 0 0 1 1.7 0l.8-1.2 2 .9-.3 1.5a7.8 7.8 0 0 1 1.2 1.2l1.5-.2.8 2-1.2.8a7.8 7.8 0 0 1 0 1.7Z"/></svg></button></div><div class="account-menu-caption">YC ACCOUNT</div><button id="memoryManagerButton" class="hidden" type="button">🧠 ذاكرة YC</button><button id="languageToggle" class="hidden" type="button">🌐 Switch to English</button><button id="uploadAvatarButton" class="hidden" type="button">📷 رفع صورة للحساب</button><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"><button id="topLogout" class="hidden" type="button">تسجيل الخروج</button></div></div></header>
 
 <section id="subscriptionsPanel" class="admin-panel hidden">
  <div class="admin-head"><div><h2>خطط YC</h2><p>توليد الملفات يومياً: Free 4 · Fast 20 · Pro 8 · Ultra 16</p></div><button id="subscriptionsBack" class="admin-action" type="button">العودة للمحادثات</button></div>
@@ -1455,7 +1457,7 @@ function addMessageCopyAction(content,text,kind,messageId=null){
     const speak=document.createElement("button");speak.type="button";speak.className="message-action glass-action message-speak";
     speak.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
     speak.title=document.documentElement.lang==="en"?"Read message":"قراءة الرسالة";speak.setAttribute("aria-label",speak.title);
-    speak.onclick=()=>speakMessage(text,speak);actions.appendChild(speak);
+    speak.onclick=()=>speakMessage(content,speak);actions.appendChild(speak);
     const retry=document.createElement("button");retry.type="button";retry.className="message-action glass-action";
     retry.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.8 9A7.5 7.5 0 0 1 18 6l2 6M4 17v-5h5m10.2 3A7.5 7.5 0 0 1 6 18l-2-6"/></svg>';
     retry.title=document.documentElement.lang==="en"?"Regenerate response":"إعادة توليد الرد";retry.setAttribute("aria-label",retry.title);
@@ -1613,42 +1615,24 @@ function setupVoiceControls(){
  }
 }
 let activeSpeechButton=null;
-function speakMessage(text,button){
+function speakMessage(source,button){
  const en=document.documentElement.lang==="en";
- if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
-  openModal(en?"Speech unavailable":"الصوت غير مدعوم",en?"This browser does not support text-to-speech.":"هذا المتصفح لا يدعم قراءة الرسائل صوتياً.",en?"OK":"حسناً",null);return;
- }
- if(window.speechSynthesis.speaking&&activeSpeechButton===button){
-  window.speechSynthesis.cancel();
-  button.classList.remove("speaking");
-  button.title=en?"Read message":"قراءة الرسالة";
-  button.setAttribute("aria-label",button.title);
-  activeSpeechButton=null;return;
- }
- window.speechSynthesis.cancel();
- document.querySelectorAll(".message-speak.speaking").forEach(item=>{
-  item.classList.remove("speaking");
-  item.title=en?"Read message":"قراءة الرسالة";
-  item.setAttribute("aria-label",item.title);
- });
- const utterance=new SpeechSynthesisUtterance(String(text||""));
- utterance.lang=en?"en-US":"ar-EG";
- utterance.rate=1;
- activeSpeechButton=button;
- button.classList.add("speaking");
- button.title=en?"Stop reading":"إيقاف القراءة";
- button.setAttribute("aria-label",button.title);
- const reset=()=>{
-  if(activeSpeechButton===button){
-   button.classList.remove("speaking");
-   button.title=en?"Read message":"قراءة الرسالة";
-   button.setAttribute("aria-label",button.title);
-   activeSpeechButton=null;
-  }
- };
- utterance.onend=reset;
- utterance.onerror=reset;
- window.speechSynthesis.speak(utterance);
+ if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){openModal(en?"Speech unavailable":"الصوت غير مدعوم",en?"This browser does not support text-to-speech.":"هذا المتصفح لا يدعم قراءة الرسائل صوتياً.",en?"OK":"حسناً",null);return;}
+ if(window.speechSynthesis.speaking&&activeSpeechButton===button){window.speechSynthesis.cancel();button.classList.remove("speaking");activeSpeechButton=null;return;}
+ window.speechSynthesis.cancel();document.querySelectorAll(".message-speak.speaking").forEach(item=>item.classList.remove("speaking"));
+ let fullText="";
+ if(source&&source.nodeType===1){const clone=source.cloneNode(true);clone.querySelectorAll(".message-actions,.response-status,.message-toolbar,.generated-file-actions,button").forEach(n=>n.remove());fullText=clone.innerText||clone.textContent||"";}else fullText=String(source||"");
+ fullText=fullText.replace(/\[\[YC_[A-Z_]+:[^\]]*\]\]/g," ").replace(/\bhttps?:\/\/\S+/gi,"رابط").replace(new RegExp("\\x60{1,3}[^\\x60]*\\x60{1,3}","g")," ").replace(/^\s{0,3}#{1,6}\s*/gm,"").replace(/^\s*[-*+]\s+/gm,"").replace(/\s+/g," ").trim();
+ if(!fullText)return;
+ const hasArabic=/[\u0600-\u06FF]/.test(fullText),targetLang=hasArabic?"ar-EG":"en-US";
+ const voices=window.speechSynthesis.getVoices();
+ const voice=hasArabic?(voices.find(v=>/^ar[-_]?EG/i.test(v.lang))||voices.find(v=>/^ar/i.test(v.lang))):(voices.find(v=>/^en[-_]?US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang)));
+ const chunks=[];let remaining=fullText;
+ while(remaining.length){if(remaining.length<=170){chunks.push(remaining);break;}let cut=remaining.lastIndexOf(" ",170);const punctuation=Math.max(remaining.lastIndexOf("۔",170),remaining.lastIndexOf(".",170),remaining.lastIndexOf("؟",170),remaining.lastIndexOf("?",170),remaining.lastIndexOf("!",170),remaining.lastIndexOf("،",170),remaining.lastIndexOf(",",170));if(punctuation>85)cut=punctuation+1;if(cut<60)cut=170;chunks.push(remaining.slice(0,cut).trim());remaining=remaining.slice(cut).trim();}
+ let index=0;activeSpeechButton=button;button.classList.add("speaking");button.title=hasArabic?"إيقاف القراءة":"Stop reading";button.setAttribute("aria-label",button.title);
+ const reset=()=>{if(activeSpeechButton===button){button.classList.remove("speaking");button.title=en?"Read message":"قراءة الرسالة";button.setAttribute("aria-label",button.title);activeSpeechButton=null;}};
+ const speakNext=()=>{if(activeSpeechButton!==button)return;if(index>=chunks.length){reset();return;}const utterance=new SpeechSynthesisUtterance(chunks[index++]);utterance.lang=targetLang;if(voice)utterance.voice=voice;utterance.rate=0.94;utterance.pitch=1;utterance.onend=speakNext;utterance.onerror=()=>{if(index<chunks.length)speakNext();else reset();};window.speechSynthesis.speak(utterance);};
+ speakNext();
 }
 setupVoiceControls();
 function addCodeCopyActions(root){
