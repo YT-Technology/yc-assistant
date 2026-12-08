@@ -1302,10 +1302,10 @@ async function editUserMessage(messageId,oldText,content){
    const res=await fetch(SUPABASE_URL+"/functions/v1/yc-chat",{
     method:"POST",signal:activeChatRequest.signal,
     headers:{"Content-Type":"application/json","Authorization":"Bearer "+sessionData.session.access_token,"apikey":SUPABASE_ANON_KEY},
-    body:JSON.stringify({messages:currentMessages,mode:$("ycMode").value,preferences:assistantPreferences})
+    body:JSON.stringify({messages:currentMessages,mode:$("ycMode").value,preferences:assistantPreferences,stream:true})
    });
-   const out=await res.json();
-   if(!res.ok)throw new Error(out.error||out.message||(en?"Could not regenerate the response":"تعذر إعادة توليد الرد"));
+   if(!res.ok){const failure=await res.json().catch(()=>({}));throw new Error(failure.error||failure.message||(en?"Could not regenerate the response":"تعذر إعادة توليد الرد"));}
+   const out=await readYCStream(res,(_delta,partial)=>{wait.textContent=partial;if(isMessagesNearBottom())scrollMessagesToBottom();});
    const answer=out.answer||"لم يصل رد من المساعد.";
    const state=responseStatus(answer,out,next);
    const statusData={_ycStatus:true,type:state.type,label:state.label};
