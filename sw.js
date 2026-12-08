@@ -1,4 +1,4 @@
-const CACHE_NAME = "yc-assistant-shell-v24";
+const CACHE_NAME = "yc-assistant-shell-v25";
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./favicon.svg"];
 
 self.addEventListener("install", event => {
