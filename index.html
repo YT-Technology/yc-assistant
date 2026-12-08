@@ -140,17 +140,17 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .yc-progress-value{color:#7edfff;font-variant-numeric:tabular-nums}
 .yc-progress-track{height:9px;overflow:hidden;border-radius:999px;background:#183344}
 .yc-progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#087de5,#22d3ee);box-shadow:0 0 12px #12bfff66}
-\n/* YC response status — full-width assistant confirmation, inspired by ChatGPT */
-.bot-row:has(.response-status){flex-direction:row-reverse;gap:12px}
-.bot-row:has(.response-status) .msg-content{flex:1;width:100%;max-width:calc(100% - 46px);min-width:0}
-.response-status{display:flex!important;align-items:center;justify-content:flex-start;gap:7px;width:100%!important;max-width:none!important;min-height:30px;box-sizing:border-box;padding:5px 12px;margin:0 0 12px;border:1px solid transparent;border-radius:2px 9px 9px 2px;font-size:12px;font-weight:650;line-height:1.55;text-align:right;white-space:normal;direction:rtl}
-.response-status.success{color:#54df9a;background:linear-gradient(90deg,rgba(9,45,35,.24),rgba(10,69,48,.42));border-color:rgba(50,166,112,.14);border-inline-start:2px solid #36bd7c}
-.response-status.partial{color:#ffd08a;background:linear-gradient(90deg,rgba(62,43,19,.2),rgba(89,59,23,.4));border-color:rgba(190,137,61,.18);border-inline-start:2px solid #d99b43}
-.response-status.failed{color:#ff9297;background:linear-gradient(90deg,rgba(67,25,32,.2),rgba(91,31,42,.4));border-color:rgba(191,75,91,.18);border-inline-start:2px solid #d75b6b}
+\n/* Compact ChatGPT-like response state badge */
+.bot-row:has(.response-status){flex-direction:row-reverse;align-items:flex-start;gap:10px}
+.bot-row:has(.response-status) .msg-content{flex:1;min-width:0;max-width:calc(100% - 46px)}
+.response-status{display:inline-flex!important;align-items:center;gap:5px;width:fit-content!important;max-width:100%!important;min-height:0;box-sizing:border-box;padding:3px 9px;margin:0 0 9px;border:1px solid rgba(36,169,105,.2);border-radius:999px;background:rgba(12,91,54,.18);color:#36c878;font-size:10px;font-weight:650;line-height:1.4;text-align:start;white-space:normal;direction:rtl}
+.response-status.success{background:rgba(12,91,54,.18);color:#36c878;border-color:rgba(36,169,105,.2)}
+.response-status.partial{background:rgba(130,83,25,.18);color:#e8b45c;border-color:rgba(210,151,60,.22)}
+.response-status.failed{background:rgba(139,39,48,.18);color:#f07880;border-color:rgba(220,75,88,.22)}
 @media(max-width:600px){
  .bot-row:has(.response-status){gap:8px}
- .bot-row:has(.response-status) .msg-content{max-width:calc(100% - 36px)}
- .response-status{min-height:34px;padding:6px 10px;font-size:11px;margin-bottom:10px}
+ .bot-row:has(.response-status) .msg-content{max-width:calc(100% - 38px)}
+ .response-status{font-size:10px;padding:4px 9px;margin-bottom:8px}
 }
 
 /* YC responsive chat controls */
@@ -623,6 +623,9 @@ let isSendingMessage=false;
 let manualSignOutInProgress=false;
 let currentConversationId=null;
 let currentMessages=[];
+let sentPromptHistory=[];
+let promptHistoryIndex=-1;
+let promptHistoryDraft="";
 let conversations=[];
 let currentRole="user";
 let currentPlan="free";
@@ -1415,6 +1418,7 @@ $("form").onsubmit=async e=>{
   const prompt=$("prompt").value.trim();
   if((!prompt&&!pendingAttachments.length)||!currentUser)return;
   const messageText=prompt||"من فضلك افحص المرفقات المرفقة وساعدني فيها.";
+  if(prompt){sentPromptHistory.push(prompt);if(sentPromptHistory.length>80)sentPromptHistory.shift();promptHistoryIndex=-1;promptHistoryDraft="";}
   $("prompt").value="";
   $("prompt").style.height="auto";
   $("send").disabled=true;
@@ -1570,6 +1574,27 @@ $("scrollToBottom").addEventListener("mouseenter",()=>{
 requestAnimationFrame(updateScrollToBottom);
 const promptBox=$("prompt");
 promptBox.addEventListener("input",()=>{promptBox.style.height="auto";promptBox.style.height=Math.min(promptBox.scrollHeight,150)+"px";});
+promptBox.addEventListener("keydown",event=>{
+ if(event.isComposing||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+ if(event.key==="ArrowUp"){
+  const atStart=promptBox.selectionStart===0&&promptBox.selectionEnd===0;
+  if(!atStart||!sentPromptHistory.length)return;
+  event.preventDefault();
+  if(promptHistoryIndex===-1)promptHistoryDraft=promptBox.value;
+  promptHistoryIndex=Math.min(promptHistoryIndex+1,sentPromptHistory.length-1);
+  promptBox.value=sentPromptHistory[sentPromptHistory.length-1-promptHistoryIndex];
+  promptBox.setSelectionRange(promptBox.value.length,promptBox.value.length);
+  promptBox.dispatchEvent(new Event("input",{bubbles:true}));
+ }else if(event.key==="ArrowDown"&&promptHistoryIndex!==-1){
+  const atEnd=promptBox.selectionStart===promptBox.value.length&&promptBox.selectionEnd===promptBox.value.length;
+  if(!atEnd)return;
+  event.preventDefault();
+  promptHistoryIndex--;
+  promptBox.value=promptHistoryIndex===-1?promptHistoryDraft:sentPromptHistory[sentPromptHistory.length-1-promptHistoryIndex];
+  promptBox.setSelectionRange(promptBox.value.length,promptBox.value.length);
+  promptBox.dispatchEvent(new Event("input",{bubbles:true}));
+ }
+});
 // One delegated Enter handler for login, signup, and chat.
 // Use keydown only: listening to keypress/keyup as well can trigger duplicate submits.
 document.addEventListener("keydown",e=>{
