@@ -1359,7 +1359,7 @@ async function readYCStream(response,onDelta){
    const {value,done}=await reader.read();
    if(done)break;
    buffer+=decoder.decode(value,{stream:true});
-   const lines=buffer.split(/\\r?\\n/);buffer=lines.pop()||"";
+   const lines=buffer.split(/\r?\n/);buffer=lines.pop()||"";
    for(const line of lines)handleLine(line);
   }
   buffer+=decoder.decode();
