@@ -1475,7 +1475,7 @@ function renderConversationList(){
   renderGroup($("recentConversationList"),recent,conversations.length?(en?"No recent matches":"لا توجد نتائج حديثة"):(en?"No conversations yet":"ابدأ محادثة جديدة"));
 }
 function openModal(title,message,confirmLabel,action){
- $("memoryManager").classList.add("hidden");$("assistantSettings").classList.add("hidden");
+$("assistantSettings").classList.add("hidden");
  $("modalTitle").textContent=title;$("modalMessage").textContent=message;$("modalConfirm").textContent=confirmLabel||"تأكيد";
  $("modalTextInput").classList.add("hidden");$("modalTextInput").value="";$("modalTextArea").classList.add("hidden");$("modalTextArea").value="";
  pendingModalAction=action;$("appModal").classList.add("open");
@@ -1881,6 +1881,22 @@ $("accountToggle").onclick=()=>$("accountMenu").classList.toggle("hidden");
  const library=$("libraryToggle");if(library?.lastElementChild)library.lastElementChild.textContent=en?"Conversation library":"مكتبة المحادثات";
  const settingsButton=$("assistantSettingsButton");if(settingsButton)settingsButton.textContent=en?"⚙ Customize YC":"⚙ تخصيص YC";
  const memoryButton=$("memoryManagerButton");if(memoryButton)memoryButton.textContent=en?"🧠 YC memory":"🧠 ذاكرة YC";
+ const settingsTabLabels=en?["Account","Personalization","Memory","General"]:["الحساب","التخصيص","الذاكرة","عام"];
+ document.querySelectorAll("[data-settings-tab]").forEach((button,index)=>button.textContent=settingsTabLabels[index]||button.textContent);
+ const settingsTitle=$("modalTitle");
+ if(settingsTitle&&$("assistantSettings").classList.contains("hidden")===false)settingsTitle.textContent=en?"Settings":"الإعدادات";
+ const displayLabel=document.querySelector('label[for="settingsDisplayName"]');
+ if(displayLabel)displayLabel.textContent=en?"Display name":"الاسم الظاهر";
+ $("settingsDisplayName").placeholder=en?"Your name":"اسمك";
+ $("settingsAccountEmail").placeholder=en?"Email address":"البريد الإلكتروني";
+ $("saveDisplayName").textContent=en?"Save name":"حفظ الاسم";
+ $("settingsLanguageToggle").textContent=en?"Switch to Arabic":"التبديل إلى English";
+ const generalHeading=$("settingsGeneralPanel").querySelector("h4");
+ if(generalHeading)generalHeading.textContent=en?"General":"الإعدادات العامة";
+ const personalHeading=$("settingsPersonalPanel").querySelector("h4");
+ if(personalHeading)personalHeading.textContent=en?"Personalization":"التخصيص";
+ const memoryHeading=$("settingsMemoryPanel").querySelector("h4");
+ if(memoryHeading)memoryHeading.textContent=en?"Memory":"ذاكرة YC";
  localStorage.setItem("yc-language",lang);
 }
  $("languageToggle").onclick=()=>applyLanguage(localStorage.getItem("yc-language")==="en"?"ar":"en");
@@ -1942,7 +1958,7 @@ function setSettingsTab(tab){
   if(button)button.classList.toggle("active",name===tab);
   if(panel)panel.classList.toggle("hidden",name!==tab);
  });
- $("memoryManager").classList.add("hidden");
+
 }
 document.querySelectorAll("[data-settings-tab]").forEach(button=>button.addEventListener("click",async()=>{
  const tab=button.dataset.settingsTab;setSettingsTab(tab);
@@ -1963,7 +1979,7 @@ async function openAssistantSettings(initialTab="account"){
  $("prefTone").value=assistantPreferences.tone;$("prefLength").value=assistantPreferences.length;$("prefLevel").value=assistantPreferences.level;
  $("modalTitle").textContent="الإعدادات";$("modalMessage").textContent="إدارة حسابك وتخصيص تجربة YC.";
  $("modalTextInput").classList.add("hidden");$("modalTextArea").classList.add("hidden");
- $("memoryManager").classList.add("hidden");$("assistantSettings").classList.remove("hidden");
+$("assistantSettings").classList.remove("hidden");
  setSettingsTab(initialTab);
  pendingModalAction=null;$("modalCancel").classList.add("hidden");$("modalConfirm").textContent="إغلاق";$("appModal").classList.add("open");
 }
