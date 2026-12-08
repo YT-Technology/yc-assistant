@@ -705,6 +705,11 @@ html[dir="ltr"] .auth-card input{direction:ltr;text-align:left}
 .assistant-settings select{max-width:58%}
 @media(max-width:600px){.yc-mode-select{max-width:94px;font-size:10px;padding:7px 4px}}
 
+
+.conversation-folder-label{flex:0 0 auto;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:center;padding:4px 6px;border:1px solid #1b526d;border-radius:7px;background:#0b2636;color:#8edcff;font-size:9px}
+.conversation-folder,.conversation-library,.conversation-summary{flex:0 0 auto;border:1px solid #24536b;background:#0b2636;color:#9de7ff;border-radius:8px;padding:6px 7px;font-size:11px}
+.conversation-folder:hover,.conversation-library:hover,.conversation-summary:hover{border-color:#12bfff;background:#103149}
+
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
@@ -1251,6 +1256,8 @@ function renderConversationList(){
       b.textContent=c.title||"محادثة جديدة";
       b.title=c.title||"محادثة جديدة";
       b.onclick=()=>openConversation(c.id);
+      const folderTag=document.createElement("span");
+      folderTag.className="conversation-folder-label";folderTag.textContent=c.folder||"عام";
       const rename=document.createElement("button");
       rename.type="button";rename.className="conversation-rename";rename.textContent="✎";
       rename.title="إعادة تسمية المحادثة";rename.setAttribute("aria-label",rename.title);
@@ -1297,8 +1304,8 @@ function renderConversationList(){
       library.onclick=async event=>{event.stopPropagation();const next=!c.is_library;const {error}=await sb.from("yc_conversations").update({is_library:next}).eq("id",c.id).eq("user_id",currentUser.id);if(error){openModal("تعذر تحديث المكتبة",error.message,"حسناً",null);return;}c.is_library=next;renderConversationList();};
       const summary=document.createElement("button");
       summary.type="button";summary.className="conversation-summary";summary.textContent="≡";summary.title="تلخيص المحادثة";
-      summary.onclick=event=>{event.stopPropagation();summarizeConversation(c.id);};
-      entry.append(b,rename,pin,folder,library,summary,del);list.appendChild(entry);
+      summary.onclick=event=>{event.stopPropagation();if(c.summary){openModal("ملخص المحادثة",c.summary,"إغلاق",null);}else summarizeConversation(c.id);};
+      entry.append(b,folderTag,rename,pin,folder,library,summary,del);list.appendChild(entry);
     });
   };
   const en=document.documentElement.lang==="en";
