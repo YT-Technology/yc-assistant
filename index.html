@@ -116,6 +116,9 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .conversation-delete{min-width:34px;min-height:34px}
 .composer{transition:border-color .18s ease,box-shadow .18s ease}
 .msg-content a{overflow-wrap:anywhere}
+.message-copy{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 10px;border:1px solid #1c465d;border-radius:9px;background:#0a1c29;color:#9edfff;font-size:11px;cursor:pointer}
+.message-copy:hover{border-color:#12bfff;background:#102b3a}
+.message-copy:focus-visible{outline:2px solid #29c9ff;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:800px){.composer-wrap{padding-bottom:max(13px,env(safe-area-inset-bottom))}.topbar{padding-top:env(safe-area-inset-top)}#messages{overscroll-behavior:contain}}
 #messages>.msg-row{width:min(790px,100%)}
@@ -399,6 +402,23 @@ function decodeSavedStatus(content,attachments=[]){
     (Array.isArray(attachments)?attachments.find(a=>a?._ycStatus):null);
   return {content:match?String(content).slice(0,match.index).replace(/\n+$/,""):String(content??""),status};
 }
+function addCopyAction(content,text){
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="message-copy";
+  button.textContent="نسخ الرد";
+  button.setAttribute("aria-label","نسخ نص رد YC");
+  button.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(String(text??""));
+      button.textContent="تم النسخ ✓";
+      window.setTimeout(()=>{button.textContent="نسخ الرد";},1400);
+    }catch(error){
+      openModal("تعذر النسخ تلقائياً","حدد نص الرد وانسخه يدوياً من المحادثة.","حسناً",null);
+    }
+  };
+  content.appendChild(button);
+}
 function add(text,kind,messageId=null,attachments=[]){
   const welcome=$("welcome"); if(welcome) welcome.remove();
   const row=document.createElement("div");
@@ -407,7 +427,10 @@ function add(text,kind,messageId=null,attachments=[]){
   const content=document.createElement("div"); content.className="msg-content";
   const savedStatus=kind!=="user"&&Array.isArray(attachments)?attachments.find(a=>a?._ycStatus):null;
   content.innerHTML=(savedStatus?responseStatusMarkup(savedStatus.type,savedStatus.label):"")+(kind==="user"?escapeHtml(text):formatText(text))+attachmentMarkup(attachments);
-  if(kind!=="user")highlightMessageCode(content);
+  if(kind!=="user"){
+    highlightMessageCode(content);
+    addCopyAction(content,text);
+  }
   row.append(avatar,content); $("messages").appendChild(row);
   $("messages").scrollTop=$("messages").scrollHeight;
   return content;
@@ -855,6 +878,7 @@ $("form").onsubmit=async e=>{
     wait.innerHTML=responseStatusMarkup(resultStatus.type,resultStatus.label)+formatText(answer);
     highlightMessageCode(wait);
     appendGroundingSources(wait,out.sources,out.searchEntryPoint);
+    addCopyAction(wait,answer);
     requestAnimationFrame(()=>{const box=$("messages");box.scrollTop=box.scrollHeight;});
     const statusMetadata={_ycStatus:true,type:resultStatus.type,label:resultStatus.label};
     currentMessages.push({role:"assistant",content:answer,attachments:[statusMetadata]});
@@ -877,6 +901,7 @@ $("form").onsubmit=async e=>{
     const failureText="حصل خطأ: "+(err?.message||"تعذر إكمال الطلب");
     const failureStatus={_ycStatus:true,type:"failed",label:"✕ فشل تنفيذ الطلب"};
     wait.innerHTML=responseStatusMarkup(failureStatus.type,failureStatus.label)+escapeHtml(failureText);
+    addCopyAction(wait,failureText);
     requestAnimationFrame(()=>{const box=$("messages");box.scrollTop=box.scrollHeight;});
     if(currentMessages[currentMessages.length-1]===userEntry)currentMessages.pop();
     currentMessages.push({role:"assistant",content:encodeSavedStatus(failureText,failureStatus),attachments:[failureStatus]});
