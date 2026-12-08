@@ -442,6 +442,85 @@ body{font-family:"Noto Sans Arabic","DM Sans",Tahoma,sans-serif;font-feature-set
  .conversation-delete{opacity:1}
 }
 
+
+/* Sidebar redesigned to match the compact ChatGPT-style reference */
+.app-shell{--sidebar-width:300px}
+.sidebar.yc-sidebar{
+ width:var(--sidebar-width);flex:0 0 var(--sidebar-width);min-width:0;
+ display:flex;flex-direction:column;gap:0;padding:0 10px 10px;
+ background:#08090b;border-right:1px solid #25272b;color:#ececf1;
+ overflow:hidden;min-height:0;
+}
+.sidebar-head{height:58px;flex:0 0 58px;display:flex;align-items:center;justify-content:space-between;padding:0 9px}
+.sidebar-brand{display:flex;align-items:center;gap:9px;min-width:0;font-family:"DM Sans","Noto Sans Arabic",sans-serif;font-size:17px;font-weight:700;letter-spacing:-.45px}
+.sidebar-brand-mark{width:25px;height:25px;display:grid;place-items:center;border:1px solid #2d91ba;border-radius:8px;background:linear-gradient(145deg,#12364a,#071725);color:#7cdbff;font-size:10px;font-weight:800}
+.sidebar-head-actions{display:flex;align-items:center;gap:5px}
+.sidebar-icon-btn{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:#aeb2bb}
+.sidebar-icon-btn:hover{background:#202124;color:#fff}
+.sidebar-icon-btn svg,.new-chat svg,.sidebar-secondary-action svg,.sidebar-more svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sidebar-primary{display:grid;gap:3px;padding:5px 2px 15px}
+.sidebar.yc-sidebar .new-chat,.sidebar-secondary-action{height:42px;min-height:42px;display:flex;align-items:center;justify-content:flex-start;gap:11px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:#e6e7eb;font-size:13px;font-weight:500;text-align:start;box-shadow:none}
+.sidebar.yc-sidebar .new-chat:hover,.sidebar-secondary-action:hover{background:#202124}
+.sidebar.yc-sidebar .new-chat svg,.sidebar-secondary-action svg{width:19px;height:19px;flex:0 0 19px;color:#c4c7ce}
+.sidebar-secondary-action{width:100%}
+.sidebar.yc-sidebar .conversation-search{height:39px;flex:0 0 39px;margin:0 2px 8px;padding:0 9px;border-radius:10px;background:#151619;border:1px solid #27292d;display:none}
+.sidebar.yc-sidebar.search-open .conversation-search{display:flex}
+.sidebar.yc-sidebar .conversation-search input{font-size:12px}
+.sidebar-history{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.history-section{min-height:0;display:flex;flex-direction:column;gap:3px}
+.history-section .side-label{height:35px;flex:0 0 35px;padding:9px 10px 5px;color:#a4a7af;font-size:12px;font-weight:600}
+.history-section #pinnedConversationList{flex:0 0 auto;max-height:36%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#41434a transparent}
+.history-section #recentConversationList{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#41434a transparent}
+.history-section.recent-section{flex:1 1 auto;min-height:0;margin-top:9px}
+.sidebar.yc-sidebar .conversation-entry{position:relative;display:flex;align-items:center;gap:2px;min-height:36px;margin:1px 0;padding:0 2px;border:0;border-radius:9px}
+.sidebar.yc-sidebar .conversation-entry:hover{background:#1c1d20}
+.sidebar.yc-sidebar .conversation-entry.current-entry{background:#202124}
+.sidebar.yc-sidebar .conversation-item{height:auto;min-height:36px;flex:1;min-width:0;padding:7px 9px;border:0;border-radius:8px;background:transparent;color:#d6d7dc;font-size:12px;font-weight:450;line-height:1.5;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:none}
+.sidebar.yc-sidebar .conversation-item.active{background:transparent;color:#fff;border:0;box-shadow:none}
+.sidebar.yc-sidebar .conversation-pin,.sidebar.yc-sidebar .conversation-delete{width:25px;height:27px;flex:0 0 25px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:#858b95;opacity:0;font-size:13px}
+.sidebar.yc-sidebar .conversation-entry:hover .conversation-pin,.sidebar.yc-sidebar .conversation-entry:hover .conversation-delete,.sidebar.yc-sidebar .conversation-pin:focus-visible,.sidebar.yc-sidebar .conversation-delete:focus-visible{opacity:1}
+.sidebar.yc-sidebar .conversation-pin.pinned{opacity:1;color:#65cfff}
+.sidebar.yc-sidebar .conversation-delete:hover,.sidebar.yc-sidebar .conversation-pin:hover{background:#303238;color:#fff}
+.sidebar.yc-sidebar .history-empty{margin:2px 5px;padding:8px;border:0;background:transparent;color:#777d87;text-align:start;font-size:11px}
+.sidebar-bottom{flex:0 0 auto;padding-top:8px;border-top:1px solid #27292d;background:#08090b}
+.sidebar-more-wrap{position:relative}
+.sidebar-more{width:100%;height:39px;display:flex;align-items:center;gap:12px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:#c8cbd2;text-align:start;font-size:12px}
+.sidebar-more:hover{background:#202124}
+.sidebar-more .more-dots{font-size:17px;letter-spacing:1px;color:#a9adb6}
+.sidebar-more svg{width:15px;height:15px;margin-inline-start:auto}
+.sidebar-more-menu{padding:5px;margin:3px 0 7px;border:1px solid #292c31;border-radius:11px;background:#121316}
+.sidebar-more-menu .admin-nav,.sidebar-more-menu .subscription-nav{width:100%;height:38px;margin:0;padding:0 9px;border:0;border-radius:8px;background:transparent;color:#d6d8de;text-align:start;font-size:12px}
+.sidebar-more-menu .admin-nav:hover,.sidebar-more-menu .subscription-nav:hover{background:#25272c}
+.sidebar-profile{width:100%;min-height:57px;display:flex;align-items:center;gap:10px;margin-top:4px;padding:7px 8px;border:0;border-radius:11px;background:transparent;text-align:start}
+.sidebar-profile:hover{background:#202124}
+.sidebar-profile .avatar{width:33px;height:33px;flex:0 0 33px;border-radius:50%;background:#24272b;color:#e4e7ec}
+.sidebar-profile .profile-info{flex:1;min-width:0}
+.sidebar-profile .profile-name{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f0f1f4;font-size:12px;font-weight:650}
+.sidebar-profile .profile-plan{color:#a6abb4;font-size:10px}
+.profile-more{color:#aeb2bb;font-size:16px;letter-spacing:1px}
+.sidebar-logout{width:100%;height:32px;margin-top:0;border:0;border-radius:8px;background:transparent;color:#9298a3;font-size:10px;text-align:start;padding-inline:10px}
+.sidebar-logout:hover{background:#202124;color:#e5e7eb}
+.sidebar.yc-sidebar.collapsed{width:64px;flex-basis:64px;padding-inline:7px}
+.sidebar.yc-sidebar.collapsed .sidebar-brand>span,.sidebar.yc-sidebar.collapsed .sidebar-primary span,.sidebar.yc-sidebar.collapsed .sidebar-history,.sidebar.yc-sidebar.collapsed .sidebar-bottom .profile-info,.sidebar.yc-sidebar.collapsed .profile-more,.sidebar.yc-sidebar.collapsed .sidebar-more-wrap,.sidebar.yc-sidebar.collapsed .sidebar-logout{display:none}
+.sidebar.yc-sidebar.collapsed .sidebar-head{justify-content:center;padding:0}
+.sidebar.yc-sidebar.collapsed .sidebar-head-actions{display:none}
+.sidebar.yc-sidebar.collapsed .sidebar-brand-mark{width:35px;height:35px}
+.sidebar.yc-sidebar.collapsed .sidebar-primary{padding-top:10px}
+.sidebar.yc-sidebar.collapsed .new-chat,.sidebar.yc-sidebar.collapsed .sidebar-secondary-action{justify-content:center;padding:0}
+.sidebar.yc-sidebar.collapsed .sidebar-profile{justify-content:center;padding:7px 0}
+@media(max-width:800px){
+ .sidebar.yc-sidebar{width:min(330px,88vw);flex-basis:min(330px,88vw);padding:0 10px max(9px,env(safe-area-inset-bottom));}
+ .sidebar.yc-sidebar .sidebar-head{height:58px;flex-basis:58px}
+ .sidebar.yc-sidebar .sidebar-history{min-height:120px}
+ .sidebar.yc-sidebar .conversation-pin,.sidebar.yc-sidebar .conversation-delete{opacity:1}
+ .sidebar.yc-sidebar .conversation-item{font-size:13px;min-height:39px}
+ .sidebar.yc-sidebar .conversation-entry{min-height:39px}
+ .sidebar.yc-sidebar.collapsed{width:min(330px,88vw);flex-basis:min(330px,88vw)}
+}
+@media(hover:none){
+ .sidebar.yc-sidebar .conversation-pin,.sidebar.yc-sidebar .conversation-delete{opacity:1}
+}
+
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
@@ -469,10 +548,31 @@ body{font-family:"Noto Sans Arabic","DM Sans",Tahoma,sans-serif;font-feature-set
 <div id="authStatus" class="status" aria-live="polite">محادثاتك محفوظة في حسابك.</div>
 </div></section>
 <div id="app" class="app-shell hidden">
-<aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5 42 14v20L24 44.5 6 34V14L24 3.5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 16 24 25 33 16M24 25v10M32 29h-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="brand-name">YC Assistant</div><div class="brand-sub">Think beyond limits</div></div></div>
-<button id="newChat" class="new-chat" type="button"><span class="new-icon">＋</span><span>محادثة جديدة</span></button>
-<button id="adminNav" class="admin-nav" type="button">⚙ لوحة الأدمن</button><button id="subscriptionsNav" class="subscription-nav" type="button">✦ الاشتراكات والخطط</button><div class="side-label">سجل المحادثات <span id="conversationCount" class="conversation-count">0</span></div><div class="conversation-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg><input id="conversationSearch" type="search" placeholder="ابحث في المحادثات..." autocomplete="off" aria-label="ابحث في المحادثات"><button id="clearConversationSearch" type="button" aria-label="مسح البحث" title="مسح البحث">×</button></div><div id="conversationList"></div>
-<div class="profile"><div class="avatar">YC</div><div class="profile-info"><div class="profile-name" id="who">حسابك</div><div class="profile-plan">الخطة المجانية</div></div><button id="logout" class="side-action" type="button" title="تسجيل الخروج">↪</button></div></aside>
+<aside class="sidebar yc-sidebar" id="sidebar">
+ <div class="sidebar-head">
+  <div class="sidebar-brand"><div class="sidebar-brand-mark">YC</div><span>YC Assistant</span></div>
+  <div class="sidebar-head-actions">
+   <button id="sidebarSearchToggle" class="sidebar-icon-btn" type="button" title="بحث في المحادثات" aria-label="بحث في المحادثات"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg></button>
+   <button id="sidebarCollapse" class="sidebar-icon-btn" type="button" title="طي القائمة" aria-label="طي القائمة"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"></rect><path d="M9 4v16"></path></svg></button>
+  </div>
+ </div>
+ <div class="sidebar-primary">
+  <button id="newChat" class="new-chat" type="button"><svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg><span>محادثة جديدة</span></button>
+  <button id="sidebarImages" class="sidebar-secondary-action" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg><span>الصور والملفات</span></button>
+ </div>
+ <div class="conversation-search" id="conversationSearchWrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg><input id="conversationSearch" type="search" placeholder="ابحث في المحادثات..." autocomplete="off" aria-label="ابحث في المحادثات"><button id="clearConversationSearch" type="button" aria-label="مسح البحث" title="مسح البحث">×</button></div>
+ <div class="sidebar-history">
+  <section class="history-section"><div class="side-label">المثبتة <span id="pinnedCount" class="conversation-count">0</span></div><div id="pinnedConversationList"></div></section>
+  <section class="history-section recent-section"><div class="side-label">الأحدث <span id="conversationCount" class="conversation-count">0</span></div><div id="recentConversationList"></div></section>
+ </div>
+ <div class="sidebar-bottom">
+  <div class="sidebar-more-wrap"><button id="moreToggle" class="sidebar-more" type="button" aria-expanded="false"><span class="more-dots">•••</span><span>المزيد</span><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"></path></svg></button>
+   <div id="moreMenu" class="sidebar-more-menu hidden"><button id="adminNav" class="admin-nav" type="button">⚙ لوحة الأدمن</button><button id="subscriptionsNav" class="subscription-nav" type="button">✦ الاشتراكات والخطط</button></div>
+  </div>
+  <button class="profile sidebar-profile" type="button" id="sidebarProfileButton"><div class="avatar">YC</div><div class="profile-info"><div class="profile-name" id="who">حسابك</div><div class="profile-plan">الخطة المجانية</div></div><span class="profile-more">•••</span></button>
+  <button id="logout" class="side-action sidebar-logout" type="button" title="تسجيل الخروج">تسجيل الخروج</button>
+ </div>
+</aside>
 <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="إغلاق القائمة"></button>
 <main class="main"><header class="topbar"><div class="top-left"><button id="menuToggle" class="icon-btn mobile-only" type="button" aria-label="القائمة">☰</button><button class="model-select" type="button">YC Assistant <span>● ONLINE</span></button><button id="installApp" class="install-btn" type="button">⬇ تثبيت التطبيق</button></div><div class="top-actions" style="display:flex;align-items:center;gap:10px"><span id="chatTitle">محادثة جديدة</span><button id="accountToggle" class="icon-btn" type="button" title="الحساب" aria-label="الحساب"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20c.8-3.5 3.2-5.3 7.2-5.3s6.4 1.8 7.2 5.3"/></svg></button><div id="accountMenu" class="account-menu hidden"><div id="accountEmail" class="account-email">حسابك</div><div class="account-setting-label">إعدادات الحساب</div><button id="languageToggle" type="button">🌐 Switch to English</button><button id="uploadAvatarButton" type="button">📷 رفع صورة للحساب</button><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"><button id="topLogout" type="button">تسجيل الخروج</button></div></div></header>
 
@@ -873,42 +973,62 @@ function normalizeConversationSearch(value){
     .replace(/[\u064B-\u065F\u0670\u0640]/g,"")
     .replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").trim();
 }
+function getPinnedConversationIds(){
+ try{return JSON.parse(localStorage.getItem("yc-pinned-"+(currentUser?.id||"guest"))||"[]").filter(id=>typeof id==="string");}
+ catch{return [];}
+}
+function setPinnedConversationIds(ids){
+ try{localStorage.setItem("yc-pinned-"+(currentUser?.id||"guest"),JSON.stringify(ids));}
+ catch(error){console.warn("Could not save pinned chats:",error);}
+}
 function renderConversationList(){
-  const list=$("conversationList");
   const search=$("conversationSearch");
   const query=normalizeConversationSearch(search?.value||"");
   const filtered=conversations.filter(c=>normalizeConversationSearch(c.title||"محادثة جديدة").includes(query));
-  const count=$("conversationCount");
-  if(count)count.textContent=String(conversations.length);
-  list.innerHTML="";
-  if(!conversations.length||!filtered.length){
-    const empty=document.createElement("div");
-    empty.className="history-empty";
-    empty.textContent=conversations.length
-      ? (document.documentElement.lang==="en"?"No matching conversations":"لا توجد محادثات مطابقة")
-      : (document.documentElement.lang==="en"?"No conversations yet":"لا توجد محادثات بعد");
-    list.appendChild(empty);
-    return;
-  }
-  filtered.forEach(c=>{
-    const entry=document.createElement("div");
-    entry.className="conversation-entry";
-    const b=document.createElement("button");
-    b.type="button";
-    b.className="conversation-item"+(c.id===currentConversationId?" active":"");
-    b.textContent=c.title||"محادثة جديدة";
-    b.title=c.title||"محادثة جديدة";
-    b.onclick=()=>openConversation(c.id);
-    const del=document.createElement("button");
-    del.type="button";
-    del.className="conversation-delete";
-    del.textContent="×";
-    del.title=document.documentElement.lang==="en"?"Delete conversation":"حذف المحادثة";
-    del.setAttribute("aria-label",del.title);
-    del.onclick=(event)=>{event.stopPropagation();deleteConversation(c.id);};
-    entry.append(b,del);
-    list.appendChild(entry);
-  });
+  const pinnedIds=new Set(getPinnedConversationIds());
+  const pinned=filtered.filter(c=>pinnedIds.has(c.id));
+  const recent=filtered.filter(c=>!pinnedIds.has(c.id));
+  $("conversationCount").textContent=String(recent.length);
+  $("pinnedCount").textContent=String(pinned.length);
+  const renderGroup=(list,items,emptyText)=>{
+    list.innerHTML="";
+    if(!items.length){
+      const empty=document.createElement("div");
+      empty.className="history-empty compact-empty";
+      empty.textContent=emptyText;
+      list.appendChild(empty);
+      return;
+    }
+    items.forEach(c=>{
+      const entry=document.createElement("div");
+      entry.className="conversation-entry"+(c.id===currentConversationId?" current-entry":"");
+      const b=document.createElement("button");
+      b.type="button";
+      b.className="conversation-item"+(c.id===currentConversationId?" active":"");
+      b.textContent=c.title||"محادثة جديدة";
+      b.title=c.title||"محادثة جديدة";
+      b.onclick=()=>openConversation(c.id);
+      const pin=document.createElement("button");
+      pin.type="button";pin.className="conversation-pin"+(pinnedIds.has(c.id)?" pinned":"");
+      pin.textContent=pinnedIds.has(c.id)?"◆":"◇";
+      pin.title=pinnedIds.has(c.id)?"إلغاء التثبيت":"تثبيت المحادثة";
+      pin.setAttribute("aria-label",pin.title);
+      pin.onclick=event=>{
+        event.stopPropagation();
+        const ids=getPinnedConversationIds();
+        setPinnedConversationIds(ids.includes(c.id)?ids.filter(id=>id!==c.id):[...ids,c.id]);
+        renderConversationList();
+      };
+      const del=document.createElement("button");
+      del.type="button";del.className="conversation-delete";del.textContent="×";
+      del.title="حذف المحادثة";del.setAttribute("aria-label",del.title);
+      del.onclick=event=>{event.stopPropagation();deleteConversation(c.id);};
+      entry.append(b,pin,del);list.appendChild(entry);
+    });
+  };
+  const en=document.documentElement.lang==="en";
+  renderGroup($("pinnedConversationList"),pinned,en?"No pinned chats":"لا توجد محادثات مثبتة");
+  renderGroup($("recentConversationList"),recent,conversations.length?(en?"No recent matches":"لا توجد نتائج حديثة"):(en?"No conversations yet":"ابدأ محادثة جديدة"));
 }
 function openModal(title,message,confirmLabel,action){$("modalTitle").textContent=title;$("modalMessage").textContent=message;$("modalConfirm").textContent=confirmLabel||"تأكيد";pendingModalAction=action;$("appModal").classList.add("open");}
 function closeModal(){$("appModal").classList.remove("open");pendingModalAction=null;}
@@ -1151,6 +1271,23 @@ $("logout").onclick=async()=>{
   show(null);
 };
 $("newChat").onclick=newChat;
+
+$("sidebarSearchToggle").onclick=()=>{
+  $("sidebar").classList.add("search-open");
+  $("conversationSearch").focus();
+};
+$("sidebarCollapse").onclick=()=>{
+  if(window.matchMedia("(max-width: 800px)").matches){closeMobileSidebar();return;}
+  $("sidebar").classList.toggle("collapsed");
+};
+$("sidebarImages").onclick=()=> $("fileInput").click();
+$("moreToggle").onclick=()=>{
+  const menu=$("moreMenu"),opening=menu.classList.contains("hidden");
+  menu.classList.toggle("hidden",!opening);
+  $("moreToggle").setAttribute("aria-expanded",String(opening));
+};
+$("sidebarProfileButton").onclick=()=> $("accountMenu").classList.toggle("hidden");
+
 function closeMobileSidebar(){ $("sidebar").classList.remove("open"); $("sidebarBackdrop")?.classList.remove("open"); $("menuToggle")?.setAttribute("aria-expanded","false"); }
 function openMobileSidebar(){ $("sidebar").classList.add("open"); $("sidebarBackdrop")?.classList.add("open"); $("menuToggle")?.setAttribute("aria-expanded","true"); }
 $("menuToggle").onclick=()=>{ $("sidebar").classList.contains("open")?closeMobileSidebar():openMobileSidebar(); };
@@ -1190,7 +1327,7 @@ $("accountToggle").onclick=()=>$("accountMenu").classList.toggle("hidden");
  document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";
  const set=(id,v)=>{const n=$(id);if(n)n.textContent=v;};
  set("newChat",t.newChat);const newChatButton=$("newChat");if(newChatButton?.lastElementChild)newChatButton.lastElementChild.textContent=t.newChat;set("installApp",t.install);
- const sideLabel=document.querySelector(".side-label");if(sideLabel){const count=$("conversationCount");sideLabel.textContent=t.history+" ";if(count)sideLabel.appendChild(count);}const searchBox=$("conversationSearch");if(searchBox)searchBox.placeholder=en?"Search conversations...":"ابحث في المحادثات...";set("adminNav",t.admin);set("subscriptionsNav",t.plans);set("logout", "↪");const logoutButton=$("logout"),accountToggle=$("accountToggle");if(logoutButton)logoutButton.title=t.logout;if(accountToggle)accountToggle.title=t.account;set("topLogout",t.logout);set("languageToggle",t.language);set("uploadAvatarButton",t.upload);
+ document.querySelectorAll(".side-label").forEach((label,i)=>{label.firstChild.textContent=i===0?(en?"Pinned ":"المثبتة "):(en?"Recents ":"الأحدث ");});const searchBox=$("conversationSearch");if(searchBox)searchBox.placeholder=en?"Search conversations...":"ابحث في المحادثات...";set("adminNav",t.admin);set("subscriptionsNav",t.plans);set("logout", "↪");const logoutButton=$("logout"),accountToggle=$("accountToggle");if(logoutButton)logoutButton.title=t.logout;if(accountToggle)accountToggle.title=t.account;set("topLogout",t.logout);set("languageToggle",t.language);set("uploadAvatarButton",t.upload);
  const txt=(sel,v)=>{const n=document.querySelector(sel);if(n)n.textContent=v;};
  txt(".brand-sub",en?"Think beyond limits":"فكّر بلا حدود");
  txt("#loginView h1",t.loginTitle);txt("#loginView p",t.loginSub);txt("#signupView h1",t.signupTitle);txt("#signupView p",t.signupSub);
