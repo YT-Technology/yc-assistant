@@ -1438,7 +1438,8 @@ async function editUserMessage(messageId,oldText,content){
    const answer=out.answer||"لم يصل رد من المساعد.";
    const state=responseStatus(answer,out,next);
    const statusData={_ycStatus:true,type:state.type,label:state.label};
-   if(out.generatedFileQuota){currentGeneratedFileQuota=out.generatedFileQuota;updateGeneratedFileQuotaHint();}\n    const fileOutput=await prepareYCGeneratedOutput(answer,false);
+   if(out.generatedFileQuota){currentGeneratedFileQuota=out.generatedFileQuota;updateGeneratedFileQuotaHint();}
+    const fileOutput=await prepareYCGeneratedOutput(answer,false);
    wait.innerHTML=responseStatusMarkup(state.type,state.label)+formatText(fileOutput.text);
    if(fileOutput.files.length)appendYCGeneratedFiles(wait,fileOutput.files);
    highlightMessageCode(wait);addCodeCopyActions(wait);appendGroundingSources(wait,out.sources,out.searchEntryPoint);
@@ -2170,7 +2171,7 @@ $("accountToggle").onclick=()=>$("accountMenu").classList.toggle("hidden");
   newChat:"New chat",install:"⬇ Install app",history:"Chat history",admin:"⚙ Admin panel",plans:"✦ Plans & subscriptions",logout:"Log out",account:"Account",language:"🌐 Switch to Arabic",upload:"📷 Upload profile picture",welcome:"How can I help you?",sub:"Ask, learn, plan, or create — let’s start.",
   loginTitle:"Welcome back",loginSub:"Sign in to continue your conversations with YC.",email:"Email address",password:"Password",login:"Log in",signup:"Create a new account",signupTitle:"Create your account",signupSub:"Create your account and start chatting with YC.",name:"Full name",passwordHint:"Password (at least 6 characters)",confirmPassword:"Confirm password",create:"Create account",backLogin:"Back to login",saved:"Your conversations are saved to your account.",
   profilePlan:"Free plan",settings:"Account settings",suggest1:"📘 Learn something new",suggest1s:"Clear step-by-step explanations",suggest2:"🧠 Organize your ideas",suggest2s:"Turn an idea into a practical plan",suggest3:"⌘ Programming & technology",suggest3s:"Code, review, and troubleshooting",suggest4:"✦ Create something",suggest4s:"Ideas, content, and projects",
-  prompt:"Message YC...",attach:"Attach images, files, or videos",disclaimer:"YC Assistant · A smart space for your ideas",backChats:"Back to chats",plansTitle:"YC Plans",plansDesc:"Free: 4 attachments/day · Pro: 8 · Ultra: 16",proChoose:"Choose Pro",ultraChoose:"Choose Ultra",payTitle:"Pay with Vodafone Cash",copy:"Copy number",payDesc:"Pay for your plan, then enter the transaction ID from your confirmation message. Your subscription activates after admin review.",transaction:"Transaction ID",submit:"Submit subscription request",previous:"Previous requests",adminTitle:"YC Admin Dashboard",adminDesc:"Manage users, subscriptions, and activation codes",users:"Users",requests:"Subscription requests",createCodeTitle:"Create activation code",createCode:"Create code",codes:"Activation codes",cancel:"Cancel",confirm:"Confirm",loading:"Loading...",quota:"Loading daily upload limit...",send:"Send"
+  prompt:"Message YC...",attach:"Attach images, files, or videos",disclaimer:"YC Assistant · A smart space for your ideas",backChats:"Back to chats",plansTitle:"YC Plans",plansDesc:"Generated files per day: Free 4 · Fast 20 · Pro 8 · Ultra 16",proChoose:"Choose Pro",ultraChoose:"Choose Ultra",payTitle:"Pay with Vodafone Cash",copy:"Copy number",payDesc:"Pay for your plan, then enter the transaction ID from your confirmation message. Your subscription activates after admin review.",transaction:"Transaction ID",submit:"Submit subscription request",previous:"Previous requests",adminTitle:"YC Admin Dashboard",adminDesc:"Manage users, subscriptions, and activation codes",users:"Users",requests:"Subscription requests",createCodeTitle:"Create activation code",createCode:"Create code",codes:"Activation codes",cancel:"Cancel",confirm:"Confirm",loading:"Loading...",quota:"Loading daily upload limit...",send:"Send"
  }:{
   newChat:"محادثة جديدة",install:"⬇ تثبيت التطبيق",history:"سجل المحادثات",admin:"⚙ لوحة الأدمن",plans:"✦ الاشتراكات والخطط",logout:"تسجيل الخروج",account:"الحساب",language:"🌐 Switch to English",upload:"📷 رفع صورة للحساب",welcome:"بماذا يمكنني مساعدتك؟",sub:"اسأل، تعلّم، خطّط، أو ابتكر — نبدأ من هنا.",
   loginTitle:"أهلاً بعودتك",loginSub:"سجّل الدخول لمتابعة محادثاتك مع YC.",email:"البريد الإلكتروني",password:"كلمة المرور",login:"تسجيل الدخول",signup:"إنشاء حساب جديد",signupTitle:"إنشاء حساب جديد",signupSub:"أنشئ حسابك وابدأ محادثتك مع YC.",name:"الاسم",passwordHint:"كلمة المرور (6 أحرف على الأقل)",confirmPassword:"تأكيد كلمة المرور",create:"إنشاء الحساب",backLogin:"العودة لتسجيل الدخول",saved:"محادثاتك محفوظة في حسابك.",
@@ -2493,7 +2494,8 @@ $("form").onsubmit=async e=>{
     const answer=out.answer||"لم يصل رد من المساعد.";
     const resultStatus=responseStatus(answer,out,messageText);
     const stickToBottom=isMessagesNearBottom();
-    if(out.generatedFileQuota){currentGeneratedFileQuota=out.generatedFileQuota;updateGeneratedFileQuotaHint();}\n   const fileOutput=await prepareYCGeneratedOutput(answer,false);
+    if(out.generatedFileQuota){currentGeneratedFileQuota=out.generatedFileQuota;updateGeneratedFileQuotaHint();
+   const fileOutput=await prepareYCGeneratedOutput(answer,false);
     wait.innerHTML=responseStatusMarkup(resultStatus.type,resultStatus.label)+formatText(fileOutput.text);
     if(fileOutput.files.length)appendYCGeneratedFiles(wait,fileOutput.files);
     highlightMessageCode(wait);
