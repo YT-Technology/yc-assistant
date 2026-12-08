@@ -1118,13 +1118,87 @@ function addMessageCopyAction(content,text,kind,messageId=null){
 }
 async function editUserMessage(messageId,oldText,content){
  const en=document.documentElement.lang==="en";
- openTextModal({title:en?"Edit message":"تعديل الرسالة",message:en?"Make your changes, then save.":"عدّل رسالتك ثم احفظ التغييرات.",placeholder:en?"Your message":"رسالتك",value:oldText,confirmLabel:en?"Save":"حفظ",multiline:true,onConfirm:async raw=>{
-  const next=String(raw||"").trim();if(!next){openModal(en?"Empty message":"رسالة فارغة",en?"The message cannot be empty.":"لا يمكن حفظ رسالة فارغة.",en?"OK":"حسناً",null);return;}
+ openTextModal({title:en?"Edit message":"تعديل الرسالة",message:en?"Edit your message. YC will replace the replies after it.":"عدّل رسالتك، وسيعيد YC الرد عليها ويحذف الردود القديمة بعدها.",placeholder:en?"Your message":"رسالتك",value:oldText,confirmLabel:en?"Save & regenerate":"حفظ وإعادة الرد",multiline:true,onConfirm:async raw=>{
+  const next=String(raw||"").trim();
+  if(!next){openModal(en?"Empty message":"رسالة فارغة",en?"The message cannot be empty.":"لا يمكن حفظ رسالة فارغة.",en?"OK":"حسناً",null);return;}
   if(next===oldText)return;
-  const {error}=await sb.from("yc_messages").update({content:next}).eq("id",messageId).eq("user_id",currentUser.id);
-  if(error){openModal(en?"Could not edit":"تعذر تعديل الرسالة",error.message,en?"OK":"حسناً",null);return;}
-  const item=currentMessages.find(m=>m.id===messageId);if(item)item.content=next;
-  const attachments=item?.attachments||[];content.innerHTML=escapeHtml(next)+attachmentMarkup(attachments);addMessageCopyAction(content,next,"user",messageId);
+  if(isSendingMessage||!currentUser||!currentConversationId){openModal(en?"Please wait":"انتظر قليلاً",en?"YC is busy or the conversation is unavailable.":"YC مشغول أو المحادثة غير متاحة حالياً.",en?"OK":"حسناً",null);return;}
+  const index=currentMessages.findIndex(m=>m.id===messageId);
+  if(index<0||currentMessages[index].role!=="user"){openModal(en?"Message unavailable":"الرسالة غير متاحة",en?"Reload the conversation and try again.":"أعد فتح المحادثة وحاول مرة أخرى.",en?"OK":"حسناً",null);return;}
+  const conversationId=currentConversationId;
+  const ownerId=currentUser.id;
+  const item=currentMessages[index];
+  const previousText=item.content;
+  const laterIds=currentMessages.slice(index+1).map(m=>m.id).filter(Boolean);
+  let {data:sessionData,error:sessionError}=await sb.auth.getSession();
+  if(sessionError||!sessionData.session){
+   const refreshed=await sb.auth.refreshSession();
+   sessionData=refreshed.data;sessionError=refreshed.error;
+  }
+  if(sessionError||!sessionData?.session){openModal(en?"Sign-in required":"تسجيل الدخول مطلوب",en?"Your session expired. Sign in again.":"انتهت الجلسة. سجّل الدخول مرة أخرى.",en?"OK":"حسناً",null);return;}
+  const {error:updateError}=await sb.from("yc_messages").update({content:next})
+   .eq("id",messageId).eq("conversation_id",conversationId).eq("user_id",ownerId);
+  if(updateError){openModal(en?"Could not edit":"تعذر تعديل الرسالة",updateError.message,en?"OK":"حسناً",null);return;}
+  if(laterIds.length){
+   const {error:deleteError}=await sb.from("yc_messages").delete()
+    .eq("conversation_id",conversationId).eq("user_id",ownerId).in("id",laterIds);
+   if(deleteError){
+    await sb.from("yc_messages").update({content:previousText})
+     .eq("id",messageId).eq("conversation_id",conversationId).eq("user_id",ownerId);
+    openModal(en?"Could not replace replies":"تعذر استبدال الردود",deleteError.message,en?"OK":"حسناً",null);return;
+   }
+  }
+  item.content=next;
+  currentMessages=currentMessages.slice(0,index+1);
+  const row=content.closest(".msg-row");
+  if(row){
+   let following=row.nextElementSibling;
+   while(following){const remove=following;following=following.nextElementSibling;remove.remove();}
+  }
+  const attachments=item.attachments||[];
+  content.innerHTML=escapeHtml(next)+attachmentMarkup(attachments);
+  addMessageCopyAction(content,next,"user",messageId);
+  isSendingMessage=true;
+  $("send").disabled=true;$("stop").classList.remove("hidden");$("stop").disabled=false;
+  const wait=add("","bot");
+  wait.innerHTML='<span class="yc-thinking" role="status" aria-label="YC يفكر"><span class="yc-cloud"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M11 23h19a7 7 0 0 0 .5-14A10 10 0 0 0 11 11a6 6 0 0 0 0 12Z"/></svg><i class="yc-cloud-dot"></i><i class="yc-cloud-dot"></i><i class="yc-cloud-dot"></i></span><span class="yc-thinking-label">YC بيعيد صياغة الرد</span></span>';
+  try{
+   activeChatRequest=new AbortController();
+   const res=await fetch(SUPABASE_URL+"/functions/v1/yc-chat",{
+    method:"POST",signal:activeChatRequest.signal,
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+sessionData.session.access_token,"apikey":SUPABASE_ANON_KEY},
+    body:JSON.stringify({messages:currentMessages,mode:$("ycMode").value,preferences:assistantPreferences})
+   });
+   const out=await res.json();
+   if(!res.ok)throw new Error(out.error||out.message||(en?"Could not regenerate the response":"تعذر إعادة توليد الرد"));
+   const answer=out.answer||"لم يصل رد من المساعد.";
+   const state=responseStatus(answer,out,next);
+   const statusData={_ycStatus:true,type:state.type,label:state.label};
+   wait.innerHTML=responseStatusMarkup(state.type,state.label)+formatText(answer);
+   highlightMessageCode(wait);addCodeCopyActions(wait);appendGroundingSources(wait,out.sources,out.searchEntryPoint);
+   addMessageCopyAction(wait,answer,"bot");
+   const assistantEntry={role:"assistant",content:answer,attachments:[statusData]};
+   currentMessages.push(assistantEntry);
+   const {data:saved,error:saveError}=await sb.from("yc_messages").insert({
+    conversation_id:conversationId,user_id:ownerId,role:"assistant",
+    content:encodeSavedStatus(answer,statusData),attachments:[statusData]
+   }).select("id").single();
+   if(!saveError)assistantEntry.id=saved.id;
+   else{
+    console.error("Edited response save failed:",saveError.message);
+    add(en?"The reply appeared, but could not be saved.":"وصل الرد، لكن تعذر حفظه في سجل المحادثة.","bot");
+   }
+   await sb.from("yc_conversations").update({updated_at:new Date().toISOString()})
+    .eq("id",conversationId).eq("user_id",ownerId);
+   await loadConversations();
+  }catch(error){
+   const failure=error?.name==="AbortError"?(en?"Response stopped.":"تم إيقاف الرد."):(en?"Could not regenerate: ":"تعذر إعادة التوليد: ")+(error?.message||"");
+   wait.textContent=failure;
+   currentMessages.push({role:"assistant",content:failure,attachments:[]});
+  }finally{
+   activeChatRequest=null;isSendingMessage=false;$("send").disabled=false;
+   $("stop").classList.add("hidden");$("stop").disabled=false;updateScrollToBottom();
+  }
  }});
 }
 function addCodeCopyActions(root){
@@ -1142,6 +1216,7 @@ function add(text,kind,messageId=null,attachments=[]){
   const welcome=$("welcome"); if(welcome) welcome.remove();
   const row=document.createElement("div");
   row.className="msg-row "+(kind==="user"?"user-row":"bot-row");
+  if(messageId)row.dataset.messageId=messageId;
   const avatar=document.createElement("div"); avatar.className="msg-avatar"; avatar.textContent=kind==="user"?(document.documentElement.lang==="en"?"You":"أنت"):"YC";
   const content=document.createElement("div"); content.className="msg-content";
   const savedStatus=kind!=="user"&&Array.isArray(attachments)?attachments.find(a=>a?._ycStatus):null;
