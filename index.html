@@ -986,6 +986,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .account-menu-caption{padding:10px 8px 0;color:#64889d;font-size:9px;font-weight:800;letter-spacing:1.5px}
 @media(max-width:800px){.account-menu{top:calc(env(safe-area-inset-top) + 58px);left:10px;right:10px;width:auto}.account-menu-identity{gap:8px}.account-email{font-size:11px}}
 
+
+/* Keep interface labels non-selectable; allow copying actual conversation text only */
+html,body,body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}
+input,textarea,[contenteditable="true"],#messages,#messages *{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default}
+#messages button,#messages button *,#messages input,#messages textarea,#messages select,#messages .message-actions,#messages .message-toolbar{-webkit-user-select:none!important;user-select:none!important}
+button,svg,svg *{-webkit-user-select:none!important;user-select:none!important}
+
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
