@@ -1078,6 +1078,13 @@ function addMessageCopyAction(content,text,kind){
   const actions=document.createElement("div");
   actions.className="message-actions";
   addCopyButton(actions,text,kind==="user"?"نسخ الرسالة":"نسخ الرد","message-copy");
+  if(kind!=="user"){
+    const retry=document.createElement("button");
+    retry.type="button";retry.className="message-action";
+    retry.textContent=document.documentElement.lang==="en"?"↻ Regenerate":"↻ إعادة التوليد";
+    retry.onclick=regenerateLastResponse;
+    actions.appendChild(retry);
+  }
   content.appendChild(actions);
 }
 function addCodeCopyActions(root){
@@ -1144,6 +1151,39 @@ function setAuthenticatedUser(user){
   show(currentUser);
   // Refresh the redesigned sidebar safely; old conversationList node no longer exists.
   renderConversationList();
+}
+async function regenerateLastResponse(){
+ if(isSendingMessage||!currentUser)return;
+ const index=currentMessages.length-1;
+ if(index<1||currentMessages[index].role!=="assistant"||currentMessages[index-1].role!=="user")return;
+ const target=currentMessages[index],lastUser=currentMessages[index-1];
+ const rows=$("messages").querySelectorAll(".bot-row");
+ const content=rows[rows.length-1]?.querySelector(".msg-content");
+ if(!content)return;
+ const session=await sb.auth.getSession();
+ const token=session.data?.session?.access_token;
+ if(!token){openModal("تسجيل الدخول مطلوب","انتهت الجلسة. سجّل الدخول مرة أخرى.","حسناً",null);return;}
+ isSendingMessage=true;$("send").disabled=true;$("stop").classList.remove("hidden");
+ activeChatRequest=new AbortController();
+ content.textContent="YC يعيد التفكير...";
+ try{
+  const res=await fetch(SUPABASE_URL+"/functions/v1/yc-chat",{method:"POST",signal:activeChatRequest.signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,"apikey":SUPABASE_ANON_KEY},body:JSON.stringify({messages:currentMessages.slice(0,index),mode:$("ycMode").value,preferences:assistantPreferences})});
+  const out=await res.json();if(!res.ok)throw new Error(out.error||"تعذر إعادة التوليد");
+  const answer=out.answer||"لم يصل رد من المساعد.";
+  const state=responseStatus(answer,out,lastUser.content);
+  const statusData={_ycStatus:true,type:state.type,label:state.label};
+  target.content=answer;target.attachments=[statusData];
+  content.innerHTML=responseStatusMarkup(state.type,state.label)+formatText(answer);
+  highlightMessageCode(content);addCodeCopyActions(content);appendGroundingSources(content,out.sources,out.searchEntryPoint);addMessageCopyAction(content,answer,"bot");
+  if(target.id){
+   const {error}=await sb.from("yc_messages").update({content:encodeSavedStatus(answer,statusData),attachments:[statusData]}).eq("id",target.id).eq("user_id",currentUser.id);
+   if(error)console.warn("Regenerated response save failed:",error.message);
+  }
+ }catch(error){
+  content.textContent=error?.name==="AbortError"?"تم إيقاف إعادة التوليد.":"تعذر إعادة التوليد: "+(error?.message||"خطأ غير معروف");
+ }finally{
+  activeChatRequest=null;isSendingMessage=false;$("send").disabled=false;$("stop").classList.add("hidden");$("stop").disabled=false;
+ }
 }
 async function refresh(){
   const {data,error}=await sb.auth.getSession();
