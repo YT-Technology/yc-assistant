@@ -696,6 +696,22 @@ html[dir="ltr"] .auth-card input{direction:ltr;text-align:left}
 
 .yc-mode-select{max-width:132px;background:#0b2636;color:#bcefff;border:1px solid #24536b;border-radius:10px;padding:8px 7px;font-size:11px;outline:none}
 .memory-manager,.assistant-settings{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.modal-card:has(.assistant-settings){width:min(760px,96vw);max-height:min(88vh,900px);overflow:auto;background:rgba(9,20,31,.94);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:1px solid rgba(150,210,245,.18);border-radius:24px;padding:24px;box-shadow:0 28px 100px #000b}
+.settings-tabs{display:flex;gap:7px;flex-wrap:wrap;padding:5px;background:rgba(255,255,255,.035);border:1px solid rgba(190,225,255,.09);border-radius:14px}
+.settings-tabs button{flex:1;min-width:90px;border:0;border-radius:10px;padding:10px 12px;background:transparent;color:#9db4c4;font:inherit;font-size:12px}
+.settings-tabs button.active{background:rgba(80,175,225,.16);color:#dff7ff;box-shadow:inset 0 0 0 1px rgba(115,205,255,.18)}
+.settings-panel{display:flex;flex-direction:column;gap:13px;padding:10px 2px 4px}
+.settings-panel h4{font-size:16px;margin:3px 0 0;color:#effaff}
+.settings-panel>p,.settings-hint{font-size:12px;color:#91a9ba;line-height:1.7;margin:0}
+.settings-panel .settings-field{display:flex;flex-direction:column;gap:7px;align-items:stretch;color:#bcd1de}
+.settings-panel input,.settings-panel select,.settings-panel textarea{width:100%;max-width:none;background:rgba(3,14,23,.72);color:#eefaff;border:1px solid rgba(140,195,225,.2);border-radius:12px;padding:12px;font:inherit}
+.settings-panel input[readonly]{opacity:.65}
+.settings-panel button:not(.settings-tabs button){border:1px solid rgba(75,175,225,.32);border-radius:12px;background:rgba(22,112,158,.2);color:#d8f6ff;padding:11px 14px}
+.settings-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(180,220,245,.08);color:#c5d9e4;font-size:13px}
+.settings-static-value{color:#8ca9bb}
+.settings-panel .assistant-settings select{max-width:58%}
+.settings-panel .memory-manager{margin:0}
+@media(max-width:600px){.modal-card:has(.assistant-settings){padding:16px;border-radius:18px}.settings-tabs button{min-width:70px;padding:9px 6px;font-size:11px}.settings-row{align-items:flex-start;flex-direction:column}}
 .memory-manager input,.memory-manager textarea,.assistant-settings select{width:100%;background:#071722;color:#eaf8ff;border:1px solid #24536b;border-radius:9px;padding:10px;font:inherit}
 .memory-manager button,.assistant-settings button{border:1px solid #167eaa;border-radius:9px;background:#0b3850;color:#bcefff;padding:10px}
 .memory-list{display:flex;flex-direction:column;gap:7px;max-height:180px;overflow:auto}
@@ -805,7 +821,37 @@ html[dir="ltr"] .auth-card input{direction:ltr;text-align:left}
 <div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off" aria-label="اكتب رسالتك إلى YC" enterkeyhint="send"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><div class="composer-submit-group"><select id="ycMode" class="yc-mode-select" aria-label="وضع المساعد"><option value="general">عام</option><option value="tutor">شرح وتعليم</option><option value="coding">برمجة</option><option value="writing">كتابة</option><option value="summary">تلخيص</option></select><div class="model-picker-wrap"><button id="modelPicker" class="model-picker" type="button" aria-haspopup="listbox" aria-expanded="false" title="اختيار نموذج YC"><span class="model-picker-label">YC Smart</span><span class="model-picker-chevron" aria-hidden="true">⌄</span></button><div id="modelMenu" class="model-menu hidden" role="listbox" aria-label="اختيار النموذج"><button type="button" class="model-option selected" data-model="smart" role="option" aria-selected="true"><span><b>YC Smart</b><small>النموذج المتاح حاليًا</small></span><span class="model-check">✓</span></button><div class="model-menu-divider"></div><div class="model-coming-soon">نماذج إضافية قريبًا</div><button type="button" class="model-option unavailable" disabled><span><b>YC Fast</b><small>قريبًا</small></span><span>⌁</span></button><button type="button" class="model-option unavailable" disabled><span><b>YC Pro</b><small>قريبًا</small></span><span>✦</span></button></div></div><button id="stop" class="stop-btn hidden" type="button" aria-label="إيقاف الرد" title="إيقاف الرد">■</button><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
 <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><h3 id="modalTitle">تأكيد</h3><p id="modalMessage"></p><input id="modalTextInput" class="modal-text-input hidden" type="text" maxlength="80" autocomplete="off"><textarea id="modalTextArea" class="modal-text-area hidden" rows="5" maxlength="6000" placeholder="اكتب رسالتك..."></textarea>
 <div id="memoryManager" class="memory-manager hidden"><input id="memoryKey" maxlength="60" placeholder="عنوان المعلومة"><textarea id="memoryValue" rows="3" maxlength="500" placeholder="المعلومة التي تريد أن يتذكرها YC"></textarea><button id="saveMemory" type="button">حفظ الذاكرة</button><div id="memoryList" class="memory-list"></div></div>
-<div id="assistantSettings" class="assistant-settings hidden"><label>أسلوب الرد<select id="prefTone"><option value="balanced">متوازن</option><option value="friendly">ودود</option><option value="formal">رسمي</option><option value="direct">مباشر ومختصر</option></select></label><label>طول الإجابة<select id="prefLength"><option value="concise">مختصر</option><option value="balanced">متوسط</option><option value="detailed">مفصل</option></select></label><label>مستوى الشرح<select id="prefLevel"><option value="simple">بسيط</option><option value="normal">عادي</option><option value="advanced">متقدم</option></select></label><button id="saveAssistantSettings" type="button">حفظ التفضيلات</button></div><div class="modal-actions"><button id="modalCancel" type="button">إلغاء</button><button id="modalConfirm" class="danger" type="button">تأكيد</button></div></div></div>
+<div id="assistantSettings" class="assistant-settings hidden">
+ <nav class="settings-tabs" aria-label="أقسام الإعدادات">
+  <button type="button" class="active" data-settings-tab="account">الحساب</button>
+  <button type="button" data-settings-tab="personal">التخصيص</button>
+  <button type="button" data-settings-tab="memory">الذاكرة</button>
+  <button type="button" data-settings-tab="general">عام</button>
+ </nav>
+ <section id="settingsAccountPanel" class="settings-panel">
+  <h4>ملفك الشخصي</h4><p>غيّر الاسم الذي يظهر في حسابك ومحادثاتك.</p>
+  <label class="settings-field">الاسم الظاهر<input id="settingsDisplayName" type="text" maxlength="60" autocomplete="name" placeholder="اسمك"></label>
+  <label class="settings-field">البريد الإلكتروني<input id="settingsAccountEmail" type="email" readonly></label>
+  <button id="saveDisplayName" type="button">حفظ الاسم</button>
+  <div class="settings-hint">تغيير الاسم لا يغيّر بريد تسجيل الدخول.</div>
+ </section>
+ <section id="settingsPersonalPanel" class="settings-panel hidden">
+  <h4>كيف تفضّل أن يرد YC؟</h4><p>تتحكم هذه الاختيارات في أسلوب وطول ومستوى الشرح.</p>
+  <label>أسلوب الرد<select id="prefTone"><option value="balanced">متوازن</option><option value="friendly">ودود</option><option value="formal">رسمي</option><option value="direct">مباشر ومختصر</option></select></label>
+  <label>طول الإجابة<select id="prefLength"><option value="concise">مختصر</option><option value="balanced">متوسط</option><option value="detailed">مفصل</option></select></label>
+  <label>مستوى الشرح<select id="prefLevel"><option value="simple">بسيط</option><option value="normal">عادي</option><option value="advanced">متقدم</option></select></label>
+  <button id="saveAssistantSettings" type="button">حفظ التفضيلات</button>
+ </section>
+ <section id="settingsMemoryPanel" class="settings-panel hidden">
+  <h4>ذاكرة YC</h4><p>أضف معلومات عامة تساعد YC على فهم تفضيلاتك في المحادثات القادمة. لا تضف كلمات مرور أو بيانات حساسة.</p>
+  <div class="memory-manager"><input id="memoryKey" maxlength="60" placeholder="عنوان المعلومة"><textarea id="memoryValue" rows="3" maxlength="500" placeholder="المعلومة التي تريد أن يتذكرها YC"></textarea><button id="saveMemory" type="button">حفظ الذاكرة</button><div id="memoryList" class="memory-list"></div></div>
+ </section>
+ <section id="settingsGeneralPanel" class="settings-panel hidden">
+  <h4>الإعدادات العامة</h4><p>لغة واجهة YC وإعدادات العرض.</p>
+  <div class="settings-row"><span>لغة الواجهة</span><button id="settingsLanguageToggle" type="button">التبديل إلى English</button></div>
+  <div class="settings-row"><span>المظهر</span><span class="settings-static-value">داكن · أزرق كهربائي</span></div>
+ </section>
+</div><div class="modal-actions"><button id="modalCancel" type="button">إلغاء</button><button id="modalConfirm" class="danger" type="button">تأكيد</button></div></div></div>
 <script>
 const SUPABASE_URL="https://rgqbihrsimcbllyokdvx.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_OTZXbZj6Q9BR8JADhwL6Qw_Ks5bewXw";
@@ -1236,13 +1282,19 @@ function clearMessages(){
   welcome.innerHTML='<div class="welcome-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5 42 14v20L24 44.5 6 34V14L24 3.5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 16 24 25 33 16M24 25v10M32 29h-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>بماذا يمكنني مساعدتك؟</h1><p>اسأل، تعلّم، خطّط، أو ابتكر — نبدأ من هنا.</p><div class="suggestions"><button class="suggestion" type="button" data-prompt="اشرح لي موضوعاً صعباً بطريقة بسيطة"><b>📘 تعلّم شيئاً جديداً</b><small>شرح واضح خطوة بخطوة</small></button><button class="suggestion" type="button" data-prompt="ساعدني في تنظيم فكرة وتحويلها إلى خطة عملية"><b>🧠 رتّب أفكارك</b><small>حوّل الفكرة إلى خطة</small></button><button class="suggestion" type="button" data-prompt="اكتب لي كوداً نظيفاً واشرح طريقة عمله"><b>⌘ البرمجة والتقنية</b><small>كود ومراجعة وحل مشكلات</small></button><button class="suggestion" type="button" data-prompt="اقترح أفكاراً إبداعية لمشروع جديد"><b>✦ ابتكر شيئاً</b><small>أفكار ومحتوى ومشاريع</small></button></div>';
   $("messages").appendChild(welcome);
 }
+let currentDisplayName="";
+function renderAccountName(){
+ const fallback=currentUser?.email?.split("@")[0]||"حساب YC";
+ const name=currentDisplayName||currentUser?.user_metadata?.display_name||fallback;
+ $("who").textContent=name;
+ $("accountEmail").textContent=(currentUser?.email||"حساب YC")+" · "+name;
+}
 function show(user){
   $("auth").classList.toggle("hidden",!!user);
   $("app").classList.toggle("hidden",!user);
   if(user){
-    $("who").textContent=user.email||"حساب YC";
-    $("accountEmail").textContent=user.email||"حساب YC";
-     renderAvatar();
+    renderAccountName();
+    renderAvatar();
   }else{
     currentUser=null;
     currentConversationId=null;
@@ -1439,7 +1491,7 @@ function openTextModal({title,message,placeholder,value,confirmLabel,onConfirm,m
  $("appModal").classList.add("open");
  requestAnimationFrame(()=>{input.focus();input.select();});
 }
-function closeModal(){$("appModal").classList.remove("open");$("modalTextInput").classList.add("hidden");$("modalTextArea").classList.add("hidden");$("memoryManager").classList.add("hidden");$("assistantSettings").classList.add("hidden");pendingModalAction=null;}
+function closeModal(){$("appModal").classList.remove("open");$("modalTextInput").classList.add("hidden");$("modalTextArea").classList.add("hidden");$("memoryManager").classList.add("hidden");$("assistantSettings").classList.add("hidden");$("modalCancel").classList.remove("hidden");pendingModalAction=null;}
 $("modalCancel").onclick=closeModal;
 $("modalConfirm").onclick=async()=>{const action=pendingModalAction;closeModal();if(action)await action();};
 $("appModal").addEventListener("click",e=>{if(e.target===$("appModal"))closeModal();});
@@ -1471,6 +1523,8 @@ async function loadProfile(){
  const {data,error}=await sb.from("profiles").select("role,plan,display_name").eq("id",currentUser.id).single();
  if(error){console.warn(error.message);return;}
  currentRole=data.role||"user";
+ currentDisplayName=String(data.display_name||currentUser.user_metadata?.display_name||currentUser.email?.split("@")[0]||"").trim();
+ renderAccountName();
  const {data:activeSubs,error:subError}=await sb.from("yc_subscriptions").select("plan,expires_at,started_at").eq("user_id",currentUser.id).eq("status","active").order("started_at",{ascending:false}).limit(5);
  if(subError)console.warn("Subscription status:",subError.message);
  const now=Date.now();
@@ -1879,29 +1933,67 @@ $("avatarFile").onchange=async()=>{
 };
  try{applyLanguage(localStorage.getItem("yc-language")||"ar");}catch(languageError){console.error("YC language initialization failed:",languageError);}
 $("libraryToggle").onclick=()=>{showLibraryOnly=!showLibraryOnly;renderConversationList();};
-$("assistantSettingsButton").onclick=()=>openAssistantSettings();
-$("memoryManagerButton").onclick=()=>openMemoryManager();
-async function openAssistantSettings(){
- const {data,error}=await sb.from("yc_user_preferences").select("preferences").eq("user_id",currentUser.id).maybeSingle();
- if(error){openModal("تعذر تحميل التفضيلات",error.message,"حسناً",null);return;}
- assistantPreferences={...assistantPreferences,...(data?.preferences||{})};
- $("modalTitle").textContent="تخصيص YC";$("modalMessage").textContent="اختار أسلوب وطول ومستوى الشرح. سيتم حفظ التفضيلات على حسابك.";
- $("modalTextInput").classList.add("hidden");$("memoryManager").classList.add("hidden");$("assistantSettings").classList.remove("hidden");
- $("prefTone").value=assistantPreferences.tone;$("prefLength").value=assistantPreferences.length;$("prefLevel").value=assistantPreferences.level;
- pendingModalAction=null;$("modalConfirm").textContent="إغلاق";$("appModal").classList.add("open");
+$("assistantSettingsButton").onclick=()=>{ $("accountMenu").classList.add("hidden");openAssistantSettings("account"); };
+$("memoryManagerButton").onclick=()=>{ $("accountMenu").classList.add("hidden");openAssistantSettings("memory"); };
+function setSettingsTab(tab){
+ const tabs=["account","personal","memory","general"];
+ tabs.forEach(name=>{
+  const button=document.querySelector('[data-settings-tab="'+name+'"]');
+  const panel=$("settings"+name[0].toUpperCase()+name.slice(1)+"Panel");
+  if(button)button.classList.toggle("active",name===tab);
+  if(panel)panel.classList.toggle("hidden",name!==tab);
+ });
+ $("memoryManager").classList.add("hidden");
 }
+document.querySelectorAll("[data-settings-tab]").forEach(button=>button.addEventListener("click",async()=>{
+ const tab=button.dataset.settingsTab;setSettingsTab(tab);
+ if(tab==="memory")await loadMemoryList();
+}));
+async function openAssistantSettings(initialTab="account"){
+ const ownerId=currentUser?.id;if(!ownerId)return;
+ const [{data,error},{data:profile,error:profileError}]=await Promise.all([
+  sb.from("yc_user_preferences").select("preferences").eq("user_id",ownerId).maybeSingle(),
+  sb.from("profiles").select("display_name").eq("id",ownerId).maybeSingle()
+ ]);
+ if(error){openModal("تعذر تحميل التفضيلات",error.message,"حسناً",null);return;}
+ if(profileError)console.warn("Profile settings:",profileError.message);
+ assistantPreferences={...assistantPreferences,...(data?.preferences||{})};
+ currentDisplayName=String(profile?.display_name||currentUser.user_metadata?.display_name||currentUser.email?.split("@")[0]||"").trim();
+ $("settingsDisplayName").value=currentDisplayName;
+ $("settingsAccountEmail").value=currentUser.email||"";
+ $("prefTone").value=assistantPreferences.tone;$("prefLength").value=assistantPreferences.length;$("prefLevel").value=assistantPreferences.level;
+ $("modalTitle").textContent="الإعدادات";$("modalMessage").textContent="إدارة حسابك وتخصيص تجربة YC.";
+ $("modalTextInput").classList.add("hidden");$("modalTextArea").classList.add("hidden");
+ $("memoryManager").classList.add("hidden");$("assistantSettings").classList.remove("hidden");
+ setSettingsTab(initialTab);
+ pendingModalAction=null;$("modalCancel").classList.add("hidden");$("modalConfirm").textContent="إغلاق";$("appModal").classList.add("open");
+}
+$("saveDisplayName").onclick=async()=>{
+ const ownerId=currentUser?.id;if(!ownerId)return;
+ const name=$("settingsDisplayName").value.trim().replace(/\s+/g," ").slice(0,60);
+ if(!name){openModal("الاسم مطلوب","اكتب اسماً صحيحاً قبل الحفظ.","حسناً",null);return;}
+ const button=$("saveDisplayName");button.disabled=true;button.textContent="جارٍ الحفظ...";
+ try{
+  const {error:profileError}=await sb.from("profiles").update({display_name:name}).eq("id",ownerId);
+  if(profileError)throw profileError;
+  const {data,error:authError}=await sb.auth.updateUser({data:{display_name:name}});
+  if(authError)throw authError;
+  if(currentUser?.id!==ownerId)return;
+  currentUser=data.user||currentUser;currentDisplayName=name;renderAccountName();
+  openModal("تم تحديث الاسم","تم حفظ الاسم الجديد في ملف حسابك.","حسناً",null);
+ }catch(error){
+  openModal("تعذر تحديث الاسم",error.message||"حدث خطأ أثناء حفظ الاسم.","حسناً",null);
+ }finally{button.disabled=false;button.textContent="حفظ الاسم";}
+};
+$("settingsLanguageToggle").onclick=()=>applyLanguage(localStorage.getItem("yc-language")==="en"?"ar":"en");
+
 $("saveAssistantSettings").onclick=async()=>{
  const value={tone:$("prefTone").value,length:$("prefLength").value,level:$("prefLevel").value};
  const {error}=await sb.from("yc_user_preferences").upsert({user_id:currentUser.id,preferences:value,updated_at:new Date().toISOString()},{onConflict:"user_id"});
  if(error){openModal("تعذر حفظ التفضيلات",error.message,"حسناً",null);return;}
- assistantPreferences=value;$("assistantSettings").classList.add("hidden");closeModal();openModal("تم الحفظ","تم حفظ طريقة رد YC على حسابك.","حسناً",null);
+ assistantPreferences=value;openModal("تم الحفظ","تم حفظ طريقة رد YC على حسابك.","حسناً",null);
 };
-async function openMemoryManager(){
- $("modalTitle").textContent="ذاكرة YC";$("modalMessage").textContent="أضف معلومات تريد أن يستخدمها YC في المحادثات القادمة. لا تحفظ كلمات مرور أو بيانات حساسة.";
- $("modalTextInput").classList.add("hidden");$("assistantSettings").classList.add("hidden");$("memoryManager").classList.remove("hidden");
- $("memoryKey").value="";$("memoryValue").value="";pendingModalAction=null;$("modalConfirm").textContent="إغلاق";$("appModal").classList.add("open");
- await loadMemoryList();
-}
+async function openMemoryManager(){await openAssistantSettings("memory");}
 async function loadMemoryList(){
  const box=$("memoryList");box.replaceChildren();
  const {data,error}=await sb.from("yc_user_memory").select("id,memory_key,memory_value").eq("user_id",currentUser.id).order("updated_at",{ascending:false}).limit(30);
