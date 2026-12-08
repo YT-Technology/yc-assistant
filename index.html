@@ -826,6 +826,12 @@ html[dir="ltr"] .auth-card input{direction:ltr;text-align:left}
  .message-actions{opacity:1}
 }
 
+.voice-btn{font-size:16px;display:grid;place-items:center;transition:.2s ease}
+.voice-btn.listening{background:#123d55;border-color:#12bfff;box-shadow:0 0 0 3px #12bfff22,0 0 18px #12bfff44;animation:ycMicPulse 1.1s ease-in-out infinite}
+@keyframes ycMicPulse{50%{box-shadow:0 0 0 6px #12bfff12,0 0 22px #12bfff55}}
+#prefInstructions{display:block;width:100%;margin-top:7px;min-height:92px;resize:vertical;background:#07131b;color:#effaff;border:1px solid #245064;border-radius:11px;padding:11px;outline:0;line-height:1.7}
+#prefInstructions:focus{border-color:#12bfff;box-shadow:0 0 0 2px #12bfff22}
+@media(max-width:600px){.voice-btn{width:34px;height:34px;flex-basis:34px;font-size:15px}.composer-tools{gap:6px}.composer-submit-group{gap:5px}}
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
@@ -900,7 +906,7 @@ html[dir="ltr"] .auth-card input{direction:ltr;text-align:left}
 <button class="suggestion" type="button" data-prompt="اكتب لي كوداً نظيفاً واشرح طريقة عمله"><b>⌘ البرمجة والتقنية</b><small>كود ومراجعة وحل مشكلات</small></button>
 <button class="suggestion" type="button" data-prompt="اقترح أفكاراً إبداعية لمشروع جديد"><b>✦ ابتكر شيئاً</b><small>أفكار ومحتوى ومشاريع</small></button></div></div></div>
 <button id="scrollToBottom" type="button" aria-label="النزول إلى آخر المحادثة" title="النزول إلى آخر المحادثة"><span class="scroll-down-arrow" aria-hidden="true">↓</span><span class="scroll-thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
-<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off" aria-label="اكتب رسالتك إلى YC" enterkeyhint="send"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><div class="composer-submit-group"><select id="ycMode" class="yc-mode-select" aria-label="وضع المساعد"><option value="general">عام</option><option value="tutor">شرح وتعليم</option><option value="coding">برمجة</option><option value="writing">كتابة</option><option value="summary">تلخيص</option></select><div class="model-picker-wrap"><button id="modelPicker" class="model-picker" type="button" aria-haspopup="listbox" aria-expanded="false" title="اختيار نموذج YC"><span class="model-picker-label">YC Smart</span><span class="model-picker-chevron" aria-hidden="true">⌄</span></button><div id="modelMenu" class="model-menu hidden" role="listbox" aria-label="اختيار النموذج"><button type="button" class="model-option selected" data-model="smart" role="option" aria-selected="true"><span><b>YC Smart</b><small>النموذج المتاح حاليًا</small></span><span class="model-check">✓</span></button><div class="model-menu-divider"></div><div class="model-coming-soon">نماذج إضافية قريبًا</div><button type="button" class="model-option unavailable" disabled><span><b>YC Fast</b><small>قريبًا</small></span><span>⌁</span></button><button type="button" class="model-option unavailable" disabled><span><b>YC Pro</b><small>قريبًا</small></span><span>✦</span></button></div></div><button id="stop" class="stop-btn hidden" type="button" aria-label="إيقاف الرد" title="إيقاف الرد">■</button><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
+<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off" aria-label="اكتب رسالتك إلى YC" enterkeyhint="send"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><div class="composer-submit-group"><select id="ycMode" class="yc-mode-select" aria-label="وضع المساعد"><option value="general">عام</option><option value="tutor">شرح وتعليم</option><option value="coding">برمجة</option><option value="writing">كتابة</option><option value="summary">تلخيص</option></select><div class="model-picker-wrap"><button id="modelPicker" class="model-picker" type="button" aria-haspopup="listbox" aria-expanded="false" title="اختيار نموذج YC"><span class="model-picker-label">YC Smart</span><span class="model-picker-chevron" aria-hidden="true">⌄</span></button><div id="modelMenu" class="model-menu hidden" role="listbox" aria-label="اختيار النموذج"><button type="button" class="model-option selected" data-model="smart" role="option" aria-selected="true"><span><b>YC Smart</b><small>النموذج المتاح حاليًا</small></span><span class="model-check">✓</span></button><div class="model-menu-divider"></div><div class="model-coming-soon">نماذج إضافية قريبًا</div><button type="button" class="model-option unavailable" disabled><span><b>YC Fast</b><small>قريبًا</small></span><span>⌁</span></button><button type="button" class="model-option unavailable" disabled><span><b>YC Pro</b><small>قريبًا</small></span><span>✦</span></button></div></div><button id="voiceInput" class="attach-btn voice-btn" type="button" aria-label="إملاء صوتي" title="التحدث إلى YC">🎙</button><button id="speakLast" class="attach-btn voice-btn" type="button" aria-label="قراءة آخر رد" title="قراءة آخر رد">🔊</button><button id="stop" class="stop-btn hidden" type="button" aria-label="إيقاف الرد" title="إيقاف الرد">■</button><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
 <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><h3 id="modalTitle">تأكيد</h3><p id="modalMessage"></p><input id="modalTextInput" class="modal-text-input hidden" type="text" maxlength="80" autocomplete="off"><textarea id="modalTextArea" class="modal-text-area hidden" rows="5" maxlength="6000" placeholder="اكتب رسالتك..."></textarea>
 <div id="assistantSettings" class="assistant-settings hidden">
  <nav class="settings-tabs" aria-label="أقسام الإعدادات">
@@ -921,6 +927,8 @@ html[dir="ltr"] .auth-card input{direction:ltr;text-align:left}
   <label>أسلوب الرد<select id="prefTone"><option value="balanced">متوازن</option><option value="friendly">ودود</option><option value="formal">رسمي</option><option value="direct">مباشر ومختصر</option></select></label>
   <label>طول الإجابة<select id="prefLength"><option value="concise">مختصر</option><option value="balanced">متوسط</option><option value="detailed">مفصل</option></select></label>
   <label>مستوى الشرح<select id="prefLevel"><option value="simple">بسيط</option><option value="normal">عادي</option><option value="advanced">متقدم</option></select></label>
+  <label class="settings-field">تعليمات خاصة للمساعد<textarea id="prefInstructions" rows="4" maxlength="1200" placeholder="مثلاً: اشرح باختصار واستخدم أمثلة عملية."></textarea></label>
+  <div class="settings-hint">سيستخدم YC هذه التعليمات في محادثاتك القادمة.</div>
   <button id="saveAssistantSettings" type="button">حفظ التفضيلات</button>
  </section>
  <section id="settingsMemoryPanel" class="settings-panel hidden">
@@ -965,7 +973,7 @@ let pendingModalAction=null;
 let pendingAttachments=[];
 let currentUploadQuota=null;
 let showLibraryOnly=false;
-let assistantPreferences={tone:"balanced",length:"balanced",level:"normal"};
+let assistantPreferences={tone:"balanced",length:"balanced",level:"normal",customInstructions:""};
 
 function status(t){$("authStatus").textContent=t}
 function escapeHtml(value){
@@ -1328,6 +1336,78 @@ async function editUserMessage(messageId,oldText,content){
   }
  }});
 }
+async function readYCStream(response,onDelta){
+ const reader=response.body?.getReader();
+ if(!reader)throw new Error("المتصفح لا يدعم استقبال الرد المباشر.");
+ const decoder=new TextDecoder();
+ let buffer="",answer="",metadata={};
+ const handleLine=line=>{
+  if(!line.startsWith("data:"))return;
+  const raw=line.slice(5).trim();
+  if(!raw)return;
+  let event;
+  try{event=JSON.parse(raw);}catch{return;}
+  if(typeof event.delta==="string"&&event.delta){
+   answer+=event.delta;
+   if(typeof onDelta==="function")onDelta(event.delta,answer);
+  }
+  if(event.done)metadata={...metadata,...event};
+  if(event.error)throw new Error(event.error);
+ };
+ try{
+  while(true){
+   const {value,done}=await reader.read();
+   if(done)break;
+   buffer+=decoder.decode(value,{stream:true});
+   const lines=buffer.split(/\\r?\\n/);buffer=lines.pop()||"";
+   for(const line of lines)handleLine(line);
+  }
+  buffer+=decoder.decode();
+  if(buffer.trim())handleLine(buffer.trim());
+ }catch(error){
+  try{await reader.cancel();}catch{}
+  throw error;
+ }
+ return {...metadata,answer};
+}
+function setupVoiceControls(){
+ const mic=$("voiceInput"),speaker=$("speakLast");
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let recognition=null;
+ if(!Recognition){
+  mic.title="الإملاء الصوتي غير مدعوم في هذا المتصفح";
+  mic.disabled=true;
+ }else{
+  recognition=new Recognition();
+  recognition.continuous=false;
+  recognition.interimResults=true;
+  recognition.lang=document.documentElement.lang==="en"?"en-US":"ar-EG";
+  recognition.onstart=()=>{mic.classList.add("listening");mic.textContent="●";};
+  recognition.onresult=event=>{
+   let transcript="";
+   for(let i=event.resultIndex;i<event.results.length;i++)transcript+=event.results[i][0].transcript;
+   if(transcript){$("prompt").value=transcript;$("prompt").dispatchEvent(new Event("input"));}
+  };
+  recognition.onerror=event=>{if(event.error!=="no-speech"&&event.error!=="aborted")openModal("تعذر استخدام الميكروفون","تأكد من السماح للمتصفح باستخدام الميكروفون.","حسناً",null);};
+  recognition.onend=()=>{mic.classList.remove("listening");mic.textContent="🎙";};
+  mic.onclick=()=>{
+   if(mic.classList.contains("listening")){recognition.stop();return;}
+   recognition.lang=document.documentElement.lang==="en"?"en-US":"ar-EG";
+   try{recognition.start();}catch(error){console.warn("Speech recognition:",error);}
+  };
+ }
+ speaker.onclick=()=>{
+  const last=[...currentMessages].reverse().find(message=>message.role==="assistant"&&typeof message.content==="string");
+  if(!last){openModal("لا يوجد رد بعد","أرسل رسالة أولاً ليقرأ YC آخر إجابة.","حسناً",null);return;}
+  if(!("speechSynthesis" in window)){openModal("الصوت غير مدعوم","هذا المتصفح لا يدعم قراءة الردود صوتياً.","حسناً",null);return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(last.content);
+  utterance.lang=document.documentElement.lang==="en"?"en-US":"ar-EG";
+  utterance.rate=1;
+  window.speechSynthesis.speak(utterance);
+ };
+}
+setupVoiceControls();
 function addCodeCopyActions(root){
   if(!root)return;
   root.querySelectorAll("pre").forEach(pre=>{
@@ -2059,7 +2139,7 @@ async function openAssistantSettings(initialTab="account"){
  currentDisplayName=String(profile?.display_name||currentUser.user_metadata?.display_name||currentUser.email?.split("@")[0]||"").trim();
  $("settingsDisplayName").value=currentDisplayName;
  $("settingsAccountEmail").value=currentUser.email||"";
- $("prefTone").value=assistantPreferences.tone;$("prefLength").value=assistantPreferences.length;$("prefLevel").value=assistantPreferences.level;
+ $("prefTone").value=assistantPreferences.tone;$("prefLength").value=assistantPreferences.length;$("prefLevel").value=assistantPreferences.level;$("prefInstructions").value=assistantPreferences.customInstructions||"";
  $("modalTitle").textContent="الإعدادات";$("modalMessage").textContent="إدارة حسابك وتخصيص تجربة YC.";
  $("modalTextInput").classList.add("hidden");$("modalTextArea").classList.add("hidden");
 $("assistantSettings").classList.remove("hidden");
@@ -2086,7 +2166,7 @@ $("saveDisplayName").onclick=async()=>{
 $("settingsLanguageToggle").onclick=()=>applyLanguage(localStorage.getItem("yc-language")==="en"?"ar":"en");
 
 $("saveAssistantSettings").onclick=async()=>{
- const value={tone:$("prefTone").value,length:$("prefLength").value,level:$("prefLevel").value};
+ const value={tone:$("prefTone").value,length:$("prefLength").value,level:$("prefLevel").value,customInstructions:$("prefInstructions").value.trim().slice(0,1200)};
  const {error}=await sb.from("yc_user_preferences").upsert({user_id:currentUser.id,preferences:value,updated_at:new Date().toISOString()},{onConflict:"user_id"});
  if(error){openModal("تعذر حفظ التفضيلات",error.message,"حسناً",null);return;}
  assistantPreferences=value;openModal("تم الحفظ","تم حفظ طريقة رد YC على حسابك.","حسناً",null);
@@ -2188,10 +2268,13 @@ $("form").onsubmit=async e=>{
         "Authorization":"Bearer "+sessionData.session.access_token,
         "apikey":SUPABASE_ANON_KEY
       },
-      body:JSON.stringify({messages:currentMessages,mode:$("ycMode").value,preferences:assistantPreferences})
+      body:JSON.stringify({messages:currentMessages,mode:$("ycMode").value,preferences:assistantPreferences,stream:true})
     });
-    const out=await res.json();
-    if(!res.ok)throw new Error(out.error||out.message||"تعذر الاتصال بالمساعد");
+    if(!res.ok){const failure=await res.json().catch(()=>({}));throw new Error(failure.error||failure.message||"تعذر الاتصال بالمساعد");}
+    const out=await readYCStream(res,(_delta,partial)=>{
+      wait.textContent=partial;
+      if(isMessagesNearBottom())scrollMessagesToBottom();
+    });
     const answer=out.answer||"لم يصل رد من المساعد.";
     const resultStatus=responseStatus(answer,out,messageText);
     const stickToBottom=isMessagesNearBottom();
