@@ -1978,6 +1978,8 @@ $("form").onsubmit=async e=>{
     }).select("id").single();
     if(saveUserError)throw new Error("تعذر حفظ رسالتك: "+saveUserError.message);
     currentMessages[currentMessages.length-1].id=savedUser.id;
+    const userRow=userMessageContent.closest(".msg-row");
+    if(userRow)userRow.dataset.messageId=savedUser.id;
     addMessageCopyAction(userMessageContent,messageText,"user",savedUser.id);
 
     let {data:sessionData,error:sessionError}=await sb.auth.getSession();
