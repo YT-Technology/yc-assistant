@@ -118,7 +118,14 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .msg-content a{overflow-wrap:anywhere}
 .message-copy{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 10px;border:1px solid #1c465d;border-radius:9px;background:#0a1c29;color:#9edfff;font-size:11px;cursor:pointer}
 .message-copy:hover{border-color:#12bfff;background:#102b3a}
-.message-copy:focus-visible{outline:2px solid #29c9ff;outline-offset:2px}
+.message-copy:focus-visible,.code-copy:focus-visible,#scrollToBottom:focus-visible{outline:2px solid #29c9ff;outline-offset:2px}
+.message-actions{display:flex;align-items:center;gap:8px;margin-top:10px}
+.message-copy{margin-top:0}
+.code-copy{position:sticky;top:5px;float:right;z-index:2;margin:0 0 -30px 0;padding:5px 9px;border:1px solid #24566e;border-radius:8px;background:#0b2b3c;color:#a8e8ff;font:11px Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:0 3px 12px #0006}
+.code-copy:hover{background:#12435a;border-color:#12bfff}
+#scrollToBottom{position:absolute;z-index:4;right:28px;bottom:112px;width:43px;height:43px;border:1px solid #24708f;border-radius:50%;background:linear-gradient(145deg,#123d55,#092337);color:#bcefff;font-size:22px;box-shadow:0 8px 25px #0009,0 0 18px #00b7ff25;display:grid;place-items:center;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+#scrollToBottom.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+@media(max-width:800px){#scrollToBottom{right:17px;bottom:105px;width:41px;height:41px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:800px){.composer-wrap{padding-bottom:max(13px,env(safe-area-inset-bottom))}.topbar{padding-top:env(safe-area-inset-top)}#messages{overscroll-behavior:contain}}
 #messages>.msg-row{width:min(790px,100%)}
@@ -186,6 +193,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <button class="suggestion" type="button" data-prompt="ساعدني في تنظيم فكرة وتحويلها إلى خطة عملية"><b>🧠 رتّب أفكارك</b><small>حوّل الفكرة إلى خطة</small></button>
 <button class="suggestion" type="button" data-prompt="اكتب لي كوداً نظيفاً واشرح طريقة عمله"><b>⌘ البرمجة والتقنية</b><small>كود ومراجعة وحل مشكلات</small></button>
 <button class="suggestion" type="button" data-prompt="اقترح أفكاراً إبداعية لمشروع جديد"><b>✦ ابتكر شيئاً</b><small>أفكار ومحتوى ومشاريع</small></button></div></div></div>
+<button id="scrollToBottom" type="button" aria-label="النزول إلى آخر المحادثة" title="النزول إلى آخر المحادثة">↓</button>
 <div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off" aria-label="اكتب رسالتك إلى YC" enterkeyhint="send"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
 <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><h3 id="modalTitle">تأكيد</h3><p id="modalMessage"></p><div class="modal-actions"><button id="modalCancel" type="button">إلغاء</button><button id="modalConfirm" class="danger" type="button">تأكيد</button></div></div></div>
 <script>
@@ -402,24 +410,54 @@ function decodeSavedStatus(content,attachments=[]){
     (Array.isArray(attachments)?attachments.find(a=>a?._ycStatus):null);
   return {content:match?String(content).slice(0,match.index).replace(/\n+$/,""):String(content??""),status};
 }
-function addCopyAction(content,text){
+function isMessagesNearBottom(){
+  const box=$("messages");
+  return box.scrollHeight-box.scrollTop-box.clientHeight<140;
+}
+function updateScrollToBottom(){
+  const box=$("messages"),button=$("scrollToBottom");
+  if(!box||!button)return;
+  button.classList.toggle("visible",box.scrollHeight-box.scrollTop-box.clientHeight>180);
+}
+function scrollMessagesToBottom(){
+  const box=$("messages");
+  if(box)box.scrollTo({top:box.scrollHeight,behavior:"smooth"});
+}
+function addCopyButton(container,text,label,className){
   const button=document.createElement("button");
   button.type="button";
-  button.className="message-copy";
-  button.textContent="نسخ الرد";
-  button.setAttribute("aria-label","نسخ نص رد YC");
+  button.className=className;
+  button.textContent=label;
+  button.setAttribute("aria-label",label);
   button.onclick=async()=>{
     try{
       await navigator.clipboard.writeText(String(text??""));
       button.textContent="تم النسخ ✓";
-      window.setTimeout(()=>{button.textContent="نسخ الرد";},1400);
+      window.setTimeout(()=>{button.textContent=label;},1400);
     }catch(error){
-      openModal("تعذر النسخ تلقائياً","حدد نص الرد وانسخه يدوياً من المحادثة.","حسناً",null);
+      openModal("تعذر النسخ تلقائياً","اسمح للموقع بالوصول إلى الحافظة أو انسخ النص يدوياً.","حسناً",null);
     }
   };
-  content.appendChild(button);
+  container.appendChild(button);
+}
+function addMessageCopyAction(content,text,kind){
+  const actions=document.createElement("div");
+  actions.className="message-actions";
+  addCopyButton(actions,text,kind==="user"?"نسخ الرسالة":"نسخ الرد","message-copy");
+  content.appendChild(actions);
+}
+function addCodeCopyActions(root){
+  if(!root)return;
+  root.querySelectorAll("pre").forEach(pre=>{
+    if(pre.querySelector(".code-copy"))return;
+    const code=pre.querySelector("code");
+    if(!code)return;
+    addCopyButton(pre,code.textContent,"نسخ الكود","code-copy");
+  });
 }
 function add(text,kind,messageId=null,attachments=[]){
+  const box=$("messages");
+  const stickToBottom=isMessagesNearBottom();
   const welcome=$("welcome"); if(welcome) welcome.remove();
   const row=document.createElement("div");
   row.className="msg-row "+(kind==="user"?"user-row":"bot-row");
@@ -427,16 +465,17 @@ function add(text,kind,messageId=null,attachments=[]){
   const content=document.createElement("div"); content.className="msg-content";
   const savedStatus=kind!=="user"&&Array.isArray(attachments)?attachments.find(a=>a?._ycStatus):null;
   content.innerHTML=(savedStatus?responseStatusMarkup(savedStatus.type,savedStatus.label):"")+(kind==="user"?escapeHtml(text):formatText(text))+attachmentMarkup(attachments);
-  if(kind!=="user"){
-    highlightMessageCode(content);
-    addCopyAction(content,text);
-  }
-  row.append(avatar,content); $("messages").appendChild(row);
-  $("messages").scrollTop=$("messages").scrollHeight;
+  if(kind!=="user")highlightMessageCode(content);
+  addCodeCopyActions(content);
+  addMessageCopyAction(content,text,kind);
+  row.append(avatar,content);box.appendChild(row);
+  if(stickToBottom)box.scrollTop=box.scrollHeight;
+  requestAnimationFrame(updateScrollToBottom);
   return content;
 }
 function clearMessages(){
   $("messages").innerHTML="";
+  updateScrollToBottom();
   const welcome=document.createElement("div"); welcome.className="welcome"; welcome.id="welcome";
   welcome.innerHTML='<div class="welcome-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5 42 14v20L24 44.5 6 34V14L24 3.5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 16 24 25 33 16M24 25v10M32 29h-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>بماذا يمكنني مساعدتك؟</h1><p>اسأل، تعلّم، خطّط، أو ابتكر — نبدأ من هنا.</p><div class="suggestions"><button class="suggestion" type="button" data-prompt="اشرح لي موضوعاً صعباً بطريقة بسيطة"><b>📘 تعلّم شيئاً جديداً</b><small>شرح واضح خطوة بخطوة</small></button><button class="suggestion" type="button" data-prompt="ساعدني في تنظيم فكرة وتحويلها إلى خطة عملية"><b>🧠 رتّب أفكارك</b><small>حوّل الفكرة إلى خطة</small></button><button class="suggestion" type="button" data-prompt="اكتب لي كوداً نظيفاً واشرح طريقة عمله"><b>⌘ البرمجة والتقنية</b><small>كود ومراجعة وحل مشكلات</small></button><button class="suggestion" type="button" data-prompt="اقترح أفكاراً إبداعية لمشروع جديد"><b>✦ ابتكر شيئاً</b><small>أفكار ومحتوى ومشاريع</small></button></div>';
   $("messages").appendChild(welcome);
@@ -845,6 +884,7 @@ $("form").onsubmit=async e=>{
     const uploadedAttachments=await uploadPendingAttachments();
     userEntry.attachments=uploadedAttachments;
     userMessageContent.innerHTML=escapeHtml(messageText)+attachmentMarkup(uploadedAttachments);
+    addMessageCopyAction(userMessageContent,messageText,"user");
     const {data:savedUser,error:saveUserError}=await sb.from("yc_messages").insert({
       conversation_id:currentConversationId,
       user_id:currentUser.id,
@@ -875,11 +915,13 @@ $("form").onsubmit=async e=>{
     if(!res.ok)throw new Error(out.error||out.message||"تعذر الاتصال بالمساعد");
     const answer=out.answer||"لم يصل رد من المساعد.";
     const resultStatus=responseStatus(answer,out,messageText);
+    const stickToBottom=isMessagesNearBottom();
     wait.innerHTML=responseStatusMarkup(resultStatus.type,resultStatus.label)+formatText(answer);
     highlightMessageCode(wait);
+    addCodeCopyActions(wait);
     appendGroundingSources(wait,out.sources,out.searchEntryPoint);
-    addCopyAction(wait,answer);
-    requestAnimationFrame(()=>{const box=$("messages");box.scrollTop=box.scrollHeight;});
+    addMessageCopyAction(wait,answer,"bot");
+    requestAnimationFrame(()=>{if(stickToBottom)scrollMessagesToBottom();updateScrollToBottom();});
     const statusMetadata={_ycStatus:true,type:resultStatus.type,label:resultStatus.label};
     currentMessages.push({role:"assistant",content:answer,attachments:[statusMetadata]});
     const {data:savedAssistant,error:saveAssistantError}=await sb.from("yc_messages").insert({
@@ -900,9 +942,10 @@ $("form").onsubmit=async e=>{
   }catch(err){
     const failureText="حصل خطأ: "+(err?.message||"تعذر إكمال الطلب");
     const failureStatus={_ycStatus:true,type:"failed",label:"✕ فشل تنفيذ الطلب"};
+    const stickToBottom=isMessagesNearBottom();
     wait.innerHTML=responseStatusMarkup(failureStatus.type,failureStatus.label)+escapeHtml(failureText);
-    addCopyAction(wait,failureText);
-    requestAnimationFrame(()=>{const box=$("messages");box.scrollTop=box.scrollHeight;});
+    addMessageCopyAction(wait,failureText,"bot");
+    requestAnimationFrame(()=>{if(stickToBottom)scrollMessagesToBottom();updateScrollToBottom();});
     if(currentMessages[currentMessages.length-1]===userEntry)currentMessages.pop();
     currentMessages.push({role:"assistant",content:encodeSavedStatus(failureText,failureStatus),attachments:[failureStatus]});
     if(currentConversationId){
@@ -934,6 +977,9 @@ sb.auth.onAuthStateChange((event,session)=>{
     status("انقطع تحديث الجلسة مؤقتاً؛ لم يتم تسجيل خروجك. حاول الإرسال مرة أخرى.");
   }
 });
+$("messages").addEventListener("scroll",updateScrollToBottom,{passive:true});
+$("scrollToBottom").addEventListener("click",scrollMessagesToBottom);
+requestAnimationFrame(updateScrollToBottom);
 const promptBox=$("prompt");
 promptBox.addEventListener("input",()=>{promptBox.style.height="auto";promptBox.style.height=Math.min(promptBox.scrollHeight,150)+"px";});
 // One delegated Enter handler for login, signup, and chat.
