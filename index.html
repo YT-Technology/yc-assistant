@@ -1392,7 +1392,7 @@ $("clearConversationSearch").addEventListener("click",()=>{
   $("conversationSearch").focus();
 });
 document.addEventListener("keydown",event=>{
-  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){
+  if((event.ctrlKey||event.metaKey)&&event.shiftKey&&event.key.toLowerCase()==="k"){
     event.preventDefault();
     $("conversationSearch").focus();
     $("conversationSearch").select();
