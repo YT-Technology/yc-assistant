@@ -2559,8 +2559,8 @@ $("form").onsubmit=async e=>{
     const answer=out.answer||"لم يصل رد من المساعد.";
     const resultStatus=responseStatus(answer,out,messageText);
     const stickToBottom=isMessagesNearBottom();
-    if(out.generatedFileQuota){currentGeneratedFileQuota=out.generatedFileQuota;updateGeneratedFileQuotaHint();
-   const fileOutput=await prepareYCGeneratedOutput(answer,false);
+    if(out.generatedFileQuota){currentGeneratedFileQuota=out.generatedFileQuota;updateGeneratedFileQuotaHint();}
+    const fileOutput=await prepareYCGeneratedOutput(answer,false);
     wait.innerHTML=responseStatusMarkup(resultStatus.type,resultStatus.label)+formatText(fileOutput.text);
     if(fileOutput.files.length)appendYCGeneratedFiles(wait,fileOutput.files);
     highlightMessageCode(wait);
