@@ -692,6 +692,7 @@ html[dir="ltr"] .msg-content th,html[dir="ltr"] .msg-content td{text-align:left}
 html[dir="ltr"] .auth-card,html[dir="ltr"] .auth-card form{text-align:left;direction:ltr}
 html[dir="ltr"] .auth-card input{direction:ltr;text-align:left}
 
+.modal-text-input{display:block;width:100%;min-height:44px;margin:14px 0 4px;padding:11px 13px;border:1px solid #363636;border-radius:11px;background:#090909;color:#f5f5f5;font:inherit;font-size:14px;outline:none;direction:auto;text-align:start}.modal-text-input:focus{border-color:#19bfff;box-shadow:0 0 0 3px #19bfff22}.modal-text-input.hidden{display:none}
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
@@ -766,7 +767,7 @@ html[dir="ltr"] .auth-card input{direction:ltr;text-align:left}
 <button class="suggestion" type="button" data-prompt="اقترح أفكاراً إبداعية لمشروع جديد"><b>✦ ابتكر شيئاً</b><small>أفكار ومحتوى ومشاريع</small></button></div></div></div>
 <button id="scrollToBottom" type="button" aria-label="النزول إلى آخر المحادثة" title="النزول إلى آخر المحادثة"><span class="scroll-down-arrow" aria-hidden="true">↓</span><span class="scroll-thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off" aria-label="اكتب رسالتك إلى YC" enterkeyhint="send"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><div class="composer-submit-group"><div class="model-picker-wrap"><button id="modelPicker" class="model-picker" type="button" aria-haspopup="listbox" aria-expanded="false" title="اختيار نموذج YC"><span class="model-picker-label">YC Smart</span><span class="model-picker-chevron" aria-hidden="true">⌄</span></button><div id="modelMenu" class="model-menu hidden" role="listbox" aria-label="اختيار النموذج"><button type="button" class="model-option selected" data-model="smart" role="option" aria-selected="true"><span><b>YC Smart</b><small>النموذج المتاح حاليًا</small></span><span class="model-check">✓</span></button><div class="model-menu-divider"></div><div class="model-coming-soon">نماذج إضافية قريبًا</div><button type="button" class="model-option unavailable" disabled><span><b>YC Fast</b><small>قريبًا</small></span><span>⌁</span></button><button type="button" class="model-option unavailable" disabled><span><b>YC Pro</b><small>قريبًا</small></span><span>✦</span></button></div></div><button id="stop" class="stop-btn hidden" type="button" aria-label="إيقاف الرد" title="إيقاف الرد">■</button><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
-<div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><h3 id="modalTitle">تأكيد</h3><p id="modalMessage"></p><div class="modal-actions"><button id="modalCancel" type="button">إلغاء</button><button id="modalConfirm" class="danger" type="button">تأكيد</button></div></div></div>
+<div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><h3 id="modalTitle">تأكيد</h3><p id="modalMessage"></p><input id="modalTextInput" class="modal-text-input hidden" type="text" maxlength="80" autocomplete="off"><div class="modal-actions"><button id="modalCancel" type="button">إلغاء</button><button id="modalConfirm" class="danger" type="button">تأكيد</button></div></div></div>
 <script>
 const SUPABASE_URL="https://rgqbihrsimcbllyokdvx.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_OTZXbZj6Q9BR8JADhwL6Qw_Ks5bewXw";
@@ -1199,15 +1200,23 @@ function renderConversationList(){
       rename.title="إعادة تسمية المحادثة";rename.setAttribute("aria-label",rename.title);
       rename.onclick=async event=>{
         event.stopPropagation();
-        const nextTitle=window.prompt("اكتب اسم المحادثة الجديد:",c.title||"محادثة جديدة");
-        if(nextTitle===null)return;
-        const cleanTitle=nextTitle.trim().slice(0,80);
-        if(!cleanTitle){openModal("اسم غير صالح","اكتب اسماً للمحادثة.","حسناً",null);return;}
-        const {error}=await sb.from("yc_conversations").update({title:cleanTitle}).eq("id",c.id).eq("user_id",currentUser.id);
-        if(error){openModal("تعذر تغيير الاسم",error.message,"حسناً",null);return;}
-        c.title=cleanTitle;
-        if(currentConversationId===c.id)$("chatTitle").textContent=cleanTitle;
-        renderConversationList();
+        const en=document.documentElement.lang==="en";
+        openTextModal({
+          title:en?"Rename conversation":"إعادة تسمية المحادثة",
+          message:en?"Enter a new name for this conversation.":"اكتب الاسم الجديد للمحادثة.",
+          placeholder:en?"Conversation name":"اسم المحادثة",
+          value:c.title||"",
+          confirmLabel:en?"Save":"حفظ",
+          onConfirm:async rawTitle=>{
+            const cleanTitle=String(rawTitle||"").trim().slice(0,80);
+            if(!cleanTitle){openModal(en?"Name required":"الاسم مطلوب",en?"Please enter a conversation name.":"من فضلك اكتب اسم المحادثة.",en?"OK":"حسناً",null);return;}
+            const {error}=await sb.from("yc_conversations").update({title:cleanTitle}).eq("id",c.id).eq("user_id",currentUser.id);
+            if(error){openModal(en?"Could not rename":"تعذر تغيير الاسم",error.message,en?"OK":"حسناً",null);return;}
+            c.title=cleanTitle;
+            if(currentConversationId===c.id)$("chatTitle").textContent=cleanTitle;
+            renderConversationList();
+          }
+        });
       };
       const pin=document.createElement("button");
       pin.type="button";pin.className="conversation-pin"+(pinnedIds.has(c.id)?" pinned":"");
@@ -1231,8 +1240,20 @@ function renderConversationList(){
   renderGroup($("pinnedConversationList"),pinned,en?"No pinned chats":"لا توجد محادثات مثبتة");
   renderGroup($("recentConversationList"),recent,conversations.length?(en?"No recent matches":"لا توجد نتائج حديثة"):(en?"No conversations yet":"ابدأ محادثة جديدة"));
 }
-function openModal(title,message,confirmLabel,action){$("modalTitle").textContent=title;$("modalMessage").textContent=message;$("modalConfirm").textContent=confirmLabel||"تأكيد";pendingModalAction=action;$("appModal").classList.add("open");}
-function closeModal(){$("appModal").classList.remove("open");pendingModalAction=null;}
+function openModal(title,message,confirmLabel,action){
+ $("modalTitle").textContent=title;$("modalMessage").textContent=message;$("modalConfirm").textContent=confirmLabel||"تأكيد";
+ $("modalTextInput").classList.add("hidden");$("modalTextInput").value="";
+ pendingModalAction=action;$("appModal").classList.add("open");
+}
+function openTextModal({title,message,placeholder,value,confirmLabel,onConfirm}){
+ $("modalTitle").textContent=title;$("modalMessage").textContent=message;
+ const input=$("modalTextInput");input.value=value||"";input.placeholder=placeholder||"";
+ input.classList.remove("hidden");$("modalConfirm").textContent=confirmLabel;
+ pendingModalAction=()=>onConfirm(input.value);
+ $("appModal").classList.add("open");
+ requestAnimationFrame(()=>{input.focus();input.select();});
+}
+function closeModal(){$("appModal").classList.remove("open");$("modalTextInput").classList.add("hidden");pendingModalAction=null;}
 $("modalCancel").onclick=closeModal;
 $("modalConfirm").onclick=async()=>{const action=pendingModalAction;closeModal();if(action)await action();};
 $("appModal").addEventListener("click",e=>{if(e.target===$("appModal"))closeModal();});
