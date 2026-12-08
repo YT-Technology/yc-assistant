@@ -910,6 +910,71 @@ button:focus-visible{outline:2px solid rgba(18,191,255,.72);outline-offset:3px}
 
 /* Generated files · Liquid Glass */
 .yc-generated-files{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px;max-width:100%}.yc-generated-file{display:flex;align-items:center;gap:12px;max-width:100%;padding:10px 12px;border:1px solid #27617d;border-radius:14px;background:linear-gradient(135deg,#17394b99,#0a1b29cc);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 #ffffff12,0 8px 24px #0003}.yc-generated-file-name{min-width:0;flex:1;overflow-wrap:anywhere;color:#dff7ff;font-size:12px;font-weight:700}.yc-file-download{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border:1px solid #3b91b4;border-radius:11px;background:linear-gradient(145deg,#1c526b99,#0b2638cc);color:#9feaff;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff20,0 3px 12px #00bfff18;transition:transform .18s,border-color .18s,box-shadow .18s}.yc-file-download:hover{transform:translateY(-1px);border-color:#5bd5ff;box-shadow:0 0 18px #00bfff33}.yc-file-download svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* YC FUTURE UI — fluid glass refinement */
+:root{--ease-fluid:cubic-bezier(.2,.75,.25,1)}
+html{scroll-behavior:smooth;scrollbar-color:#1c5875 #07131e}
+body{background:radial-gradient(ellipse at 75% -15%,#06334a55,transparent 42%),radial-gradient(ellipse at 8% 85%,#071d3c55,transparent 38%),var(--bg)}
+button,a,input,textarea,select{transition:background .22s var(--ease-fluid),border-color .22s var(--ease-fluid),box-shadow .22s var(--ease-fluid),transform .22s var(--ease-fluid),color .22s var(--ease-fluid)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #39c9ff;outline-offset:3px}
+.sidebar{background:linear-gradient(165deg,rgba(8,23,37,.96),rgba(5,12,21,.94))!important;backdrop-filter:blur(28px) saturate(1.25);-webkit-backdrop-filter:blur(28px) saturate(1.25)}
+.brand-mark{box-shadow:0 0 24px #00b7ff33,0 0 55px #0077ff18}
+.new-chat,.conversation-item,.side-action,.subscription-nav,.admin-nav{transition:all .22s var(--ease-fluid)}
+.new-chat:hover,.subscription-nav:hover,.admin-nav:hover{transform:translateY(-1px);border-color:#35c9ff;box-shadow:0 8px 25px #00aaff18}
+.main{background:transparent}
+.topbar{background:linear-gradient(90deg,#07131dd9,#0a1b2bd9);border-bottom:1px solid #65cfff18;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#messages{scroll-behavior:smooth;overscroll-behavior:contain}
+.msg-row{animation:yc-enter .28s var(--ease-fluid) both}
+@keyframes yc-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.composer-wrap{background:linear-gradient(180deg,#07131b00,#07131bef 30%);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.composer{border-color:#2b637d!important;box-shadow:0 12px 38px #0004,inset 0 1px 0 #ffffff0c;transition:border-color .2s,box-shadow .2s}
+.composer:focus-within{border-color:#27bdf3!important;box-shadow:0 0 0 3px #00b7ff16,0 15px 42px #0005}
+.suggestion,.plan-card,.admin-card,.admin-section{transition:transform .24s var(--ease-fluid),border-color .24s,box-shadow .24s,background .24s}
+.suggestion:hover,.plan-card:hover{transform:translateY(-3px);border-color:#258db8;box-shadow:0 18px 42px #0004,0 0 26px #00b7ff10}
+.admin-panel{max-width:1360px;padding:clamp(16px,3vw,38px);scrollbar-gutter:stable}
+.admin-head{position:relative;overflow:hidden;align-items:center;padding:clamp(20px,3vw,30px);margin:0 0 20px;border:1px solid #3a8bac55;border-radius:22px;background:radial-gradient(ellipse at 8% 0%,#00bfff20,transparent 48%),linear-gradient(135deg,#102b3bef,#081521f5);box-shadow:0 20px 55px #0003,inset 0 1px 0 #ffffff12}
+.admin-head:after{content:"";position:absolute;width:220px;height:220px;left:-95px;top:-140px;border-radius:50%;border:1px solid #42cfff20;box-shadow:0 0 0 24px #42cfff08,0 0 0 48px #42cfff05;pointer-events:none}
+.admin-title-wrap{position:relative;z-index:1}.admin-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#74d9ff;font-size:9px;letter-spacing:2px;font-weight:800;margin-bottom:10px}.admin-eyebrow i{width:7px;height:7px;border-radius:50%;background:#32e5ba;box-shadow:0 0 12px #32e5ba;animation:admin-pulse 2s infinite}
+@keyframes admin-pulse{50%{opacity:.45;box-shadow:0 0 3px #32e5ba}}
+.admin-head h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.5px;background:linear-gradient(100deg,#f2fbff,#83ddff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.admin-head p{margin:8px 0 0;line-height:1.8}
+.admin-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.admin-action{border-radius:11px;padding:10px 14px;border-color:#32657c;background:linear-gradient(145deg,#143447dd,#0a1d2bdd);color:#d9f6ff}
+.admin-action:hover{transform:translateY(-1px);border-color:#42caff;box-shadow:0 7px 22px #00aaff1c}
+.admin-action.primary{background:linear-gradient(120deg,#13c4f4,#0879dc);border:0;color:#03131e}
+.admin-refresh span{font-size:18px;line-height:10px;display:inline-block;margin-left:4px}
+.admin-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 20px}
+.admin-card{position:relative;overflow:hidden;min-height:128px;padding:19px;border:1px solid #27617a88;border-radius:18px;background:radial-gradient(circle at 90% 0%,#00bfff17,transparent 48%),linear-gradient(145deg,#102536ef,#091621f5);box-shadow:0 12px 32px #0003,inset 0 1px 0 #ffffff0c}
+.admin-card:hover{transform:translateY(-2px);border-color:#35a9d7;box-shadow:0 18px 38px #0004,0 0 25px #00b7ff12}
+.admin-card small{display:block;color:#a8c9d9;font-size:12px;font-weight:700}
+.admin-card strong{font-size:32px;letter-spacing:-1px;color:#a2eaff;margin-top:15px}
+.admin-section{padding:clamp(15px,2vw,22px);margin:0 0 16px;border:1px solid #234b61aa;border-radius:18px;background:linear-gradient(145deg,#0d1d2bdf,#081520f5);box-shadow:0 12px 34px #0002,inset 0 1px 0 #ffffff08}
+.admin-section:hover{border-color:#2c6682}
+.admin-section h3{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;margin:0 0 16px;color:#e3f7ff}
+.admin-section h3:before{content:"";width:3px;height:17px;border-radius:4px;background:linear-gradient(#4ad7ff,#087ce5);box-shadow:0 0 12px #00b7ff55}
+.admin-input,.admin-select{min-height:40px;border-radius:11px;background:#081b29;border-color:#28546b;padding:10px 12px}
+.admin-input:focus,.admin-select:focus{border-color:#31c5fa;box-shadow:0 0 0 3px #00b7ff17}
+#adminChatSearch{width:min(100%,460px);margin-bottom:8px}
+.admin-chat-list{gap:8px}
+.admin-chat-item{padding:14px;border-radius:14px;background:linear-gradient(120deg,#102a3add,#0a1b28dd);border-color:#234c62;transition:all .2s}
+.admin-chat-item:hover{border-color:#2a9ac6;transform:translateX(-2px)}
+.admin-chat-item small{display:block;margin-top:5px;line-height:1.7}
+.admin-chat-messages{border-radius:16px;background:#071722;border-color:#2a566c}
+.admin-message{border-radius:14px;padding:14px}
+.admin-table{min-width:620px;border-collapse:separate;border-spacing:0;font-size:12px}
+.admin-table th{position:sticky;top:0;z-index:1;background:#102b3b;color:#9be5ff;font-weight:800}
+.admin-table th,.admin-table td{padding:13px 11px;border-bottom:1px solid #214255}
+.admin-table tbody tr{background:#0b1c29;transition:background .18s}
+.admin-table tbody tr:hover{background:#102b3b}
+.admin-table td small{color:#789eaf}
+.admin-form{gap:10px}
+.admin-code-result{padding:12px 14px;border:1px solid #246b83;border-radius:12px;background:#0a2634}
+#adminUsers,#adminRequests,#adminCodes{max-width:100%;overflow-x:auto;border-radius:13px}
+#adminUsers::-webkit-scrollbar,#adminRequests::-webkit-scrollbar,#adminCodes::-webkit-scrollbar{height:6px}
+#adminUsers::-webkit-scrollbar-thumb,#adminRequests::-webkit-scrollbar-thumb,#adminCodes::-webkit-scrollbar-thumb{background:#23627d;border-radius:10px}
+@media(max-width:760px){.admin-panel{padding:13px 10px}.admin-head{align-items:flex-start;flex-direction:column;border-radius:17px}.admin-head-actions{width:100%}.admin-head-actions button{flex:1}.admin-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.admin-card{min-height:112px;padding:12px}.admin-card strong{font-size:25px}.admin-card small{font-size:10px}.admin-section{border-radius:15px}.admin-form>*{min-width:0;max-width:100%}}
+@media(max-width:430px){.admin-grid{grid-template-columns:1fr}.admin-card{min-height:95px}.admin-card strong{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
@@ -977,7 +1042,7 @@ button:focus-visible{outline:2px solid rgba(18,191,255,.72);outline-offset:3px}
  </div>
  <div class="admin-section"><h3>طلباتي السابقة</h3><div id="mySubscriptionRequests">جاري التحميل...</div></div>
 </section>
-<section id="adminPanel" class="admin-panel hidden"><div class="admin-head"><div><h2>لوحة تحكم YC</h2><p>إدارة المستخدمين والاشتراكات وأكواد التفعيل</p></div><button id="adminBack" class="admin-action" type="button">العودة للمحادثات</button></div><div id="adminStats" class="admin-grid"></div><div class="admin-section"><h3>رسائل ومحادثات المستخدمين</h3><input id="adminChatSearch" class="admin-input" type="search" placeholder="ابحث باسم المستخدم أو عنوان المحادثة"><div id="adminChatList">جاري تحميل المحادثات...</div><div id="adminChatMessages" class="admin-chat-messages hidden"></div></div><div class="admin-section"><h3>المستخدمون</h3><div id="adminUsers">جاري التحميل...</div></div><div class="admin-section"><h3>طلبات الاشتراك</h3><div id="adminRequests">جاري التحميل...</div></div><div class="admin-section"><h3>إنشاء كود تفعيل</h3><div class="admin-form"><select id="codePlan" class="admin-select"><option value="fast">Fast</option><option value="pro">Pro</option><option value="ultra">Ultra</option></select><input id="codeDays" class="admin-input" type="number" min="1" max="3650" value="30" aria-label="مدة الكود بالأيام"><button id="createCode" class="admin-action primary" type="button">إنشاء كود</button></div><div id="newCodeResult" class="admin-code-result"></div></div><div class="admin-section"><h3>أكواد التفعيل</h3><div id="adminCodes">جاري التحميل...</div></div></section>
+<section id="adminPanel" class="admin-panel hidden"><div class="admin-head"><div class="admin-title-wrap"><span class="admin-eyebrow"><i></i> YC CONTROL CENTER</span><h2>لوحة تحكم YC</h2><p>إدارة المستخدمين والاشتراكات وأكواد التفعيل من مكان واحد</p></div><div class="admin-head-actions"><button id="adminRefresh" class="admin-action admin-refresh" type="button"><span aria-hidden="true">↻</span> تحديث البيانات</button><button id="adminBack" class="admin-action admin-back" type="button">العودة للمحادثات</button></div></div><div id="adminStats" class="admin-grid"></div><div class="admin-section"><h3>رسائل ومحادثات المستخدمين</h3><input id="adminChatSearch" class="admin-input" type="search" placeholder="ابحث باسم المستخدم أو عنوان المحادثة"><div id="adminChatList">جاري تحميل المحادثات...</div><div id="adminChatMessages" class="admin-chat-messages hidden"></div></div><div class="admin-section"><h3>المستخدمون</h3><div id="adminUsers">جاري التحميل...</div></div><div class="admin-section"><h3>طلبات الاشتراك</h3><div id="adminRequests">جاري التحميل...</div></div><div class="admin-section"><h3>إنشاء كود تفعيل</h3><div class="admin-form"><select id="codePlan" class="admin-select"><option value="fast">Fast</option><option value="pro">Pro</option><option value="ultra">Ultra</option></select><input id="codeDays" class="admin-input" type="number" min="1" max="3650" value="30" aria-label="مدة الكود بالأيام"><button id="createCode" class="admin-action primary" type="button">إنشاء كود</button></div><div id="newCodeResult" class="admin-code-result"></div></div><div class="admin-section"><h3>أكواد التفعيل</h3><div id="adminCodes">جاري التحميل...</div></div></section>
 <div id="messages" role="log" aria-live="polite" aria-relevant="additions text" tabindex="0"><div class="welcome" id="welcome"><div class="welcome-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5 42 14v20L24 44.5 6 34V14L24 3.5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 16 24 25 33 16M24 25v10M32 29h-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>بماذا يمكنني مساعدتك؟</h1><p>اسأل، تعلّم، خطّط، أو ابتكر — نبدأ من هنا.</p><div class="suggestions">
 <button class="suggestion" type="button" data-prompt="اشرح لي موضوعاً صعباً بطريقة بسيطة"><b>📘 تعلّم شيئاً جديداً</b><small>شرح واضح خطوة بخطوة</small></button>
 <button class="suggestion" type="button" data-prompt="ساعدني في تنظيم فكرة وتحويلها إلى خطة عملية"><b>🧠 رتّب أفكارك</b><small>حوّل الفكرة إلى خطة</small></button>
@@ -1884,7 +1949,7 @@ function setAdminView(open){
  $("chatTitle").textContent=open?"لوحة الأدمن":"محادثة YC";
  if(open)loadAdminData();
 }
-$("adminNav").onclick=()=>setAdminView(true);$("adminBack").onclick=()=>setAdminView(false);
+$("adminNav").onclick=()=>setAdminView(true);$("adminBack").onclick=()=>setAdminView(false);$("adminRefresh").onclick=()=>loadAdminData();
 
 function setSubscriptionsView(open){
  $("adminPanel").classList.add("hidden");$("adminPanel").style.display="none";
