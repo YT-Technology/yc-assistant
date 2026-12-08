@@ -116,13 +116,13 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .conversation-delete{min-width:34px;min-height:34px}
 .composer{transition:border-color .18s ease,box-shadow .18s ease}
 .msg-content a{overflow-wrap:anywhere}
-.message-copy{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 10px;border:1px solid #1c465d;border-radius:9px;background:#0a1c29;color:#9edfff;font-size:11px;cursor:pointer}
-.message-copy:hover{border-color:#12bfff;background:#102b3a}
+.message-copy,.code-copy{width:34px;height:34px;min-width:34px;display:inline-grid;place-items:center;padding:0;border:1px solid #24566e;border-radius:9px;background:#0a1c29;color:#a8e8ff;cursor:pointer;box-shadow:0 3px 12px #0004;transition:background .18s,border-color .18s,color .18s}
+.message-copy:hover,.code-copy:hover{background:#12435a;border-color:#12bfff;color:#d8f7ff}
+.message-copy svg,.code-copy svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .message-copy:focus-visible,.code-copy:focus-visible,#scrollToBottom:focus-visible{outline:2px solid #29c9ff;outline-offset:2px}
 .message-actions{display:flex;align-items:center;gap:8px;margin-top:10px}
 .message-copy{margin-top:0}
-.code-copy{position:sticky;top:5px;float:right;z-index:2;margin:0 0 -30px 0;padding:5px 9px;border:1px solid #24566e;border-radius:8px;background:#0b2b3c;color:#a8e8ff;font:11px Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:0 3px 12px #0006}
-.code-copy:hover{background:#12435a;border-color:#12bfff}
+.code-copy{position:sticky;top:5px;float:right;z-index:2;margin:0 0 -30px 0}
 #scrollToBottom{position:absolute;z-index:4;right:28px;bottom:112px;width:43px;height:43px;border:1px solid #24708f;border-radius:50%;background:linear-gradient(145deg,#123d55,#092337);color:#bcefff;font-size:22px;box-shadow:0 8px 25px #0009,0 0 18px #00b7ff25;display:grid;place-items:center;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
 #scrollToBottom.visible{opacity:1;transform:translateY(0);pointer-events:auto}
 @media(max-width:800px){#scrollToBottom{right:17px;bottom:105px;width:41px;height:41px}}
@@ -423,17 +423,31 @@ function scrollMessagesToBottom(){
   const box=$("messages");
   if(box)box.scrollTo({top:box.scrollHeight,behavior:"smooth"});
 }
+function copyIconMarkup(copied=false){
+  return copied
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3" width="13" height="13" rx="2.2"/><rect x="7.5" y="7" width="13" height="13" rx="2.2"/></svg>';
+}
 function addCopyButton(container,text,label,className){
   const button=document.createElement("button");
   button.type="button";
   button.className=className;
-  button.textContent=label;
+  button.innerHTML=copyIconMarkup();
+  button.title=label;
   button.setAttribute("aria-label",label);
   button.onclick=async()=>{
     try{
       await navigator.clipboard.writeText(String(text??""));
-      button.textContent="تم النسخ ✓";
-      window.setTimeout(()=>{button.textContent=label;},1400);
+      button.innerHTML=copyIconMarkup(true);
+      button.title="تم النسخ";
+      button.setAttribute("aria-label","تم النسخ");
+      button.classList.add("copied");
+      window.setTimeout(()=>{
+        button.innerHTML=copyIconMarkup();
+        button.title=label;
+        button.setAttribute("aria-label",label);
+        button.classList.remove("copied");
+      },1400);
     }catch(error){
       openModal("تعذر النسخ تلقائياً","اسمح للموقع بالوصول إلى الحافظة أو انسخ النص يدوياً.","حسناً",null);
     }
