@@ -2863,13 +2863,19 @@ refresh();
  function close(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");}
  function buildPreview(){
   saveCurrent();
-  const css=files.css.replace(/<\\/style/gi,"<\\\\/style");
-  const js=files.js.replace(/<\\/script/gi,"<\\\\/script");
+  const closeStyle="<"+"/style>",closeScript="<"+"/script>";
+  const css=files.css.split(closeStyle).join("<\\/"+ "style");
+  const js=files.js.split(closeScript).join("<\\/"+ "script");
   let html=files.html;
-  if(!/<html[\\s>]/i.test(html))html='<!doctype html><html><head><meta charset="utf-8"></head><body>'+html+'</body></html>';
-  html=html.replace(/<\\/head>/i,'<style>'+css+'</style></head>');
-  if(!/<style[\\s>]/i.test(html)&&!html.includes(css))html=html.replace(/<body[^>]*>/i,m=>m+'<style>'+css+'</style>');
-  html=html.replace(/<\\/body>/i,'<script>window.onerror=function(m,s,l,c){parent.postMessage({type:"yc-studio-error",message:String(m)+" (line "+l+")"},"*")};console.log=function(){parent.postMessage({type:"yc-studio-log",message:Array.from(arguments).join(" ")},"*")};<\\/script><script>'+js+'<\\/script></body>');
+  if(!html.toLowerCase().includes("<html"))html="<!doctype html><html><head><meta charset=\"utf-8\"></head><body>"+html+"</body></html>";
+  const headClose="</head>",bodyClose="</body>";
+  const styleTag="<style>"+css+closeStyle;
+  const headAt=html.toLowerCase().lastIndexOf(headClose);
+  if(headAt>=0)html=html.slice(0,headAt)+styleTag+html.slice(headAt);
+  const bridge="<script>window.onerror=function(m,s,l){parent.postMessage({type:\"yc-studio-error\",message:String(m)+\" (line \"+l+\")\"},\"*\")};console.log=function(){parent.postMessage({type:\"yc-studio-log\",message:Array.from(arguments).join(\" \")},\"*\")};"+closeScript;
+  const userScript="<script>"+js+closeScript;
+  const bodyAt=html.toLowerCase().lastIndexOf(bodyClose);
+  if(bodyAt>=0)html=html.slice(0,bodyAt)+bridge+userScript+html.slice(bodyAt);else html+=bridge+userScript;
   frame.srcdoc=html;consoleBox.textContent="تم تحديث المعاينة.";
  }
  $("openYCStudio")?.addEventListener("click",open);$("closeYCStudio")?.addEventListener("click",close);
