@@ -1684,7 +1684,7 @@ async function searchInsideYC(rawQuery){
  box.classList.remove("hidden");
  box.innerHTML='<div class="global-search-empty">جاري البحث داخل محادثاتك…</div>';
  const ownerId=currentUser.id;
- const safeQuery=query.replace(/[\\%_]/g,"\\$("conversationSearch").addEventListener("input",renderConversationList);");
+ const safeQuery=query.replace(/[%_]/g," ");
  const {data,error}=await sb.from("yc_messages")
   .select("conversation_id,content,role,created_at")
   .eq("user_id",ownerId)
