@@ -1475,7 +1475,8 @@ function renderConversationList(){
   renderGroup($("recentConversationList"),recent,conversations.length?(en?"No recent matches":"لا توجد نتائج حديثة"):(en?"No conversations yet":"ابدأ محادثة جديدة"));
 }
 function openModal(title,message,confirmLabel,action){
-$("assistantSettings").classList.add("hidden");
+ $("modalCancel").classList.remove("hidden");
+ $("assistantSettings").classList.add("hidden");
  $("modalTitle").textContent=title;$("modalMessage").textContent=message;$("modalConfirm").textContent=confirmLabel||"تأكيد";
  $("modalTextInput").classList.add("hidden");$("modalTextInput").value="";$("modalTextArea").classList.add("hidden");$("modalTextArea").value="";
  pendingModalAction=action;$("appModal").classList.add("open");
