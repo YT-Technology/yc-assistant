@@ -843,6 +843,136 @@ html[dir="ltr"] .auth-card input{direction:ltr;text-align:left}
 .admin-message-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;margin-bottom:6px}
 .admin-chat-messages a{color:#50caff;text-decoration:underline;overflow-wrap:anywhere}
 @media(max-width:600px){.admin-chat-item{align-items:flex-start;flex-direction:column}.admin-chat-messages{padding:9px}}
+
+/* YC authentic iOS-inspired Liquid Glass system */
+:root{
+ --glass-tint:rgba(18,28,42,.58);
+ --glass-soft:rgba(255,255,255,.065);
+ --glass-rim:rgba(226,243,255,.19);
+ --glass-highlight:rgba(255,255,255,.13);
+ --glass-shadow:0 18px 55px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.13);
+}
+html{background:#050811}
+body{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(27,137,201,.18),transparent 34%),
+  radial-gradient(ellipse at 88% 82%,rgba(43,76,177,.16),transparent 38%),
+  linear-gradient(145deg,#070b14 0%,#0b1220 48%,#060a12 100%);
+}
+.app-shell{background:transparent;isolation:isolate}
+.sidebar.yc-sidebar,.sidebar{
+ background:linear-gradient(155deg,rgba(28,43,61,.66),rgba(10,17,29,.72))!important;
+ border-color:rgba(221,239,255,.12)!important;
+ -webkit-backdrop-filter:blur(34px) saturate(185%);
+ backdrop-filter:blur(34px) saturate(185%);
+ box-shadow:inset -1px 0 rgba(255,255,255,.07),12px 0 40px rgba(0,0,0,.16);
+}
+.sidebar-head,.sidebar-primary,.sidebar-footer,.profile{background:transparent}
+.main{background:transparent}
+.topbar{
+ background:rgba(14,23,37,.48)!important;
+ border-color:rgba(223,240,255,.12)!important;
+ -webkit-backdrop-filter:blur(32px) saturate(190%);
+ backdrop-filter:blur(32px) saturate(190%);
+ box-shadow:inset 0 -1px rgba(255,255,255,.07),0 8px 30px rgba(0,0,0,.12);
+}
+.composer-wrap{background:linear-gradient(180deg,transparent,rgba(5,9,17,.38) 24%,rgba(5,9,17,.62))!important}
+.composer,.composer:focus-within{
+ background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035))!important;
+ border:1px solid rgba(223,241,255,.22)!important;
+ border-top-color:rgba(255,255,255,.3)!important;
+ border-radius:24px;
+ -webkit-backdrop-filter:blur(36px) saturate(190%);
+ backdrop-filter:blur(36px) saturate(190%);
+ box-shadow:0 18px 55px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.19),inset 0 -1px 0 rgba(255,255,255,.035)!important;
+}
+.user-row .msg-content{
+ background:linear-gradient(145deg,rgba(79,151,195,.23),rgba(34,83,119,.16))!important;
+ border:1px solid rgba(204,233,255,.17)!important;
+ border-top-color:rgba(255,255,255,.23)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(170%);
+ backdrop-filter:blur(22px) saturate(170%);
+ box-shadow:inset 0 1px rgba(255,255,255,.11),0 9px 28px rgba(0,0,0,.13);
+}
+.bot-row .msg-content{background:transparent}
+.modal-backdrop,.context-menu-backdrop{
+ background:rgba(2,6,13,.52)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(130%);
+ backdrop-filter:blur(18px) saturate(130%);
+}
+.modal-card,.account-menu,.model-menu,.settings-card,.assistant-settings,.admin-panel,.admin-card,.popover,.dropdown-menu{
+ background:linear-gradient(145deg,rgba(37,53,73,.82),rgba(12,21,35,.82))!important;
+ border:1px solid rgba(226,241,255,.2)!important;
+ border-top-color:rgba(255,255,255,.3)!important;
+ -webkit-backdrop-filter:blur(34px) saturate(190%);
+ backdrop-filter:blur(34px) saturate(190%);
+ box-shadow:var(--glass-shadow)!important;
+}
+.conversation-search,.conversation-item,.suggestion,.settings-panel,.memory-item,.history-empty,
+.admin-section,.admin-chat-item,.model-picker,.yc-mode-select,.attachment-preview,.message-attachment{
+ background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;
+ border-color:rgba(221,240,255,.14)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(175%);
+ backdrop-filter:blur(22px) saturate(175%);
+}
+.conversation-item:hover,.conversation-item.active,.conversation-entry.current-entry .conversation-item{
+ background:linear-gradient(145deg,rgba(107,190,239,.19),rgba(255,255,255,.055))!important;
+ border-color:rgba(151,218,255,.28)!important;
+}
+button:not(.send-btn):not(.stop-btn),input,textarea,select{
+ -webkit-tap-highlight-color:transparent;
+}
+button:not(.send-btn):not(.stop-btn):not(.sidebar-icon-btn):not(.message-action){
+ transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+input:not([type="checkbox"]):not([type="radio"]),textarea,select{
+ background-color:rgba(255,255,255,.055)!important;
+ border-color:rgba(225,241,255,.17)!important;
+ color:var(--text)!important;
+}
+input:focus,textarea:focus,select:focus{
+ outline:none;
+ border-color:rgba(115,205,255,.58)!important;
+ box-shadow:0 0 0 3px rgba(90,185,255,.11),inset 0 1px rgba(255,255,255,.08)!important;
+}
+button:focus-visible{
+ outline:2px solid rgba(130,213,255,.78);
+ outline-offset:3px;
+}
+.message-actions{gap:8px}
+.message-action.glass-action.speaking{
+ color:#fff;
+ border-color:rgba(107,216,255,.75);
+ background:linear-gradient(145deg,rgba(43,177,235,.36),rgba(255,255,255,.12));
+ box-shadow:0 0 22px rgba(35,184,255,.22),inset 0 1px rgba(255,255,255,.2);
+}
+.message-action.glass-action.speaking svg{animation:ycSoundPulse 1s ease-in-out infinite}
+@keyframes ycSoundPulse{50%{transform:scale(1.13);opacity:.72}}
+#scrollToBottom,.send-btn,.attach-btn,.icon-btn,.sidebar-icon-btn{
+ -webkit-backdrop-filter:blur(24px) saturate(180%);
+ backdrop-filter:blur(24px) saturate(180%);
+}
+.send-btn{
+ background:linear-gradient(145deg,rgba(104,208,255,.94),rgba(29,139,229,.92))!important;
+ color:#03101b!important;
+ border:1px solid rgba(255,255,255,.42)!important;
+ box-shadow:0 7px 24px rgba(0,151,255,.28),inset 0 1px rgba(255,255,255,.48)!important;
+}
+.attach-btn,.icon-btn,.sidebar-icon-btn{
+ background:rgba(255,255,255,.055)!important;
+ border:1px solid rgba(225,241,255,.13)!important;
+}
+@media(max-width:800px){
+ .sidebar.yc-sidebar,.sidebar{background:linear-gradient(155deg,rgba(27,43,62,.88),rgba(8,15,27,.9))!important}
+ .topbar{background:rgba(12,20,33,.66)!important}
+ .composer{border-radius:21px}
+ .message-actions{gap:7px;margin-top:10px}
+ .message-action.glass-action,.message-copy{width:36px;height:36px;min-width:36px;min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ .message-action.glass-action.speaking svg{animation:none}
+}
+
 </style></head>
 <body>
 <section id="auth" class="auth-screen">
@@ -917,7 +1047,7 @@ html[dir="ltr"] .auth-card input{direction:ltr;text-align:left}
 <button class="suggestion" type="button" data-prompt="اكتب لي كوداً نظيفاً واشرح طريقة عمله"><b>⌘ البرمجة والتقنية</b><small>كود ومراجعة وحل مشكلات</small></button>
 <button class="suggestion" type="button" data-prompt="اقترح أفكاراً إبداعية لمشروع جديد"><b>✦ ابتكر شيئاً</b><small>أفكار ومحتوى ومشاريع</small></button></div></div></div>
 <button id="scrollToBottom" type="button" aria-label="النزول إلى آخر المحادثة" title="النزول إلى آخر المحادثة"><span class="scroll-down-arrow" aria-hidden="true">↓</span><span class="scroll-thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
-<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off" aria-label="اكتب رسالتك إلى YC" enterkeyhint="send"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><div class="composer-submit-group"><select id="ycMode" class="yc-mode-select" aria-label="وضع المساعد"><option value="general">عام</option><option value="tutor" title="شرح الدروس وحل الواجبات خطوة بخطوة">المدرّس</option><option value="coding">برمجة</option><option value="writing">كتابة</option><option value="summary">تلخيص</option></select><div class="model-picker-wrap"><button id="modelPicker" class="model-picker" type="button" aria-haspopup="listbox" aria-expanded="false" title="اختيار نموذج YC"><span class="model-picker-label">YC Smart</span><span class="model-picker-chevron" aria-hidden="true">⌄</span></button><div id="modelMenu" class="model-menu hidden" role="listbox" aria-label="اختيار النموذج"><button type="button" class="model-option selected" data-model="smart" role="option" aria-selected="true"><span><b>YC Smart</b><small>النموذج المتاح حاليًا</small></span><span class="model-check">✓</span></button><div class="model-menu-divider"></div><div class="model-coming-soon">نماذج إضافية قريبًا</div><button type="button" class="model-option unavailable" disabled><span><b>YC Fast</b><small>قريبًا</small></span><span>⌁</span></button><button type="button" class="model-option unavailable" disabled><span><b>YC Pro</b><small>قريبًا</small></span><span>✦</span></button></div></div><button id="voiceInput" class="attach-btn voice-btn" type="button" aria-label="إملاء صوتي" title="التحدث إلى YC">🎙</button><button id="speakLast" class="attach-btn voice-btn" type="button" aria-label="قراءة آخر رد" title="قراءة آخر رد">🔊</button><button id="stop" class="stop-btn hidden" type="button" aria-label="إيقاف الرد" title="إيقاف الرد">■</button><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
+<div class="composer-wrap"><form id="form" class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى YC..." autocomplete="off" aria-label="اكتب رسالتك إلى YC" enterkeyhint="send"></textarea><div id="attachmentPreview" class="attachment-preview"></div><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" class="attach-btn" type="button" title="إرفاق صور أو ملفات أو فيديوهات" aria-label="إرفاق ملفات">📎</button><input id="fileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,application/json,video/mp4,video/quicktime" hidden><span class="composer-hint" id="uploadQuotaHint">جاري تحميل حد الرفع اليومي...</span></div><div class="composer-submit-group"><select id="ycMode" class="yc-mode-select" aria-label="وضع المساعد"><option value="general">عام</option><option value="tutor" title="شرح الدروس وحل الواجبات خطوة بخطوة">المدرّس</option><option value="coding">برمجة</option><option value="writing">كتابة</option><option value="summary">تلخيص</option></select><div class="model-picker-wrap"><button id="modelPicker" class="model-picker" type="button" aria-haspopup="listbox" aria-expanded="false" title="اختيار نموذج YC"><span class="model-picker-label">YC Smart</span><span class="model-picker-chevron" aria-hidden="true">⌄</span></button><div id="modelMenu" class="model-menu hidden" role="listbox" aria-label="اختيار النموذج"><button type="button" class="model-option selected" data-model="smart" role="option" aria-selected="true"><span><b>YC Smart</b><small>النموذج المتاح حاليًا</small></span><span class="model-check">✓</span></button><div class="model-menu-divider"></div><div class="model-coming-soon">نماذج إضافية قريبًا</div><button type="button" class="model-option unavailable" disabled><span><b>YC Fast</b><small>قريبًا</small></span><span>⌁</span></button><button type="button" class="model-option unavailable" disabled><span><b>YC Pro</b><small>قريبًا</small></span><span>✦</span></button></div></div><button id="voiceInput" class="attach-btn voice-btn" type="button" aria-label="إملاء صوتي" title="التحدث إلى YC">🎙</button><button id="stop" class="stop-btn hidden" type="button" aria-label="إيقاف الرد" title="إيقاف الرد">■</button><button id="send" class="send-btn" type="submit" aria-label="إرسال">↑</button></div></div></form><div class="disclaimer">YC Assistant · مساحة ذكية لأفكارك</div></div></main></div>
 <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><h3 id="modalTitle">تأكيد</h3><p id="modalMessage"></p><input id="modalTextInput" class="modal-text-input hidden" type="text" maxlength="80" autocomplete="off"><textarea id="modalTextArea" class="modal-text-area hidden" rows="5" maxlength="6000" placeholder="اكتب رسالتك..."></textarea>
 <div id="assistantSettings" class="assistant-settings hidden">
  <nav class="settings-tabs" aria-label="أقسام الإعدادات">
@@ -1256,6 +1386,10 @@ function addMessageCopyAction(content,text,kind,messageId=null){
     edit.onclick=()=>editUserMessage(messageId,text,content);actions.appendChild(edit);
   }
   if(kind!=="user"){
+    const speak=document.createElement("button");speak.type="button";speak.className="message-action glass-action message-speak";
+    speak.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+    speak.title=document.documentElement.lang==="en"?"Read message":"قراءة الرسالة";speak.setAttribute("aria-label",speak.title);
+    speak.onclick=()=>speakMessage(text,speak);actions.appendChild(speak);
     const retry=document.createElement("button");retry.type="button";retry.className="message-action glass-action";
     retry.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.8 9A7.5 7.5 0 0 1 18 6l2 6M4 17v-5h5m10.2 3A7.5 7.5 0 0 1 6 18l-2-6"/></svg>';
     retry.title=document.documentElement.lang==="en"?"Regenerate response":"إعادة توليد الرد";retry.setAttribute("aria-label",retry.title);
@@ -1383,7 +1517,7 @@ async function readYCStream(response,onDelta){
  return {...metadata,answer};
 }
 function setupVoiceControls(){
- const mic=$("voiceInput"),speaker=$("speakLast");
+ const mic=$("voiceInput");
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
  let recognition=null;
  if(!Recognition){
@@ -1408,16 +1542,44 @@ function setupVoiceControls(){
    try{recognition.start();}catch(error){console.warn("Speech recognition:",error);}
   };
  }
- speaker.onclick=()=>{
-  const last=[...currentMessages].reverse().find(message=>message.role==="assistant"&&typeof message.content==="string");
-  if(!last){openModal("لا يوجد رد بعد","أرسل رسالة أولاً ليقرأ YC آخر إجابة.","حسناً",null);return;}
-  if(!("speechSynthesis" in window)){openModal("الصوت غير مدعوم","هذا المتصفح لا يدعم قراءة الردود صوتياً.","حسناً",null);return;}
+}
+let activeSpeechButton=null;
+function speakMessage(text,button){
+ const en=document.documentElement.lang==="en";
+ if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
+  openModal(en?"Speech unavailable":"الصوت غير مدعوم",en?"This browser does not support text-to-speech.":"هذا المتصفح لا يدعم قراءة الرسائل صوتياً.",en?"OK":"حسناً",null);return;
+ }
+ if(window.speechSynthesis.speaking&&activeSpeechButton===button){
   window.speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(last.content);
-  utterance.lang=document.documentElement.lang==="en"?"en-US":"ar-EG";
-  utterance.rate=1;
-  window.speechSynthesis.speak(utterance);
+  button.classList.remove("speaking");
+  button.title=en?"Read message":"قراءة الرسالة";
+  button.setAttribute("aria-label",button.title);
+  activeSpeechButton=null;return;
+ }
+ window.speechSynthesis.cancel();
+ document.querySelectorAll(".message-speak.speaking").forEach(item=>{
+  item.classList.remove("speaking");
+  item.title=en?"Read message":"قراءة الرسالة";
+  item.setAttribute("aria-label",item.title);
+ });
+ const utterance=new SpeechSynthesisUtterance(String(text||""));
+ utterance.lang=en?"en-US":"ar-EG";
+ utterance.rate=1;
+ activeSpeechButton=button;
+ button.classList.add("speaking");
+ button.title=en?"Stop reading":"إيقاف القراءة";
+ button.setAttribute("aria-label",button.title);
+ const reset=()=>{
+  if(activeSpeechButton===button){
+   button.classList.remove("speaking");
+   button.title=en?"Read message":"قراءة الرسالة";
+   button.setAttribute("aria-label",button.title);
+   activeSpeechButton=null;
+  }
  };
+ utterance.onend=reset;
+ utterance.onerror=reset;
+ window.speechSynthesis.speak(utterance);
 }
 setupVoiceControls();
 function addCodeCopyActions(root){
