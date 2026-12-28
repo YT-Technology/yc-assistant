@@ -1,14 +1,15 @@
-/* YC Assistant service worker (v1.14).
+/* YC Assistant service worker (v1.15).
    For full offline shell this file must be served from the site root
    as /sw.js when publishing (e.g. copy assets/sw.js to the Vercel
    project root). Registered from assets/ it can only control assets/. */
-var CACHE = "yc-shell-v1.14";
+var CACHE = "yc-shell-v1.15";
 var SHELL = [
   "./",
   "index.html",
   "assets/logo.webp",
   "assets/logo-192.png",
-  "assets/hero.webp",
+  "assets/mascot-face.webp",
+  "assets/mascot.webp",
   "assets/manifest.webmanifest",
   "assets/offline.html"
 ];
