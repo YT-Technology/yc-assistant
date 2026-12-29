@@ -3,7 +3,7 @@
    as /sw.js when publishing (e.g. copy assets/sw.js to the Vercel
    project root). Registered from assets/ it can only control assets/,
    but push events still arrive here either way. */
-var CACHE = "yc-shell-v1.29";
+var CACHE = "yc-shell-v1.30";
 var SHELL = [
   "./",
   "index.html",
