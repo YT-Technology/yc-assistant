@@ -1,9 +1,9 @@
-/* YC Assistant service worker (v1.21: + Web Push).
+/* YC Assistant service worker (v1.24: Web Push; APK uses native polling bridge).
    For full offline shell this file must be served from the site root
    as /sw.js when publishing (e.g. copy assets/sw.js to the Vercel
    project root). Registered from assets/ it can only control assets/,
    but push events still arrive here either way. */
-var CACHE = "yc-shell-v1.23";
+var CACHE = "yc-shell-v1.24";
 var SHELL = [
   "./",
   "index.html",
