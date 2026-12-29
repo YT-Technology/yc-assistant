@@ -1,8 +1,9 @@
-/* YC Assistant service worker (v1.20).
+/* YC Assistant service worker (v1.21: + Web Push).
    For full offline shell this file must be served from the site root
    as /sw.js when publishing (e.g. copy assets/sw.js to the Vercel
-   project root). Registered from assets/ it can only control assets/. */
-var CACHE = "yc-shell-v1.20";
+   project root). Registered from assets/ it can only control assets/,
+   but push events still arrive here either way. */
+var CACHE = "yc-shell-v1.21";
 var SHELL = [
   "./",
   "index.html",
@@ -72,5 +73,53 @@ self.addEventListener("fetch", function (event) {
       }).catch(function () { return hit; });
       return hit || network;
     })
+  );
+});
+
+/* ---- v1.21 Web Push (yc-push Edge Function broadcasts) ---- */
+function appBaseUrl() {
+  /* Scope is either the site root or .../assets/ when registered
+     from assets/; the app itself lives one level up in that case. */
+  var scope = self.registration.scope;
+  return scope.replace(/assets\/$/, "");
+}
+
+self.addEventListener("push", function (event) {
+  var data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    data = { body: event.data ? event.data.text() : "" };
+  }
+  var title = data.title || "YC Assistant";
+  var base = appBaseUrl();
+  var options = {
+    body: data.body || "",
+    icon: base + "assets/logo-192.png",
+    badge: base + "assets/logo-192.png",
+    dir: "rtl",
+    lang: "ar",
+    tag: data.tag || "yc-assistant",
+    data: { url: data.url || base }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  var target = (event.notification.data && event.notification.data.url) ||
+    appBaseUrl();
+  var absolute = new URL(target, appBaseUrl()).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true })
+      .then(function (clientList) {
+        for (var i = 0; i < clientList.length; i++) {
+          var client = clientList[i];
+          if (client.url.indexOf(appBaseUrl()) === 0 && "focus" in client) {
+            return client.focus();
+          }
+        }
+        if (self.clients.openWindow) return self.clients.openWindow(absolute);
+      })
   );
 });
