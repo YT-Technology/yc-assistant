@@ -1,8 +1,8 @@
 {
-  "versionCode": 32,
-  "versionName": "1.31.0",
+  "versionCode": 33,
+  "versionName": "1.32.0",
   "webVersion": "v1.34",
   "apkUrl": "https://yc-assistant.vercel.app/yc-assistant.apk.b64",
-  "sha256": "aac0e00084f3b39e5922ed19e4b0973d439c049df06b81b88f49385600673b23",
+  "sha256": "b6c9077ae9e6524f21560007f52ca3609edcbfc617f22276c3d8fa1608a8d282",
   "size": 640537
 }
